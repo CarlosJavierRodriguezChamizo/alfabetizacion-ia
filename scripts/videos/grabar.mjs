@@ -7,8 +7,25 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 const nombre = process.argv[2], raiz = new URL('../../', import.meta.url).pathname, base = 'http://localhost:4417';
 const { tramos } = await import(`./${nombre}.mjs`);
-const audio = (i) => `${raiz}videos/audio/${nombre}/${String(i + 1).padStart(2, '0')}.mp3`, dura = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
+const original = (i) => `${raiz}videos/audio/${nombre}/${String(i + 1).padStart(2, '0')}.mp3`;
 const tmp = `${raiz}videos/.tmp`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
+// Ritmo: la voz va algo más lenta que la original y entre frases hay siempre una pausa completa
+const VELOCIDAD = 0.92, PAUSA = 0.8, ENTRE_TRAMOS = 1, HZ = 48000;
+const audio = (i) => `${tmp}/voz-${i}.wav`;
+const ritmos = tramos.map(({ pausas = [] }, i) => {
+  const crudo = execFileSync('ffmpeg', ['-v', 'error', '-i', original(i), '-af', `atempo=${VELOCIDAD}`, '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-'], { maxBuffer: 1e9 });
+  const x = new Int16Array(crudo.buffer, crudo.byteOffset, crudo.length >> 1), v = HZ / 100, trozos = [], cortes = []; let desde = 0;
+  for (const [a, b] of pausas) {
+    // Se corta en el punto más callado entre las dos frases, para no partir ningún sonido
+    let mejor = Infinity, c = 0; for (let k = Math.round((a / VELOCIDAD - 0.06) * HZ); k < (b / VELOCIDAD + 0.04) * HZ; k += v / 4) { let e = 0; for (let j = k - v; j < k + v; j++) e += x[j] ** 2; if (e < mejor) { mejor = e; c = k; } }
+    const extra = Math.max(0, PAUSA - (b - a) / VELOCIDAD), t = x.slice(desde, c), sig = x.subarray(c, c + v);
+    for (let j = 0; j < v; j++) { t[t.length - 1 - j] *= j / v; sig[j] *= j / v; }
+    trozos.push(t, new Int16Array(Math.round(extra * HZ))); cortes.push([(a + b) / 2, extra, Math.sqrt(mejor / v / 2)]); desde = c;
+  }
+  trozos.push(x.slice(desde)); const todo = Buffer.concat(trozos.map((t) => Buffer.from(t.buffer)));
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 's16le', '-ar', String(HZ), '-ac', '1', '-i', '-', audio(i)], { input: todo });
+  return { d: todo.length / 2 / HZ, ruido: Math.max(0, ...cortes.map((c) => c[2])), a: (s) => s / VELOCIDAD + cortes.reduce((n, [p, e]) => n + (s >= p ? e : 0), 0) };
+});
 const srv = spawn(process.execPath, ['--import', 'tsx', 'tests/servir.ts'], { cwd: raiz, env: { ...process.env, PORT: 4417 }, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((ok, no) => { srv.stdout.on('data', (d) => String(d).includes('Listo') && ok()); srv.on('exit', () => no(new Error('el servidor no ha arrancado'))); });
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -36,10 +53,10 @@ try {
   };
   const marcas = [];
   for (const [i, t] of tramos.entries()) {
-    const d = dura(audio(i)), ini = Date.now(); marcas.push({ ini, d });
+    const { d, a: alRitmo, ruido } = ritmos[i], ini = Date.now(); marcas.push({ ini, d });
     const hasta = (s) => pausa(Math.max(0, ini + s * 1000 - Date.now()));
-    await t.hacer({ hoja: { ...hoja, ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: hasta }); await hasta(d + (i === tramos.length - 1 ? 1.5 : 0.5));
-    console.log(`tramo ${i + 1}: ${d.toFixed(1)} s`);
+    await t.hacer({ hoja: { ...hoja, escribir: (x, ms) => hoja.escribir(x, ms / VELOCIDAD), ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: (s) => hasta(alRitmo(s)) }); await hasta(d + (i === tramos.length - 1 ? 2 : ENTRE_TRAMOS));
+    console.log(`tramo ${i + 1}: ${d.toFixed(1)} s (nivel en los cortes: ${ruido.toFixed(0)} de 32768)`);
   }
   const fin = Date.now(); parar = true; await bucle;
   const t0 = marcas[0].ini; while (fotos.length > 1 && fotos[1][0] <= t0) fotos.shift();
@@ -48,7 +65,7 @@ try {
   const parones = fotos.slice(1).map(([t], i) => [(t - fotos[i][0]) / 1000, (fotos[i][0] - t0) / 1000]).filter(([d]) => d > 1.5);
   if (parones.length) throw new Error(`imagen congelada: ${parones.map(([d, s]) => `${d.toFixed(1)} s en el segundo ${s.toFixed(0)}`).join(', ')}`);
   const hms = (s) => new Date(s * 1000).toISOString().slice(11, 23);
-  await writeFile(`${raiz}videos/${nombre}.vtt`, 'WEBVTT\n\n' + tramos.flatMap((t, i) => t.subs.map(([s, x], j) => { const o = (marcas[i].ini - t0) / 1000; return `${hms(o + s)} --> ${hms(o + (t.subs[j + 1]?.[0] ?? marcas[i].d + 0.2))}\n${x}\n`; })).join('\n'));
+  await writeFile(`${raiz}videos/${nombre}.vtt`, 'WEBVTT\n\n' + tramos.flatMap((t, i) => t.subs.map(([s, x], j) => { const o = (marcas[i].ini - t0) / 1000, sig = t.subs[j + 1]?.[0]; return `${hms(o + ritmos[i].a(s))} --> ${hms(o + (sig === undefined ? marcas[i].d + 0.3 : ritmos[i].a(sig)))}\n${x}\n`; })).join('\n'));
   const audios = tramos.flatMap((_, i) => ['-i', audio(i)]), mezcla = marcas.map((m, i) => `[${i + 2}:a]aresample=48000,adelay=${m.ini - t0}:all=1[a${i}]`).join(';');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', `${raiz}videos/${nombre}.vtt`, ...audios, '-filter_complex', `${mezcla};${marcas.map((_, i) => `[a${i}]`).join('')}amix=inputs=${marcas.length}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a];[0:v]fps=30,format=yuv420p[v]`,
     '-map', '[v]', '-map', '[a]', '-map', '1:s', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=spa', '-t', String((fin - t0) / 1000), '-movflags', '+faststart', `${raiz}videos/${nombre}.mp4`]);
