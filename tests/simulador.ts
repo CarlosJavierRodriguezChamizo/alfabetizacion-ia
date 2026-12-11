@@ -1,0 +1,103 @@
+/** Simulador local: Postgres real (PGlite) con la migración del proyecto, y dobles de Supabase
+ *  Auth, Resend y Stripe en el nivel de red. El código que se prueba es el de producción. */
+import { PGlite } from '@electric-sql/pglite';
+import { readdir, readFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+
+export const SUPA = 'http://supabase.test';
+export interface CorreoEnviado { to: string; subject: string; text: string; attachments?: { filename: string; content: unknown }[] }
+
+export async function crearSimulador() {
+  Object.assign(process.env, {
+    SUPABASE_URL: SUPA, SUPABASE_SERVICE_ROLE_KEY: 'servicio-prueba', STRIPE_SECRET_KEY: 'sk_test_simulada', STRIPE_WEBHOOK_SECRET: 'whsec_simulado',
+    RESEND_API_KEY: 're_simulada', MAIL_FROM: 'Alfabeta <avisos@alfabeta.test>', ALERT_EMAIL: 'dueno@alfabeta.test', SAL_INTERNA: 'sal-de-prueba', NEGOCIO_READ_TOKEN: 'lectura-prueba',
+  });
+  const db = new PGlite();
+  await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;
+    create schema auth; create table auth.users (id uuid primary key, email text unique);
+    create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+    grant usage on schema auth, public to anon, authenticated, service_role; grant execute on function auth.uid() to anon, authenticated, service_role;
+    alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+    alter default privileges in schema public grant all on tables to anon, authenticated, service_role;`);
+  const dir = new URL('../supabase/migrations/', import.meta.url);
+  for (const f of (await readdir(dir)).sort()) await db.exec(await readFile(new URL(f, dir), 'utf8'));
+
+  const correos: CorreoEnviado[] = [];
+  const stripeRecibido: { ruta: string; datos: URLSearchParams }[] = [];
+  const enlaces = new Map<string, string>();
+  const claves = new Map<string, string>();
+  const estado = { correoFalla: false };
+  const j = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'Content-Type': 'application/json' } });
+  const usuario = (id: string, email: string) => ({ id, email, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() });
+  const porId = async (id: string) => (await db.query<{ id: string; email: string }>('select * from auth.users where id = $1', [id])).rows[0];
+  const sesionDe = (u: { id: string; email: string }) => {
+    const b = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+    const exp = Math.floor(Date.now() / 1000) + 3600;
+    return { access_token: `${b({ alg: 'HS256', typ: 'JWT' })}.${b({ sub: u.id, exp })}.x`, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: u.id, user: usuario(u.id, u.email) };
+  };
+
+  async function auth(ruta: string, req: Request): Promise<Response> {
+    if (ruta === 'user') {
+      const id = JSON.parse(Buffer.from(req.headers.get('authorization')?.split('.')[1] ?? '', 'base64url').toString() || '{}').sub;
+      const u = id && (await porId(id));
+      return u ? j(usuario(u.id, u.email)) : j({ code: 'bad_jwt', msg: 'bad jwt' }, 401);
+    }
+    if (ruta === 'admin/generate_link') {
+      const { email } = await req.json();
+      let [u] = (await db.query<{ id: string; email: string }>('select * from auth.users where email = $1', [email])).rows;
+      const nuevo = !u;
+      if (nuevo) { u = { id: randomUUID(), email }; await db.query('insert into auth.users values ($1, $2)', [u.id, email]); }
+      const h = randomUUID().replace(/-/g, ''); enlaces.set(h, u.id);
+      return j({ ...usuario(u.id, email), action_link: `${SUPA}/x`, email_otp: '000000', hashed_token: h, verification_type: nuevo ? 'signup' : 'magiclink', redirect_to: '' });
+    }
+    if (ruta === 'verify') {
+      const { token_hash } = await req.json(); const id = enlaces.get(token_hash); enlaces.delete(token_hash);
+      return id ? j(sesionDe((await porId(id))!)) : j({ code: 'otp_expired', msg: 'Token has expired' }, 403);
+    }
+    if (ruta === 'token') { const { refresh_token } = await req.json(); const u = await porId(refresh_token); return u ? j(sesionDe(u)) : j({ msg: 'no' }, 400); }
+    if (ruta === 'logout') return new Response(null, { status: 204 });
+    return j({ msg: 'no simulado' }, 404);
+  }
+
+  const original = globalThis.fetch;
+  globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
+    const req = new Request(entrada, init); const u = new URL(req.url);
+    if (u.origin === SUPA) {
+      if (u.pathname.startsWith('/auth/v1/')) return auth(u.pathname.slice(9), req);
+      const fn = u.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/)?.[1];
+      if (!fn) return j({ message: 'solo rpc' }, 404);
+      const args = JSON.parse((await req.text()) || '{}'); const ks = Object.keys(args);
+      try {
+        const r = await db.transaction(async (t) => {
+          await t.exec('set local role service_role');
+          return t.query<{ r: unknown }>(`select public.${fn}(${ks.map((k, i) => `${k} => $${i + 1}`).join(', ')}) as r`, ks.map((k) => args[k]));
+        });
+        return j(r.rows[0].r ?? null);
+      } catch (e) { return j({ code: 'PG', message: (e as Error).message }, 400); }
+    }
+    if (u.host === 'api.resend.com') {
+      if (estado.correoFalla) return j({ name: 'application_error', message: 'caído', statusCode: 500 }, 500);
+      const c = await req.json(); const k = req.headers.get('idempotency-key');
+      if (k && claves.has(k)) return j({ id: claves.get(k) });
+      correos.push(c); if (k) claves.set(k, 'x'); return j({ id: 'correo' });
+    }
+    if (u.host === 'api.stripe.com') {
+      const datos = new URLSearchParams(await req.text()); stripeRecibido.push({ ruta: u.pathname, datos });
+      if (u.pathname === '/v1/prices') return j({ object: 'list', data: [{ id: `price_${u.searchParams.get('lookup_keys[0]')}`, object: 'price', unit_amount: 19000, currency: 'eur' }], has_more: false });
+      if (u.pathname === '/v1/checkout/sessions') return j({ id: 'cs_test_1', object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/cs_test_1' });
+      if (u.pathname === '/v1/billing_portal/sessions') return j({ id: 'bps_1', url: 'https://billing.stripe.com/p/session/1' });
+      return j({ error: { message: 'no simulado' } }, 404);
+    }
+    return original(entrada, init);
+  }) as typeof fetch;
+
+  return { db, correos, stripeRecibido, estado, auth, cerrar: async () => { globalThis.fetch = original; await db.close(); } };
+}
+export type Simulador = Awaited<ReturnType<typeof crearSimulador>>;
+
+export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string } = {}) {
+  return JSON.stringify({ id: o.evento ?? 'evt_1', object: 'event', type: o.tipo ?? 'checkout.session.completed', data: { object: {
+    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', amount_total: 22990, total_details: { amount_tax: 3990 },
+    customer_details: { email: o.email ?? 'Gerencia@Taller.test', name: o.empresa ?? 'Taller Prueba, S. L.', tax_ids: [{ type: 'es_cif', value: 'B00000000' }] },
+    metadata: { plan: o.plan ?? 'equipo', origen: 'precios', ...(o.ref && { ref: o.ref }) } } } });
+}

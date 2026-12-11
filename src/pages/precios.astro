@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import TablaPlan from '../components/TablaPlan.astro';
+import ListaVisto from '../components/ListaVisto.astro';
+import Docente from '../components/Docente.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Faq from '../components/Faq.astro';
+import { faqLd, migasLd, productoLd } from '../data/jsonld';
+import type { ClaveFaq } from '../data/faq';
+import { GARANTIA_DIAS } from '../consts';
+const claves: ClaveFaq[] = ['empresa', 'factura', 'garantia', 'renovacion', 'certificado'];
+---
+<Base titulo="Precios del curso de IA para empresas | Alfabeta" descripcion="Desde 1 hasta 250 personas, un solo precio por empresa y año. Curso, evaluación, certificados y dossier del artículo 4 incluidos. Garantía de 14 días." jsonld={[productoLd, faqLd(claves), migasLd([['Precios', '/precios']])]}>
+  <section class="banda pb-14 pt-8 lg:pb-20 lg:pt-14"><div class="hoja">
+    <h1>Un precio por empresa, no por persona</h1>
+    <p class="entrada mt-4">¿Cuántos sois? Ese es tu plan. Los tres llevan el curso completo, los certificados y el dossier.</p>
+    <div class="mt-9" data-tarea-principal><TablaPlan titulo="h2" /></div>
+    <p class="mt-6">Pagas con tarjeta en la pasarela de Stripe: nosotros no vemos ni guardamos los datos de la tarjeta. ¿Sois más de 250? Escribe a <a href="mailto:hola@alfabeta.es">hola@alfabeta.es</a>.</p>
+  </div></section>
+  <section class="seccion" aria-labelledby="incluye"><div class="hoja grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+    <div><h2 id="incluye">Qué recibes con cualquier plan</h2><div class="mt-6"><ListaVisto items={['Curso en línea de ocho módulos, con casos distintos según el puesto', 'Evaluación final de diez preguntas, con los intentos que hagan falta', 'Certificado a nombre de cada persona, con código que cualquiera puede comprobar', 'Dossier en PDF: registro de formación, política de uso de IA e inventario de herramientas', 'Actualizaciones durante 12 meses si cambia la norma o cambian las herramientas']} /></div></div>
+    <div class="ficha self-start"><h3>{GARANTIA_DIAS} días para echarte atrás</h3><p class="mt-2">Si nadie ha completado un módulo, te devolvemos el importe entero. Basta con un correo.</p><h3 class="mt-6">Sin renovación automática</h3><p class="mt-2">Al cabo del año decides tú. Los certificados que ya tengáis siguen siendo válidos y comprobables.</p></div>
+  </div></section>
+  <Testimonios />
+  <section class="seccion banda" aria-labelledby="quien"><div class="hoja grid gap-6 lg:grid-cols-[4fr_7fr] lg:gap-16"><h2 id="quien">¿Prefieres preguntar antes?</h2><Docente /></div></section>
+  <Faq claves={claves} />
+  <script>import { evento } from '../lib/cliente/evento'; evento('precios_vista');</script>
+</Base>

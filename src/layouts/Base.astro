@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import Marca from '../components/Marca.astro';
+import { MARCA, SITE, CORREO, TITULAR } from '../consts';
+interface Props { titulo: string; descripcion: string; noindex?: boolean; jsonld?: object[]; imagen?: string; tipo?: string; aula?: boolean }
+const { titulo, descripcion, noindex = false, jsonld = [], imagen, tipo = 'website', aula = false } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = new URL(ruta, SITE).href;
+const grafo = [
+  { '@type': 'Organization', '@id': `${SITE}/#org`, name: MARCA, url: SITE, email: CORREO, logo: `${SITE}/icono.svg`, founder: { '@type': 'Person', '@id': `${SITE}/#titular`, name: TITULAR.nombre, jobTitle: TITULAR.cargo } },
+  { '@type': 'WebSite', '@id': `${SITE}/#web`, url: SITE, name: MARCA, inLanguage: 'es-ES', publisher: { '@id': `${SITE}/#org` } },
+  ...jsonld,
+];
+const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'], ['/aula', 'Entrar']];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={tipo} /><meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonical} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content={MARCA} />
+    <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/compartir.jpg', SITE).href} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* El navegador adelanta la página cuando el dedo o el ratón van hacia un enlace. Solo HTML: ni pinta ni cuenta visitas. */}
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/aula*', '/api/*', '/certificado/*', '/*.*'] } }] }, eagerness: 'moderate' }] })} />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-blanco focus:p-3">Ir al contenido</a>
+    <header class="cabecera border-b border-linea">
+      <div class="hoja flex flex-wrap items-center justify-between gap-x-6 pb-0 pt-2 sm:py-2 lg:py-3">
+        <a href={aula ? '/aula' : '/'} class="inline-flex min-h-[48px] items-center gap-2.5 !text-tinta no-underline"><Marca /></a>
+        <div class="flex flex-wrap items-center gap-x-6">
+          <nav aria-label="Principal"><ul class="flex flex-wrap gap-x-5 sm:gap-x-6">
+            {(aula ? [['/', 'Volver a la web']] : nav).map(([href, t]) => <li><a href={href} aria-current={ruta === href ? 'page' : undefined} class="enlace-nav">{t}</a></li>)}
+          </ul></nav>
+          {!aula && ruta !== '/diagnostico' && <a class="boton !hidden lg:!inline-flex" href="/diagnostico">Diagnóstico gratis</a>}
+        </div>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="bg-azul-noche py-12 text-blanco">
+      <div class="hoja grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[5fr_4fr_3fr]">
+        <div class="col-span-2 md:col-span-1"><p class="text-[length:var(--t-md)] font-[800]">{MARCA}</p>
+          <p class="mt-3">Formación en alfabetización en IA para pymes. Lo lleva {TITULAR.nombre}, {TITULAR.cargo.charAt(0).toLowerCase() + TITULAR.cargo.slice(1)}.</p>
+          <p class="mt-3 text-[length:var(--t-xs)]">Las ilustraciones de esta web están generadas con IA.</p>
+          <p class="mt-3"><a class="inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`mailto:${CORREO}`}>{CORREO}</a>{TITULAR.telefono && <a class="ml-5 inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`tel:${TITULAR.telefono.replace(/\s/g, '')}`}>{TITULAR.telefono}</a>}</p></div>
+        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}</ul>)}
+      </div>
+    </footer>
+    <script>
+      // Lo que llega desde abajo al hacer scroll recibe `en-vista` una vez; lo que ya se ve al cargar no se mueve.
+      let primera = true;
+      const o = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { if (!primera) e.target.classList.add('en-vista'); o.unobserve(e.target); } }); primera = false; });
+      document.querySelectorAll('[data-anima]').forEach((e) => o.observe(e));
+    </script>
+    {import.meta.env.PROD && !noindex && <script>import { inject } from '@vercel/analytics'; if (!/^(localhost|127)/.test(location.hostname)) inject();</script>}
+  </body>
+</html>

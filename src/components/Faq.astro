@@ -1,0 +1,10 @@
+---
+import { FAQ, type ClaveFaq } from '../data/faq';
+interface Props { claves: ClaveFaq[] }
+---
+<section class="seccion" aria-labelledby="faq"><div class="hoja grid gap-8 lg:grid-cols-[4fr_7fr] lg:gap-16">
+  <h2 id="faq">Dudas antes de decidir</h2>
+  <div>{Astro.props.claves.map((k) => (
+    <details class="desplegable group border-b border-linea first:border-t"><summary class="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-4 py-3 [&::-webkit-details-marker]:hidden"><h3>{FAQ[k].q}</h3><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="desplegable__flecha flex-none text-azul"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" /></svg></summary><p class="pb-5">{FAQ[k].a}</p></details>
+  ))}</div>
+</div></section>

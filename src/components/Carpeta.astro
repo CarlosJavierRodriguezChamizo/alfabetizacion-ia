@@ -1,0 +1,23 @@
+---
+/** Firma 1: lo que el cliente se queda, dibujado con HTML. Datos de ejemplo y así lo dice. */
+import Visto from './Visto.astro';
+const equipo = [['Lucía Herrero', 'Administración', true], ['Antonio Vela', 'Dirección', true], ['Marta Gil', 'Atención al cliente', true], ['Iván Soto', 'Comercial', false]] as const;
+const reglas = ['Solo herramientas aprobadas', 'Ningún dato de clientes', 'Siempre revisa una persona'];
+---
+<figure data-anima class="carpeta carpeta--archiva" aria-label="Ejemplo de lo que recibe la empresa">
+  <span class="carpeta__pestana">Formación en IA · Taller Ejemplo, S. L.</span>
+  <div class="carpeta__cuerpo">
+    <div class="documento p-4 sm:p-5">
+      <p class="font-bold">Registro de formación</p>
+      <ul class="mt-2">{equipo.map(([n, p, ok]) => (
+        <li class="flex max-w-none items-center justify-between gap-3 border-t border-linea py-2 text-[length:var(--t-xs)] leading-snug"><span><strong>{n}</strong><span class="block text-grafito">{p}</span></span>
+          {ok ? <span class="flex items-center gap-1.5 text-visto"><Visto />Certificado</span> : <span class="text-grafito">Módulo 5 de 8</span>}</li>))}
+      </ul>
+    </div>
+    <div class="mt-3 hidden grid-cols-2 gap-3 sm:grid">
+      <div class="documento p-4"><p class="font-bold">Política de uso de IA</p><ol class="mt-2 grid gap-1 text-[length:var(--t-xs)] leading-snug">{reglas.map((r, i) => <li>{i + 1}. {r}</li>)}</ol></div>
+      <div class="documento p-4"><p class="font-bold">Herramientas que usamos</p><ul class="mt-2 grid gap-1 text-[length:var(--t-xs)] leading-snug"><li>ChatGPT: redactar correos</li><li>Copilot: hojas de cálculo</li></ul></div>
+    </div>
+  </div>
+  <figcaption class="etiqueta mt-2">Ejemplo con datos inventados. El vuestro sale con los de tu empresa.</figcaption>
+</figure>

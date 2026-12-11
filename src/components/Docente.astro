@@ -1,0 +1,11 @@
+---
+/** Quién responde. La foto y el teléfono solo salen si están rellenos en src/consts.ts. */
+import { CORREO, TITULAR } from '../consts';
+---
+<div class="flex flex-col gap-6 sm:flex-row sm:gap-8">
+  {TITULAR.foto && <img src={TITULAR.foto} alt={TITULAR.nombre} width="168" height="168" loading="lazy" class="h-[168px] w-[168px] flex-none rounded-md object-cover" />}
+  <div>
+    <p class="entrada">«Me llamo {TITULAR.nombre} y doy clase de marketing digital e inteligencia artificial en ESIC y en EIG. Si tienes una duda antes de comprar, escríbeme y te contesto yo.»</p>
+    <p class="mt-4"><a class="font-bold" href={`mailto:${CORREO}`}>{CORREO}</a>{TITULAR.telefono && <> · <a class="font-bold" href={`tel:${TITULAR.telefono.replace(/\s/g, '')}`}>{TITULAR.telefono}</a></>} · <a href="/sobre">Más sobre quién está detrás</a></p>
+  </div>
+</div>

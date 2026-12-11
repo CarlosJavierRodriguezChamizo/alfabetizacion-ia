@@ -1,0 +1,97 @@
+URL: https://digital-strategy.ec.europa.eu/es/policies/ai-talent-skills-and-literacy
+Fecha: 2026-12-11
+SHA-256: 227f725e5e8cfbd1f26c8924264eb50eb351cfa3e76a0c5c58fec61a1bc5c46c
+
+Talento, capacidades y alfabetización en materia de IA | Configurar el futuro digital de Europa
+Skip to main content
+Previous itemsNext itemsInicio
+Políticas
+Actividades
+Noticias
+Biblioteca
+Financiación
+Calendario
+Consultas
+AI Office
+Talento, capacidades y alfabetización en materia de IA
+CloseInformation notification
+Esto es una traducción automática facilitada por el servicio eTranslation
+de la Comisión Europea para ayudarle a comprender esta página.
+Por favor,
+lea las condiciones de uso. Para leer la versión original,
+acceda a la página fuente.
+La Comisión pretende aumentar el número de expertos en IA formando y atrayendo a más investigadores y profesionales, y mejorando las capacidades y la alfabetización en materia de IA de los trabajadores y la población en general.
+Alfabetización en materia de IA en el Reglamento de Inteligencia Artificial
+El artículo 4 del Reglamento de Inteligencia Artificial entró en vigor el 2 de febrero de 2025, y posteriormente se modificó a través del Reglamento Ómnibus Digital sobre IA, que entró en vigor a mediados de julio de 2026.
+La alfabetización en materia de IA es un objetivo político importante de la Comisión y una obligación en virtud del Reglamento de Inteligencia Artificial para todos los proveedores y responsables del despliegue de IA. Exige a los proveedores y responsables del despliegue de sistemas de IA que adopten medidas para apoyar el desarrollo de la alfabetización en materia de IA de su personal y de otras personas que se ocupen del funcionamiento y el uso de sistemas de IA en su nombre, teniendo en cuenta sus conocimientos técnicos, experiencia, educación y formación y el contexto en el que se utilizarán los sistemas de IA, y teniendo en cuenta a las personas o grupos de personas en los que se utilizarán los sistemas de IA. Esto no implica que se requiera un cierto nivel de alfabetización en IA de ninguna persona. La Comisión y los Estados miembros tendrán que apoyar los esfuerzos de los proveedores y los responsables del despliegue, en particular cuando sean pymes.
+Las modificaciones de la disposición garantizan su cumplimiento facilitado:
+La alfabetización en materia de IA sigue siendo una obligación para los proveedores y los responsables del despliegue de sistemas de IA, pero no se exige un nivel específico o «suficiente» (artículo 4, apartado 1);
+la Comisión Europea y los Estados miembros deberán seguir apoyando los esfuerzos de los proveedores y los responsables del despliegue, en particular mediante la publicación de ejemplos prácticos (artículo 4, apartado 2);
+El Comité de IA debe adoptar recomendaciones sobre el artículo 4 para apoyar a la Comisión y a los Estados miembros en la promoción de la alfabetización en materia de IA, teniendo en cuenta los marcos de competencias existentes y estableciendo objetivos comunes (artículo 4, apartado 3).
+La supervisión y el cumplimiento del artículo 4 son competencia de las autoridades nacionales de vigilancia del mercado, que comienzan a supervisar y hacer cumplir las normas a partir del 2 de agosto de 2026.
+Mientras tanto, la Comisión prosigue sus actividades en curso para apoyar la alfabetización en materia de IA (véase más adelante) y colabora estrechamente con los Estados miembros en el Consejo de IA para facilitar los esfuerzos de los proveedores y los responsables del despliegue, en particular trabajando en las recomendaciones mencionadas en el artículo 4, apartado 3.
+Actividades en curso en apoyo de la alfabetización en materia de IA
+La Oficina de IA publicó preguntas y respuestas sobre alfabetización en materia de IA que contienen más información sobre los requisitos y la aplicación del artículo 4 y puso en marcha un repositorio de prácticas de alfabetización en materia de IA para apoyar el aprendizaje y el intercambio entre proveedores e implementadores y el público en general.
+El repositorio proporciona actualmente ejemplos de más de 40 iniciativas de alfabetización en IA implementadas por empresas y el sector público y reunidas en dos momentos:
+El primer lote de prácticas se recopiló a través de una encuesta realizada a los participantes en el Pacto sobre la IA entre diciembre de 2024 y febrero de 2025. Para mostrar el repositorio y las actividades relacionadas con el artículo 4 del Reglamento de Inteligencia Artificial, la Oficina de IA también organizó un seminario web del Pacto sobre alfabetización en materia de IA.
+Entre abril y junio de 2025 se abrió una segunda encuesta para incluir otras prácticas de cualquier organización interesada. Esta encuesta podría estar abierta de nuevo en el futuro para recopilar regularmente ejemplos.
+La encuesta está abierta regularmente para actualizar y recopilar más ejemplos.
+El repositorio se renovó para mejorar la capacidad de búsqueda de prácticas y se redactó un informe específico en cooperación con el proyecto financiado por Erasmus+ Artificial Intelligence Skills Alliance (ARISA).
+Si bien la reproducción de las prácticas recogidas en este repositorio vivo no otorga presunción de cumplimiento del artículo 4, el repositorio tiene por objeto fomentar el aprendizaje y el intercambio entre proveedores y responsables del despliegue de sistemas de IA. La Comisión tendrá en cuenta estas prácticas para identificar ejemplos de cumplimiento que se publicarán en la Plataforma Única de Información, de conformidad con el artículo 4, apartado 2.
+Iniciativas de apoyo al talento, las capacidades y la alfabetización en materia de IA
+El 9 de abril de 2025, la Comisión publicó el Plan de Acción del Continente de IA para hacer de Europa un líder mundial en IA.
+Para ampliar la reserva de especialistas en IA de la UE, el Plan de Acción esboza varias iniciativas. Estos tienen por objeto:
+Capacitar a la próxima generación de expertos en IA con sede en la UE aumentando la oferta general de títulos europeos de grado y máster, y doctorados en IA, pero también poniendo en marcha la AI Skills Academy. La Academia ofrece programas de educación y formación sobre IA y, en particular, sobre IA generativa. Mejora las capacidades y el reciclaje profesional de estudiantes y profesionales en sectores clave y desarrolla un título piloto centrado en la IA generativa. Esto permite a los expertos de alto nivel en IA generativa educar y formar a los estudiantes de la Academia de Capacidades en IA, al tiempo que avanzan en su propia investigación en este ámbito. La Academia también pone a prueba un programa de aprendizaje en IA y desarrolla programas de «beca» y «retorno» para atraer a más mujeres al ámbito de la IA. La Academia es un centro que reúne formaciones en materia de IA por sector y, posiblemente, perfiles laborales de otros instrumentos del ecosistema europeo de innovación en IA.
+Incentivar el talento europeo para que se quede y regrese a la UE apoyando el desarrollo de programas de becas de IA. Estos programas permitirán a los doctorandos altamente cualificados de la UE y de fuera de la UE, así como a los jóvenes profesionales que viven fuera de la UE, trabajar en entidades con sede en la UE.
+Atraer y retener talento cualificado en IA de países no pertenecientes a la UE (incluidos investigadores) a través de la iniciativa de la Reserva de Talentos, las oficinas polivalentes de la pasarela jurídica, las asociaciones en materia de talentos y la acción Marie Skłodowska-Curie «MSCA Choose Europe». Esta última acción cofinanciará programas de contratación para atraer a excelentes investigadores internacionales en IA, permitiendo a las universidades y organizaciones de investigación vincular sus subvenciones MSCA a perspectivas a largo plazo dentro de la institución, incluidos, por ejemplo, concursos para puestos permanentes.
+Para seguir apoyando la mejora de las capacidades y el reciclaje profesional de los trabajadores, el Plan de Acción se centra en el papel de los centros europeos de innovación digital, que aumentarán las capacidades y los servicios de formación en materia de IA.
+Para aumentar la comprensión de la IA por parte de los ciudadanos de la UE, el Plan de Acción subraya la importancia de sensibilizar sobre la alfabetización en materia de IA y fomentar el diálogo sobre la IA para todos, en particular a través de las iniciativas iniciadas en el contexto de la aplicación del artículo 4 del Reglamento de Inteligencia Artificial.
+En octubre de 2025, la Comisión publicó la Estrategia de Aplicación de la IA para apoyar la adopción y la integración de la IA en sectores estratégicos clave (por ejemplo, asistencia sanitaria, movilidad, cultura, creación y medios de comunicación) y en el sector público.
+Sobre la base de las ambiciosas acciones del Plan de Acción para el Continente de IA, la Estrategia de Aplicación de la IA sigue un enfoque impulsado por las partes interesadas y propone iniciativas emblemáticas sectoriales. La Estrategia también introduce acciones de apoyo para abordar los retos y necesidades intersectoriales, incluidas tres prioridades relacionadas con la mano de obra.
+1 - Trabajadores alfabetizados en IA para todos los sectores
+Con la creciente integración de la IA en el lugar de trabajo, es importante garantizar un uso responsable y beneficioso de la IA por parte de todos los trabajadores. Con este fin, la estrategia promueve una sólida alfabetización en materia de IA para cada sector y acciones específicas. La Comisión:
+Facilitar el acceso a formaciones de alfabetización en materia de IA adaptadas a los sectores y los perfiles laborales. La Academia de Capacidades en materia de IA es un centro que agrupa cursos de otras iniciativas sectoriales financiadas por la UE, como los centros europeos de innovación digital, las factorías de IA, las comunidades de conocimiento e innovación del EIT y la Academia de la Europa Interoperable.
+Involucrar a los socios de la industria en los esfuerzos de mejora de las capacidades y reciclaje profesional en materia de IA, en particular a través del Pacto por las Capacidades. También desplegará la Garantía de Capacidades, anunciada en la Unión de las Capacidades, para los trabajadores de sectores en proceso de reestructuración o en riesgo de desplazamiento.
+La Comisión también fomenta el uso práctico y la adopción de competencias derivadas de marcos como el Marco de Competencias Digitales y el Marco de Alfabetización en materia de IA para la Educación Primaria y Secundaria.
+2 - Expertos sectoriales en IA para sectores con mayor intensidad digital
+Para sectores más intensos desde el punto de vista digital (como la movilidad, la energía, el medio ambiente y los medios de comunicación), la Comisión está invirtiendo para crear expertos sectoriales en IA y empresarios brillantes a través de:
+programas educativos («IA para empresas») que formen perfiles multidisciplinares capaces de desarrollar aplicaciones de IA para sectores concretos (por ejemplo, ingenieros de IA especializados en el sector de la energía);
+El Laboratorio de Emprendedores de IA que empareja a graduados de IA de alto potencial con mentores experimentados de empresas de IA, brindando oportunidades para compartir conocimientos, establecer redes e incubar nuevas ideas y asociaciones comerciales.
+3 - Seguimiento activo del impacto de la IA en el mercado laboral
+La Comisión puso en marcha una licitación para un Observatorio de la IA, que supervisará el impacto de la IA en el mercado laboral teniendo en cuenta las posibles diferencias entre grupos demográficos, sectores y regiones. El objetivo es anticipar las necesidades del mercado, detectar posibles perturbaciones y apoyar el desarrollo de políticas adecuadas e inclusivas, que incluyan la promoción de la transición de capacidades y la lucha contra las desigualdades estructurales.
+El Marco de Alfabetización en materia de IA para la Educación Primaria y Secundaria, desarrollado en cooperación con la OCDE, se puso en marcha en junio de 2026. Este marco, disponible en todas las lenguas oficiales de la UE, proporciona una referencia común a las competencias que los jóvenes necesitan para utilizar e interactuar de manera crítica con las herramientas de IA en sus prácticas cotidianas y educativas. Está estructurado en 19 competencias en torno a 4 ámbitos:
+Comprometerse con la IA
+Crear con IA
+Gestionar la IA
+Forma AI
+El marco, complementado con materiales prácticos, contribuirá a la evaluación PISA 2029, que pondrá a prueba la alfabetización mediática y en materia de IA como parte de su ámbito innovador. Sobre la base de este marco, el paquete de educación y capacidades contribuye a integrar la alfabetización en materia de IA en las escuelas y los programas educativos, mediante actividades de desarrollo de capacidades para los Estados miembros, así como el desarrollo y la difusión de recursos multilingües de aprendizaje y formación para estudiantes y profesores. El paquete también prevé el desarrollo de resultados de aprendizaje de referencia adecuados a la edad y orientaciones de evaluación para la alfabetización en materia de IA. Esto apoyará un certificado piloto de alfabetización en materia de IA para los alumnos, en el curso escolar 2027/2028. La iniciativa está en consonancia con la propuesta de Ley KIDS de la UE y el Reglamento de Inteligencia Artificial, incluido el artículo 4.
+Paralelamente, la Unión de las Competencias apoya el desarrollo del capital humano y refuerza la competitividad en la UE. La Comunicación se centra en cuatro líneas de trabajo:
+Desarrollar habilidades para la vida a través de una base educativa sólida
+mejora de las capacidades y reciclaje profesional para garantizar unas capacidades orientadas al futuro
+difundir y asignar capacidades para liberar todo el potencial del mercado único;
+atraer y retener capacidades de terceros países para hacer frente a la escasez de capacidades y desarrollar los mejores talentos de Europa;
+La Comunicación sobre la Unión de las Competencias va acompañada de un plan de acción sobre capacidades básicas y un plan estratégico de educación en CTIM. Estas iniciativas tienen por objeto mejorar las capacidades en ciencia, tecnología, ingeniería y matemáticas, promover las carreras CTIM, atraer a más niñas y mujeres e impulsar la preparación frente a las transiciones digital y de tecnologías limpias. La Comunicación sobre la Unión de las Capacidades también anunció una hoja de ruta para 2030 sobre el futuro de la educación y las capacidades digitales y una iniciativa sobre la IA en la educación. Este último apoyará el desarrollo de la alfabetización en materia de IA para la educación primaria y secundaria y fomentará la adopción estratégica y ética de la IA en la educación. Esto incluye el apoyo y el desarrollo de capacidades para los profesores y las instituciones educativas.
+Otras iniciativas políticas:
+Iniciativas en materia de capacidades digitales
+Plan de Acción de Educación Digital, incluida su Acción 6 - Espacio Europeo de Educación
+Marco de competencias digitales para los ciudadanos (DigComp)
+Iniciativas de alfabetización mediática
+Marco de alfabetización en materia de IA para escuelas primarias y secundarias
+Repositorio vivo para fomentar el aprendizaje y el intercambio sobre alfabetización en materia de IA
+Enlaces rápidos
+Repositorio de prácticas de alfabetización en materia de IA
+AI Literacy - Preguntas & Respuestas
+Plan de Acción para el Continente de IA
+Aplicar la estrategia de IA
+Contenidos relacionados
+Visión general
+Reglamento de Inteligencia Artificial
+El Reglamento de Inteligencia Artificial es el primer marco jurídico de la historia en materia de IA, que aborda los riesgos de la IA y posiciona a Europa para desempeñar un papel de liderazgo a escala mundial.
+Repositorio de prácticas de alfabetización en materia de IA
+La Comisión puso en marcha un repositorio de prácticas de alfabetización en materia de IA, que...
+Otros
+AI Literacy - Preguntas & Respuestas
+El artículo 4 del Reglamento de IA exige a los proveedores y responsables del despliegue de sistemas...
+Last update
+26 noviembre 2026
+Imprimir como PDF

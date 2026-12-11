@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Captura from '../components/Captura.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import TablaPlan from '../components/TablaPlan.astro';
+import ListaVisto from '../components/ListaVisto.astro';
+import Certificado from '../components/Certificado.astro';
+import BarraAccion from '../components/BarraAccion.astro';
+import Faq from '../components/Faq.astro';
+import indice from '../generado/curso-indice.json';
+import { cursoLd, faqLd, migasLd } from '../data/jsonld';
+import type { ClaveFaq } from '../data/faq';
+import { EVALUACION, HORAS_CURSO, horasTexto } from '../consts';
+const claves: ClaveFaq[] = ['tecnico', 'duracion', 'obligatorio', 'chatgpt', 'certificado'];
+const modulos = indice as { slug: string; numero: string; titulo: string; duracion_min: number; objetivos: string[] }[];
+---
+<Base titulo="Curso de alfabetización en IA para empresas | Alfabeta" descripcion="Ocho módulos prácticos, con casos para dirección, ventas, administración y atención al cliente. Evaluación, certificado verificable y dossier del art. 4." jsonld={[cursoLd, faqLd(claves), migasLd([['El curso', '/curso']])]}>
+  <section class="hoja grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-14">
+    <div><h1>Aprender a usar la IA en el puesto de cada uno</h1>
+      <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
+      <p class="mt-7" data-tarea-principal><a class="boton w-full sm:w-auto" href="#planes">Elegir plan para mi empresa</a></p></div>
+    <Ilustracion nombre="equipo" prioridad alt="Cuatro compañeros de una pequeña empresa, de edades y oficios distintos, siguen una explicación alrededor de un portátil" class="rounded-md" />
+  </section>
+  <div class="border-y border-linea"><div class="hoja py-7"><h2 class="sr-only">En resumen</h2><dl class="grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-3">
+      {[['Módulos', String(modulos.length)], ['Tiempo', `${String(HORAS_CURSO).replace('.', ',')} horas, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
+  </dl></div></div>
+  <section class="seccion banda" aria-labelledby="temario"><div class="hoja">
+    <h2 id="temario">Temario, módulo a módulo</h2>
+    <ol class="mt-8 grid gap-3 md:grid-cols-2 md:gap-5" data-temario>{modulos.map((m) => (
+      <li class="ficha max-w-none overflow-hidden !p-0"><details open class="desplegable modulo">
+        <summary><Ilustracion nombre={`modulo-${Number(m.numero)}`} sizes="(min-width: 768px) 560px, 180px" class="modulo__img" />
+          <span class="modulo__titulo"><h3><span class="text-azul">{Number(m.numero)}.</span> {m.titulo}</h3><span class="etiqueta block">{m.duracion_min} minutos</span></span>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" class="desplegable__flecha modulo__flecha"><path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
+        <ul class="list-disc pb-5 pl-10 pr-5 sm:pb-7 sm:pl-12 sm:pr-7">{m.objetivos.map((o) => <li>{o}</li>)}</ul></details></li>))}</ol>
+    {/* En el móvil el temario llega plegado: ocho líneas que se abren al tocar. Antes de pintar, para que nada salte. */}
+    <script is:inline>if (matchMedia('(max-width: 767px)').matches) document.querySelectorAll('[data-temario] details').forEach(function (d) { d.open = false; });</script>
+  </div></section>
+  <section class="seccion" aria-labelledby="puestos"><div class="hoja">
+    <h2 id="puestos">El módulo 2 cambia según el puesto</h2>
+    <p class="mt-4">La base es común. Los casos prácticos no: quien lleva las nóminas y quien atiende el teléfono no necesitan lo mismo.</p>
+<table class="tabla mt-6"><thead><tr><th scope="col">Itinerario</th><th scope="col">Con qué practica</th></tr></thead><tbody>
+          {[['Dirección', 'Resumir informes, preparar decisiones, elegir herramientas y saber qué delegar'], ['Comercial y marketing', 'Propuestas, correos de seguimiento, textos para la web y redes sin inventar datos'], ['Administración y RRHH', 'Hojas de cálculo, reclamar facturas, actas, ofertas de empleo sin filtrar personas con IA'], ['Atención al cliente', 'Respuestas tipo, quejas difíciles, guías internas y cuándo pasar a una persona'], ['General', 'Correo, resúmenes y documentos, para cualquier puesto']].map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}
+        </tbody></table>
+  </div></section>
+  <section class="seccion banda" aria-labelledby="herramientas"><div class="hoja">
+    <h2 id="herramientas">Con las herramientas que ya usáis</h2>
+    <p class="mt-4">El curso no vende ningún programa. Lo que se aprende vale para ChatGPT, Copilot, Claude o Gemini.</p>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <div><h3 class="mb-4">Pedir sin dar datos</h3><Captura src="/capturas/copilot-factura.webp" alto={675} herramienta="la búsqueda de Copilot" fecha="11-12-2026" alt="Copilot escribe un correo para reclamar una factura vencida, con huecos para el nombre y el importe" /><p class="mt-3">Se pide con huecos. El nombre y el importe los pones tú después, en tu correo.</p></div>
+      <div><h3 class="mb-4">Saber cuándo parar</h3><Captura src="/capturas/chatgpt-nomina.webp" alto={660} herramienta="ChatGPT" fecha="11-12-2026" alt="ChatGPT explica en tres pasos cómo comprobar la retención de IRPF y al final se ofrece a seguir si le das el salario y la situación familiar" /><p class="mt-3">La explicación sirve. Los datos personales que pide al final, no hace falta dárselos.</p></div>
+    </div>
+    <p class="etiqueta mt-6">Alfabeta no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
+  </div></section>
+  <section class="seccion" aria-labelledby="papel"><div class="hoja">
+    <h2 id="papel">Lo que queda por escrito</h2>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
+      <Certificado ejemplo nombre="Nombre y apellidos" empresa="Tu empresa, S. L." fecha="día del examen" codigo="ALF-XXXXX-XXXXX" />
+      <div><h3>Un certificado que se puede comprobar</h3>
+        <p class="mt-2">Se aprueba con un {EVALUACION.notaMinima} %. Quien no llega repite, con preguntas nuevas. Cualquiera puede <a href="/certificado">comprobar el código</a> en nuestra web.</p>
+        <h3 class="mt-8">Y el dossier de la empresa</h3>
+        <div class="mt-3"><ListaVisto items={['Registro de formación: persona, itinerario, fecha, horas, contenidos y nota', 'Política de uso de IA rellenada con vuestros datos', 'Inventario de las herramientas de IA que usáis y para qué', 'Fecha de la próxima revisión']} /></div></div>
+    </div>
+  </div></section>
+  <section class="seccion banda" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><div class="mt-9"><TablaPlan /></div></div></section>
+  <Faq claves={claves} />
+  <BarraAccion href="/diagnostico">Ver qué nos falta, gratis</BarraAccion>
+</Base>

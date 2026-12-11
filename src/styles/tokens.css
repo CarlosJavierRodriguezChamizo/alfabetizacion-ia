@@ -1,0 +1,45 @@
+/* Alfabeta — tokens del design system (docs/DESIGN-SYSTEM.md). Única fuente de color,
+   tipografía y espacio. Los componentes no usan valores sueltos: solo estas variables. */
+:root {
+  /* Color */
+  --blanco: #FFFFFF;
+  --niebla: #F1F5FA;      /* bandas de sección, campos de apoyo */
+  --tinta: #14213A;       /* texto */
+  --grafito: #4B5768;     /* texto secundario */
+  --linea: #C5D0DD;       /* bordes y separadores */
+  --azul: #1B4F9C;        /* acción: botones, enlaces, avance. Nada más */
+  --azul-noche: #12356B;  /* botón al pasar por encima, pie */
+  --azul-claro: #DCE8F6;  /* opción elegida, banda del diagnóstico */
+  --carpeta: #F3DFA8;     /* cartulina: solo la carpeta y sus pestañas */
+  --carpeta-borde: #D9BE74;
+  --subrayador: #FFE070;
+  --visto: #1C7349;       /* hecho, correcto */
+  --alerta: #B42318;      /* error, "así no" */
+
+  /* Tipografía: una sola familia, autoalojada en public/fonts/ */
+  --f-texto: 'Alfabeta Cifras', 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --t-xs: 1rem;       /* 16 */
+  --t-base: 1.125rem; /* 18 */
+  --t-md: 1.3125rem;  /* 21 */
+  --t-lg: 1.5rem;     /* 24 */
+  --t-xl: 1.875rem;   /* 30 */
+  --t-2xl: 2.375rem;  /* 38 */
+  --t-3xl: 3.375rem;  /* 54 */
+  --interlineado: 1.55;
+  --medida: 64ch;
+
+  /* Movimiento (§11). Solo transform, opacity y trazos: nada que mueva la página */
+  --rapido: 120ms;    /* respuesta al toque */
+  --medio: 240ms;     /* algo entra o se abre */
+  --lento: 480ms;     /* un trazo que se dibuja */
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Espacio */
+  --u: 8px;
+  --seccion: 88px;
+  --radio: 6px;
+  --borde: 1px solid var(--linea);
+  --sombra-hoja: 0 1px 2px rgb(20 33 58 / 0.14), 0 6px 14px rgb(20 33 58 / 0.08); /* solo documentos */
+}
+@media (max-width: 640px) { :root { --seccion: 56px; } }

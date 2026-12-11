@@ -1,0 +1,11 @@
+---
+interface Props { titulo: string; descripcion: string; slug: string; silo: string; minutos: number; imagen?: string }
+const { titulo, descripcion, slug, silo, minutos, imagen } = Astro.props;
+---
+<li class="ficha-articulo max-w-none border-t border-linea py-6 sm:flex sm:gap-7">
+  {imagen && <img src={imagen} alt="" width="1600" height="900" loading="lazy" class="mb-4 h-auto w-full flex-none self-start rounded-md sm:mb-0 sm:w-64" />}
+  <div>
+  <h2 class="!text-[length:var(--t-lg)]"><a href={`/blog/${slug}`}>{titulo}</a></h2>
+  <p class="mt-2">{descripcion}</p>
+  <p class="etiqueta mt-2">{silo} · {minutos} min de lectura</p></div>
+</li>

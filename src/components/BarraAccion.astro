@@ -1,0 +1,18 @@
+---
+/** Botón fijo abajo, solo en el móvil. Sale cuando el botón del principio ya no se ve y se esconde donde estorba:
+ *  formularios, planes (`data-sin-barra`) y pie. Sin JavaScript no aparece. */
+interface Props { href: string }
+---
+<div class="barra-accion" data-barra inert><a class="boton w-full" href={Astro.props.href}><slot /></a></div>
+<script>
+  const barra = document.querySelector<HTMLElement>('[data-barra]'), inicio = document.querySelector('[data-tarea-principal]');
+  if (barra && inicio) {
+    const dentro = new Set<Element>();
+    const o = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? dentro.add(e.target) : dentro.delete(e.target)));
+      const ver = !dentro.size && inicio.getBoundingClientRect().bottom < 0;
+      barra.classList.toggle('a-la-vista', ver); barra.inert = !ver;
+    });
+    [inicio, ...document.querySelectorAll('[data-sin-barra], body > footer')].forEach((e) => o.observe(e));
+  }
+</script>

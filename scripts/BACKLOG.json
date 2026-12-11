@@ -1,0 +1,26 @@
+{
+  "config": {
+    "max_tareas_por_dia": 6,
+    "areas_validas": ["ux", "seo", "cro", "backend", "seguridad", "editor", "curso"],
+    "rutas_prohibidas": [
+      "src/content/blog/**",
+      "src/content/curso/**",
+      "scripts/calendario.json",
+      "scripts/linkedin/**",
+      ".github/**"
+    ],
+    "excepciones_por_area": {
+      "editor": ["src/content/blog/**"],
+      "curso": ["src/content/curso/**"],
+      "_nota": "src/content/blog/** es del editor (y de la routine de publicación de las 08:00); src/content/curso/** es del instructor; scripts/calendario.json solo lo escribe el estratega-ceo; scripts/linkedin/** solo la routine de LinkedIn."
+    },
+    "ejecutar_tareas_el_dia_de_replanificacion": true,
+    "replanificacion_forzada": {
+      "activa": false,
+      "foco": "",
+      "motivo": "Actívala (true) el día que la Fase 1 esté en producción, con foco 'primeras ventas' y motivo 'lanzamiento: ver encargos E-1, E-2 y E-3 en ESTRATEGIA.md'."
+    },
+    "ultima_replanificacion": null
+  },
+  "tareas": []
+}

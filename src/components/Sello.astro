@@ -1,0 +1,12 @@
+---
+/** Sello circular de texto del certificado. */
+interface Props { texto?: string; centro?: string; tam?: number }
+const { texto = 'ALFABETA · FORMACIÓN VERIFICADA · 2026 · ', centro = 'ART. 4', tam = 168 } = Astro.props;
+const id = `s${Math.abs([...texto].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7))}`;
+---
+<svg viewBox="0 0 200 200" width={tam} height={tam} role="img" aria-label={`Sello: ${texto.replace(/ · $/, '')}`} class="sello text-azul">
+  <g fill="none" stroke="currentColor"><circle cx="100" cy="100" r="94" stroke-width="3" /><circle cx="100" cy="100" r="62" stroke-width="1.5" /></g>
+  <defs><path id={id} d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" /></defs>
+  <text fill="currentColor" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="700" font-size="15"><textPath href={`#${id}`} textLength="460">{texto}</textPath></text>
+  <text x="100" y="108" text-anchor="middle" fill="currentColor" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="800" font-size="27">{centro}</text>
+</svg>

@@ -1,0 +1,38 @@
+name: Fuentes — refrescar extractos oficiales
+# La routine corre en un entorno con red restringida. Aquí (GitHub Actions, red abierta)
+# se descargan las fuentes de scripts/fuentes/manifiesto.json y quedan en el repo, con
+# URL, fecha y SHA-256, para que los agentes contrasten cifras sin salir a internet.
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Actualizar fuentes
+        id: actualizar
+        continue-on-error: true
+        run: node scripts/actualizar-fuentes.mjs
+      - name: Commitear si hay cambios
+        if: always()
+        run: |
+          [ -z "$(git status --porcelain scripts/fuentes/)" ] && exit 0
+          echo "::warning::Alguna fuente oficial ha cambiado: revisa lo que dependa de ella."
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/fuentes/
+          git commit -m "fuentes: cambios en las fuentes oficiales"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Señalar fallos
+        if: always() && steps.actualizar.outcome == 'failure'
+        run: exit 1

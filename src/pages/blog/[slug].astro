@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { migasLd } from '../../data/jsonld';
+import { SITE } from '../../consts';
+export async function getStaticPaths() {
+  const hoy = new Date();
+  return (await getCollection('blog', (a) => !a.data.draft && a.data.pubDate <= hoy)).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const d = a.data, url = `${SITE}/blog/${a.id}`;
+const fecha = (f: Date) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }).format(f);
+const ld = [
+  { '@type': 'BlogPosting', '@id': `${url}#articulo`, headline: d.title, description: d.description, datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(), inLanguage: 'es-ES', mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, editor: { '@type': 'Person', name: d.revisadoPor }, citation: d.fuentes, ...(d.heroImage && { image: new URL(d.heroImage, SITE).href }) },
+  { '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  migasLd([['Blog', '/blog'], [d.title, `/blog/${a.id}`]]),
+];
+---
+<Base titulo={d.seoTitle} descripcion={d.description} jsonld={ld} tipo="article" imagen={d.heroImage}>
+  <div class="hoja"><article class="max-w-[820px] pb-16 pt-8 lg:pt-14">
+    <div data-tarea-principal>
+      <p class="etiqueta"><a href="/blog">Blog</a> · {d.silo}</p>
+      <h1 class="mt-2">{d.title}</h1>
+      <p class="etiqueta mt-4">{fecha(d.pubDate)}{d.updatedDate && +d.updatedDate > +d.pubDate && ` · actualizado el ${fecha(d.updatedDate)}`}</p>
+      {d.aiTextGenerated && <p class="etiqueta mt-1">Escrito con IA y revisado por {d.revisadoPor}. <a href="/transparencia-ia">Cómo lo hacemos</a></p>}
+      {d.heroImage && <figure class="mt-8"><img src={d.heroImage} alt={d.heroImageAlt} width="1600" height="900" fetchpriority="high" class="rounded-md" />{d.aiImageGenerated && <figcaption class="etiqueta mt-2">Ilustración generada con IA</figcaption>}</figure>}
+      <div class="prosa mt-8"><Content /></div>
+      <CTA tipo="diagnostico" />
+    </div>
+  </article></div>
+</Base>

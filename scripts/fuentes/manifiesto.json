@@ -1,0 +1,10 @@
+{
+  "_nota": "Fuentes oficiales que .github/workflows/fuentes.yml descarga cada lunes a scripts/fuentes/<id>.txt (con URL, fecha y SHA-256). Nunca inventes una URL: si no la conoces exacta, no_descargable_aun: true.",
+  "fuentes": [
+    { "id": "rgia-2024-1689-es", "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079", "descripcion": "Reglamento (UE) 2024/1689 de IA, texto original en español publicado en el BOE (EUR-Lex rechaza la descarga automática). No incluye los cambios posteriores", "anclas": [] },
+    { "id": "ce-faq-alfabetizacion-ia", "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers", "descripcion": "FAQ de la Comisión sobre alfabetización en IA (art. 4), incluye cambios del Digital Omnibus", "anclas": [] },
+    { "id": "ce-politica-alfabetizacion-es", "url": "https://digital-strategy.ec.europa.eu/es/policies/ai-talent-skills-and-literacy", "descripcion": "Página de la Comisión sobre talento y alfabetización en IA (ES)", "anclas": [] },
+    { "id": "aesia-art4", "url": "https://aesia.digital.gob.es/en/present/resourcesria-articulo-4", "descripcion": "Recursos de AESIA sobre el artículo 4", "anclas": [] },
+    { "id": "rgia-consolidado-omnibus", "url": "", "descripcion": "Texto consolidado del Reglamento tras el Digital Omnibus en EUR-Lex: localizar la URL del consolidado vigente", "anclas": [], "no_descargable_aun": true }
+  ]
+}

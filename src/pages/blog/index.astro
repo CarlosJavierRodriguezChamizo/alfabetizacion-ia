@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FichaArticulo from '../../components/FichaArticulo.astro';
+import CTA from '../../components/CTA.astro';
+const hoy = new Date();
+const arts = (await getCollection('blog', (a) => !a.data.draft && a.data.pubDate <= hoy)).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+---
+<Base titulo="Blog: IA para pymes explicada con ejemplos | Alfabeta" descripcion="Guías claras sobre IA en la pyme: qué dice el Reglamento, cómo usar ChatGPT sin regalar datos y qué tareas merece la pena delegar. Con fuentes oficiales.">
+  <div class="hoja"><section class="pb-12 pt-8 lg:pt-14">
+    <h1>IA para pymes, con ejemplos</h1><p class="mt-4">Cada artículo responde una pregunta y enlaza a la fuente oficial.</p>
+    {arts.length ? <ol class="mt-10" data-tarea-principal>{arts.map((a) => <FichaArticulo titulo={a.data.title} descripcion={a.data.description} slug={a.id} imagen={a.data.heroImage} silo={a.data.silo} minutos={Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 220))} />)}</ol>
+      : <div class="mt-6 max-w-[820px]" data-tarea-principal><p>Todavía no hay artículos. Mientras llega el primero, puedes empezar por aquí:</p><CTA tipo="diagnostico" /></div>}
+  </section></div>
+</Base>

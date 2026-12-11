@@ -1,0 +1,57 @@
+{
+  "name": "alfabeta",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/generar.mjs",
+    "generar": "node scripts/generar.mjs",
+    "dev": "npm run generar && astro dev",
+    "build": "npm run generar && astro build --force",
+    "preview": "astro preview",
+    "check": "astro check && tsc -p tsconfig.api.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "verificar": "npm run generar && node scripts/validate-frontmatter.mjs && node scripts/verificar-vercel-json.mjs && npm run check && npm test && astro build --force && node scripts/verificar-titulos.mjs",
+    "local": "PUBLIC_SUPABASE_URL=http://localhost:4400 PUBLIC_SUPABASE_ANON_KEY=local npm run build && node --import tsx tests/servir.ts",
+    "calendario": "node scripts/calendario.mjs",
+    "recorrido": "PUBLIC_SUPABASE_URL=http://localhost:4417 PUBLIC_SUPABASE_ANON_KEY=local npm run build && node tests/recorrido.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/preact": "^4.1.3",
+    "@astrojs/sitemap": "^3.7.7",
+    "@mdx-js/mdx": "^3.1.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@supabase/auth-js": "^2.120.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@vercel/analytics": "^2.0.1",
+    "astro": "^5.18.2",
+    "autoprefixer": "^10.7.1",
+    "gray-matter": "^4.0.3",
+    "pdf-lib": "^1.17.1",
+    "postcss": "^8.5.34",
+    "preact": "^10.29.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^6.43.2",
+    "stripe": "^23.3.0",
+    "tailwindcss": "^3.4.19",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

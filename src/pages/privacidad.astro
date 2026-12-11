@@ -1,0 +1,25 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Titular from '../components/Titular.astro';
+---
+<Legal titulo="Política de privacidad | Alfabeta" h1="Qué hacemos con tus datos" descripcion="Qué datos personales trata Alfabeta, para qué, con qué base legal, cuánto tiempo, con qué proveedores y cómo pedir que los borremos o los corrijamos.">
+  <h2>Responsable</h2><Titular />
+  <h2>Qué datos, para qué y por qué podemos</h2>
+  <table><thead><tr><th>Cuándo</th><th>Qué datos</th><th>Para qué</th><th>Base legal</th></tr></thead><tbody>
+    <tr><td>Pides el informe del diagnóstico</td><td>Correo y respuestas</td><td>Enviártelo</td><td>Tu petición (art. 6.1.b RGPD)</td></tr>
+    <tr><td>Marcas la casilla de propuestas</td><td>Correo y respuestas</td><td>Escribirte sobre formación en IA</td><td>Tu consentimiento (art. 6.1.a)</td></tr>
+    <tr><td>Compras un plan</td><td>Correo, razón social, CIF y dirección de facturación</td><td>Dar el servicio y facturar</td><td>Contrato y obligación fiscal (art. 6.1.b y c)</td></tr>
+    <tr><td>Haces el curso</td><td>Nombre, correo, avance, nota y certificado</td><td>Dar la formación y acreditarla ante tu empresa</td><td>Interés legítimo de tu empresa en formar a su equipo y acreditarlo (art. 6.1.f)</td></tr>
+    <tr><td>Navegas</td><td>Visitas y pasos del embudo, sin identificarte</td><td>Saber qué funciona</td><td>Interés legítimo (art. 6.1.f)</td></tr>
+    <tr><td>Envías un formulario</td><td>Una huella cifrada de tu IP, que se borra en dos días</td><td>Frenar abusos</td><td>Interés legítimo (art. 6.1.f)</td></tr>
+  </tbody></table>
+  <p>Diagnóstico sin correo: las respuestas no salen de tu navegador.</p>
+  <h2>Quién ve el avance del curso</h2><p>La persona que administra el plan en tu empresa ve tu correo, tu nombre, los módulos hechos, la nota del examen aprobado y tu certificado. No ve qué preguntas fallaste.</p>
+  <h2>El certificado se puede verificar</h2><p>Quien tenga el código puede comprobar tu nombre, la empresa, la fecha, las horas y los contenidos. La página no aparece en buscadores. Si quieres retirarlo, pídelo.</p>
+  <h2>Con qué proveedores</h2>
+  <p>Trabajan por encargo nuestro y solo para esto: Supabase (base de datos y acceso), Vercel (alojamiento y estadísticas sin cookies), Resend (correo) y Stripe (pagos y facturas). Elegimos región europea donde el servicio lo permite. Algunos son empresas de Estados Unidos, así que puede haber transferencias internacionales con las garantías que prevé el RGPD.</p>
+  <h2>Cuánto tiempo</h2>
+  <ul><li>Informe del diagnóstico: 12 meses.</li><li>Comunicaciones comerciales: hasta que nos digas que paremos.</li><li>Formación: lo que dure la licencia y, después, mientras el certificado deba poder verificarse.</li><li>Facturas: los años que exige la ley.</li></ul>
+  <h2>Tus derechos</h2>
+  <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar el consentimiento, en <a href="mailto:hola@alfabeta.es">hola@alfabeta.es</a>. Si crees que no lo hacemos bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+</Legal>

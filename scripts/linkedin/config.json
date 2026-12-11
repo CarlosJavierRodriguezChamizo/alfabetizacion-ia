@@ -1,0 +1,9 @@
+{
+  "_nota": "Rellenar account_id con el ID de la página de empresa en Supermetrics (accounts_discovery con ds_id LIP). Los campos de métricas los rellena la routine la primera vez con field_discovery.",
+  "ds_id": "LIP",
+  "account_id": "",
+  "timezone": "Europe/Madrid",
+  "publicaciones_por_semana": 3,
+  "dias_hora": ["martes 08:30", "miércoles 08:30", "jueves 08:30"],
+  "campos_metricas": {}
+}

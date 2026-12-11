@@ -1,0 +1,43 @@
+name: Datos — refrescar Search Console y negocio
+# Las credenciales viven en GitHub, no en las routines. Este workflow vuelca los datos al
+# repositorio y los agentes solo los leen tras su `git pull`. Corre antes de las 08:00 y
+# de las 14:00 (Madrid), que es cuando trabajan las routines.
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+jobs:
+  refrescar:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Volcar Search Console
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+        run: node scripts/volcar-gsc.mjs
+      - name: Volcar cifras de negocio (agregadas, sin datos personales)
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY_READONLY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/negocio.mjs volcar
+      - name: Commitear si hay cambios
+        run: |
+          [ -z "$(git status --porcelain scripts/datos/)" ] && exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/datos/
+          git commit -m "datos: refrescar métricas"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

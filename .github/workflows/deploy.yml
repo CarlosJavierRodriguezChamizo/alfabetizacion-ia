@@ -1,0 +1,111 @@
+name: Comprobar y avisar
+# Adaptado de tujubilacionanticipada.com. Valida, espera al despliegue de Vercel,
+# promociona a main las ramas de último recurso de las routines y avisa por correo (Resend).
+
+on:
+  push:
+    branches: [main, "claude/auto-publish", "claude/auto-mejora"]
+    paths:
+      - 'src/**'
+      - 'api/**'
+      - 'scripts/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+      - 'vercel.json'
+      - 'package.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    name: Validar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+
+      # Todas las comprobaciones viven en `npm run verificar`, que es lo mismo que las
+      # routines ejecutan antes de cada push. Una sola definición, ninguna sorpresa.
+      - name: Verificar (frontmatter, vercel.json, build, <title>)
+        run: npm run verificar
+
+      # Publica Vercel, que está conectado al repositorio y construye con el mismo
+      # `npm run verificar` (vercel.json): si falla, no se publica. Aquí solo se espera.
+      - name: Esperar a que la web responda
+        if: github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+        env:
+          SITE: ${{ vars.SITE_URL }}
+        run: |
+          sleep 90
+          for i in $(seq 1 12); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -L "https://$SITE")
+            echo "Intento $i — HTTP $STATUS"
+            [ "$STATUS" = "200" ] && exit 0
+            sleep 10
+          done
+          exit 1
+
+      - name: Notificar a IndexNow
+        if: success() && vars.SITE_URL != ''
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
+
+      - name: Promover a main (ramas de último recurso)
+        if: success() && (github.ref == 'refs/heads/claude/auto-publish' || github.ref == 'refs/heads/claude/auto-mejora')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git push origin "HEAD:main" && exit 0
+            git fetch origin main || true
+            if ! git rebase origin/main; then git rebase --abort || true; echo "::error::Conflicto con main"; exit 1; fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Email — informe o publicación
+        if: success() && vars.SITE_URL != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          SITE: ${{ vars.SITE_URL }}
+        run: |
+          case "$COMMIT_MSG" in
+            mejora:*)   SUBJECT="🔧 $SITE — Mejora continua";  BODY=$(cat scripts/ultimo-informe.md 2>/dev/null || echo "Sin informe") ;;
+            linkedin:*) SUBJECT="💼 $SITE — LinkedIn";         BODY=$(cat scripts/linkedin/ultimo-informe.md 2>/dev/null || echo "Sin informe") ;;
+            content:*)  SUBJECT="✅ $SITE — Publicado";        BODY="$COMMIT_MSG
+
+          $(cat scripts/ultimo-informe.md 2>/dev/null)" ;;
+            *) exit 0 ;;
+          esac
+          PAYLOAD=$(jq -n --arg from "$MAIL_FROM" --arg to "$ALERT_EMAIL" --arg s "$SUBJECT" --arg t "$BODY" \
+            '{from: $from, to: $to, subject: $s, text: $t}')
+          curl -s -X POST https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" \
+            -H 'Content-Type: application/json' -d "$PAYLOAD"
+
+      - name: Email — fallo
+        if: failure() && vars.SITE_URL != ''
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          SITE: ${{ vars.SITE_URL }}
+          REPO: ${{ github.repository }}
+        run: |
+          PAYLOAD=$(jq -n --arg from "$MAIL_FROM" --arg to "$ALERT_EMAIL" \
+            --arg s "❌ $SITE — Fallo en el pipeline" \
+            --arg t "Commit: $COMMIT_MSG
+          Logs: https://github.com/$REPO/actions" '{from: $from, to: $to, subject: $s, text: $t}')
+          curl -s -X POST https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" \
+            -H 'Content-Type: application/json' -d "$PAYLOAD"

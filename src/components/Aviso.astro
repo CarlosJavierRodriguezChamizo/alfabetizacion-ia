@@ -1,0 +1,5 @@
+---
+interface Props { tipo?: 'atencion' | 'ok' | 'info' }
+const { tipo = 'info' } = Astro.props;
+---
+<div class={`aviso aviso--${tipo}`}><slot /></div>

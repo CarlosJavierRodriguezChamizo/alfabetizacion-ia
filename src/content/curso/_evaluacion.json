@@ -1,0 +1,525 @@
+{
+ "_nota": "Banco del test. Dueño: instructor. 'correcta' es la posición (0-3) en 'opciones'; la API baraja el orden en cada intento, así que puede ser siempre 0. Las respuestas nunca viajan al navegador.",
+ "preguntas": [
+  {
+   "id": "01-1",
+   "modulo": "01-que-es-la-ia",
+   "pregunta": "Un asistente de IA te da una respuesta muy bien escrita. ¿Qué te dice eso sobre si es cierta?",
+   "opciones": [
+    "Nada: escribe igual de bien lo cierto y lo inventado",
+    "Que es fiable, porque está bien redactada",
+    "Que la ha comprobado en internet",
+    "Que ya la ha revisado una persona"
+   ],
+   "correcta": 0,
+   "porque": "Construye textos probables. La buena redacción no es señal de que el dato sea correcto."
+  },
+  {
+   "id": "01-2",
+   "modulo": "01-que-es-la-ia",
+   "pregunta": "¿Cuál de estas respuestas es más fácil de comprobar?",
+   "opciones": [
+    "El resumen de un documento que le has dado tú",
+    "Una fecha que recuerda de memoria",
+    "El número de una ley que cita sin enlace",
+    "Su opinión sobre un proveedor de tu ciudad"
+   ],
+   "correcta": 0,
+   "porque": "Si el material lo pones tú, puedes comparar el resultado con el original."
+  },
+  {
+   "id": "01-3",
+   "modulo": "01-que-es-la-ia",
+   "pregunta": "¿En cuál de estas tareas suele rendir mejor?",
+   "opciones": [
+    "Cambiar el tono de un correo que ya has escrito",
+    "Decirte de memoria el tipo de IVA de un producto raro",
+    "Saber qué se acordó ayer en tu empresa",
+    "Recordar el teléfono de un organismo"
+   ],
+   "correcta": 0,
+   "porque": "Reescribir es lo que mejor hace. Los datos concretos y lo que no conoce son su punto débil."
+  },
+  {
+   "id": "01-4",
+   "modulo": "01-que-es-la-ia",
+   "pregunta": "¿Qué programa puede llevar IA aunque no converse contigo?",
+   "opciones": [
+    "El que lee facturas y rellena los campos",
+    "Una calculadora de bolsillo",
+    "Un reloj de pared",
+    "Un archivador con etiquetas"
+   ],
+   "correcta": 0,
+   "porque": "Hay IA dentro de muchos programas: leen, ordenan, puntúan o avisan sin escribir una palabra."
+  },
+  {
+   "id": "01-5",
+   "modulo": "01-que-es-la-ia",
+   "pregunta": "¿Cuál es la forma sensata de repartir el trabajo con la IA?",
+   "opciones": [
+    "Ella prepara y tú compruebas y decides",
+    "Ella decide y tú lo envías",
+    "Tú preparas y ella da el visto bueno",
+    "Ella hace y otra IA lo revisa"
+   ],
+   "correcta": 0,
+   "porque": "Sirve para el primer borrador. La última palabra es de una persona."
+  },
+  {
+   "id": "02-1",
+   "modulo": "02-para-que-sirve-en-tu-puesto",
+   "pregunta": "¿Qué tarea es mejor candidata para delegar en la IA?",
+   "opciones": [
+    "Una que cuesta hacer y se comprueba de un vistazo",
+    "Una que nadie sabría comprobar",
+    "Una en la que un error sale caro y no se nota",
+    "Una que lleva datos de salud de un cliente"
+   ],
+   "correcta": 0,
+   "porque": "Compensa cuando hacerla cuesta y revisarla es fácil."
+  },
+  {
+   "id": "02-2",
+   "modulo": "02-para-que-sirve-en-tu-puesto",
+   "pregunta": "¿Qué cuatro partes tiene una buena petición?",
+   "opciones": [
+    "Contexto, tarea, material y formato",
+    "Saludo, pregunta, gracias y despedida",
+    "Título, fecha, firma y sello",
+    "Idioma, precio, plazo y garantía"
+   ],
+   "correcta": 0,
+   "porque": "Quién eres y para quién es, qué quieres, con qué material y cómo lo quieres."
+  },
+  {
+   "id": "02-3",
+   "modulo": "02-para-que-sirve-en-tu-puesto",
+   "pregunta": "Pides un texto y te faltan datos. ¿Qué frase te protege mejor?",
+   "opciones": [
+    "Usa solo estos datos y pregúntame lo que falte",
+    "Hazlo lo más convincente posible",
+    "Completa lo que falte como veas",
+    "Que parezca escrito por un experto"
+   ],
+   "correcta": 0,
+   "porque": "Si no le pones límites, rellena los huecos con algo que suena bien y puede ser falso."
+  },
+  {
+   "id": "02-4",
+   "modulo": "02-para-que-sirve-en-tu-puesto",
+   "pregunta": "Quieres ayuda con un caso real de un cliente. ¿Qué le cuentas?",
+   "opciones": [
+    "La situación, sin nada que permita saber quién es",
+    "Todo el expediente, para que acierte",
+    "El nombre y el teléfono, pero no el DNI",
+    "Solo el nombre, sin nada más"
+   ],
+   "correcta": 0,
+   "porque": "Casi siempre necesitas el método. Los datos de la persona sobran."
+  },
+  {
+   "id": "02-5",
+   "modulo": "02-para-que-sirve-en-tu-puesto",
+   "pregunta": "Llevas cuatro rondas corrigiendo y el texto sigue sin servir. ¿Qué haces?",
+   "opciones": [
+    "Lo escribo yo: ya no ahorro tiempo",
+    "Lo envío como está",
+    "Sigo hasta que salga, cueste lo que cueste",
+    "Pido a un compañero que lo intente con su cuenta personal"
+   ],
+   "correcta": 0,
+   "porque": "Si tarda más que tú, no compensa. Dejarlo también es usarla con criterio."
+  },
+  {
+   "id": "03-1",
+   "modulo": "03-errores-y-como-comprobar",
+   "pregunta": "La IA cita una norma que no conoces. ¿Cómo lo compruebas?",
+   "opciones": [
+    "La busco en la fuente oficial",
+    "Le pregunto si está segura",
+    "Le pido que lo repita con otras palabras",
+    "Miro si el tono es serio"
+   ],
+   "correcta": 0,
+   "porque": "Preguntarle otra vez no comprueba nada: puede mantener el error o cambiar un dato bueno."
+  },
+  {
+   "id": "03-2",
+   "modulo": "03-errores-y-como-comprobar",
+   "pregunta": "¿Por qué cuesta tanto ver lo que un resumen se ha dejado?",
+   "opciones": [
+    "Porque lo que pone está bien y nada llama la atención",
+    "Porque los resúmenes siempre son largos",
+    "Porque la IA avisa en letra pequeña",
+    "Porque solo pasa en otros idiomas"
+   ],
+   "correcta": 0,
+   "porque": "No hay ninguna frase mal escrita. Hay que ir al original y buscar lo que no podía faltar."
+  },
+  {
+   "id": "03-3",
+   "modulo": "03-errores-y-como-comprobar",
+   "pregunta": "¿Cuál de estas preguntas te dará una respuesta más útil?",
+   "opciones": [
+    "¿Qué podría estar mal en este plan?",
+    "¿Verdad que este plan es bueno?",
+    "Confírmame que este plan es correcto",
+    "Dime que no hay problema con este plan"
+   ],
+   "correcta": 0,
+   "porque": "Tiende a darte la razón. Pregunta por los fallos y no por la confirmación."
+  },
+  {
+   "id": "03-4",
+   "modulo": "03-errores-y-como-comprobar",
+   "pregunta": "Has enviado un presupuesto con un error que puso la IA. ¿Quién responde?",
+   "opciones": [
+    "Yo, que lo he enviado",
+    "El fabricante de la IA",
+    "Nadie, porque fue la máquina",
+    "El cliente, por no revisarlo"
+   ],
+   "correcta": 0,
+   "porque": "Quien lo envía responde. Por eso se lee y se comprueba antes."
+  },
+  {
+   "id": "03-5",
+   "modulo": "03-errores-y-como-comprobar",
+   "pregunta": "¿Qué texto necesita la revisión más a fondo?",
+   "opciones": [
+    "Una cláusula para un contrato",
+    "Ideas para el nombre de una carpeta",
+    "Una lista de temas para la comida de Navidad",
+    "Un borrador que vas a tirar"
+   ],
+   "correcta": 0,
+   "porque": "Cuanto más daño haga un error que nadie ve, más hay que comprobar."
+  },
+  {
+   "id": "04-1",
+   "modulo": "04-datos-personales",
+   "pregunta": "¿Qué significa pegar un texto en una herramienta de IA?",
+   "opciones": [
+    "Enviárselo a otra empresa",
+    "Guardarlo solo en tu ordenador",
+    "Nada, porque se borra al cerrar",
+    "Lo mismo que escribirlo en un cuaderno"
+   ],
+   "correcta": 0,
+   "porque": "Sale de tu ordenador. Si no se lo mandarías a un desconocido, no lo pegues."
+  },
+  {
+   "id": "04-2",
+   "modulo": "04-datos-personales",
+   "pregunta": "¿Cuál de estas frases está bien anonimizada?",
+   "opciones": [
+    "Una clienta debe tres facturas desde hace meses",
+    "La dueña de la única farmacia de Villar debe tres facturas",
+    "La mujer del alcalde debe tres facturas",
+    "M. G., del taller de la calle Olmo, debe tres facturas"
+   ],
+   "correcta": 0,
+   "porque": "En las demás, alguien de la zona sabría quién es. Quitar el nombre no siempre basta."
+  },
+  {
+   "id": "04-3",
+   "modulo": "04-datos-personales",
+   "pregunta": "Has pegado por error datos de un cliente en una IA no autorizada. ¿Qué haces primero?",
+   "opciones": [
+    "Avisar hoy a la persona responsable",
+    "Esperar a ver si pasa algo",
+    "Pedirle al chat que lo olvide y no contarlo",
+    "Cambiar de herramienta"
+   ],
+   "correcta": 0,
+   "porque": "La empresa puede tener solo 72 horas para comunicar una brecha. Avisar pronto es lo que más ayuda."
+  },
+  {
+   "id": "04-4",
+   "modulo": "04-datos-personales",
+   "pregunta": "¿Qué cambia si la empresa ha contratado la herramienta?",
+   "opciones": [
+    "Puede haber contrato y garantías, pero se siguen usando los datos justos",
+    "Que ya se puede pegar cualquier cosa",
+    "Que el RGPD deja de aplicarse",
+    "Nada: está prohibida igual"
+   ],
+   "correcta": 0,
+   "porque": "El contrato regula qué se hace con los datos. No convierte en necesario lo que sobra."
+  },
+  {
+   "id": "04-5",
+   "modulo": "04-datos-personales",
+   "pregunta": "¿Cuál de estos datos tiene protección especial en el RGPD?",
+   "opciones": [
+    "Una alergia que consta en una ficha",
+    "El color de un producto",
+    "El horario de la tienda",
+    "El precio de una reparación"
+   ],
+   "correcta": 0,
+   "porque": "Los datos de salud están entre los especialmente protegidos."
+  },
+  {
+   "id": "05-1",
+   "modulo": "05-propiedad-intelectual",
+   "pregunta": "Según la Ley de Propiedad Intelectual, ¿quién puede ser autor?",
+   "opciones": [
+    "La persona que crea la obra",
+    "El programa que la genera",
+    "El ordenador donde se hizo",
+    "Cualquier herramienta con licencia"
+   ],
+   "correcta": 0,
+   "porque": "El artículo 5 habla de la persona natural que crea la obra."
+  },
+  {
+   "id": "05-2",
+   "modulo": "05-propiedad-intelectual",
+   "pregunta": "Quieres una web mejor que la de un competidor. ¿Qué haces?",
+   "opciones": [
+    "Dar a la IA mis diferencias y pedir una estructura",
+    "Pedir que reescriba su página para que no se note",
+    "Copiar su página y cambiar los colores",
+    "Traducir su página a otro idioma y volver al español"
+   ],
+   "correcta": 0,
+   "porque": "Cambiar las palabras de un texto ajeno sigue siendo aprovecharse de él."
+  },
+  {
+   "id": "05-3",
+   "modulo": "05-propiedad-intelectual",
+   "pregunta": "Publicas un vídeo generado que cualquiera tomaría por real. Lo has revisado a fondo. ¿Tienes que avisar de que es artificial?",
+   "opciones": [
+    "Sí, revisarlo no me libra",
+    "No, porque lo he revisado",
+    "Solo si alguien pregunta",
+    "Solo si dura más de un minuto"
+   ],
+   "correcta": 0,
+   "porque": "La excepción por revisión humana es para ciertos textos. No vale para imágenes, audios ni vídeos que pasan por reales."
+  },
+  {
+   "id": "05-4",
+   "modulo": "05-propiedad-intelectual",
+   "pregunta": "Un contrato dice que entregas un texto «original» y lo has hecho con IA. ¿Qué haces?",
+   "opciones": [
+    "Hablarlo con el cliente antes de entregar",
+    "Entregarlo sin decir nada",
+    "Cambiar tres palabras y entregarlo",
+    "Decir que lo escribió un compañero"
+   ],
+   "correcta": 0,
+   "porque": "Puede que hayas prometido derechos que no tienes. Se aclara antes."
+  },
+  {
+   "id": "05-5",
+   "modulo": "05-propiedad-intelectual",
+   "pregunta": "¿Cómo se pide una imagen sin buscar problemas?",
+   "opciones": [
+    "Describiendo colores, formas y composición",
+    "Nombrando a la ilustradora que quieres imitar",
+    "Pidiendo un personaje famoso con otro sombrero",
+    "Subiendo la foto de otra marca como base"
+   ],
+   "correcta": 0,
+   "porque": "Describe lo que quieres ver, no a quién quieres imitar."
+  },
+  {
+   "id": "06-1",
+   "modulo": "06-reglamento-de-ia",
+   "pregunta": "¿Qué pide el artículo 4 a una empresa que usa IA?",
+   "opciones": [
+    "Tomar medidas para apoyar la alfabetización en IA de su gente",
+    "Obtener un certificado oficial",
+    "Contratar a un responsable de IA",
+    "Dejar de usar herramientas gratuitas"
+   ],
+   "correcta": 0,
+   "porque": "Pide medidas. No exige un certificado, un cargo ni un nivel concreto para cada persona."
+  },
+  {
+   "id": "06-2",
+   "modulo": "06-reglamento-de-ia",
+   "pregunta": "Tu empresa solo usa un asistente gratuito para redactar. ¿Qué es para el Reglamento?",
+   "opciones": [
+    "Responsable del despliegue",
+    "Proveedor",
+    "Nada, porque es gratis",
+    "Autoridad de supervisión"
+   ],
+   "correcta": 0,
+   "porque": "Lo es quien usa un sistema de IA bajo su autoridad en una actividad profesional, pague o no."
+  },
+  {
+   "id": "06-3",
+   "modulo": "06-reglamento-de-ia",
+   "pregunta": "Una tienda quiere medir con cámaras si sus empleados están contentos. ¿Puede?",
+   "opciones": [
+    "No: deducir emociones en el trabajo está prohibido",
+    "Sí, si avisa con un cartel",
+    "Sí, si las cámaras son suyas",
+    "Sí, a partir de 2027"
+   ],
+   "correcta": 0,
+   "porque": "El artículo 5 lo prohíbe en el trabajo, salvo por motivos médicos o de seguridad."
+  },
+  {
+   "id": "06-4",
+   "modulo": "06-reglamento-de-ia",
+   "pregunta": "¿Cuál de estos usos es de alto riesgo?",
+   "opciones": [
+    "Un programa que filtra currículos",
+    "Un asistente que resume manuales",
+    "Un corrector de ortografía",
+    "Un generador de ideas para un menú"
+   ],
+   "correcta": 0,
+   "porque": "Los usos para contratar y gestionar a trabajadores están entre los de alto riesgo."
+  },
+  {
+   "id": "06-5",
+   "modulo": "06-reglamento-de-ia",
+   "pregunta": "¿Qué conviene guardar para demostrar las medidas del artículo 4?",
+   "opciones": [
+    "Un registro interno de quién se formó, cuándo y en qué",
+    "Un sello del ayuntamiento",
+    "Una captura de pantalla de ChatGPT",
+    "Nada, porque no se puede demostrar"
+   ],
+   "correcta": 0,
+   "porque": "La Comisión indica que no hace falta certificado y que se puede llevar un registro interno."
+  },
+  {
+   "id": "07-1",
+   "modulo": "07-politica-de-uso",
+   "pregunta": "La política no dice nada de una herramienta nueva. ¿Qué significa?",
+   "opciones": [
+    "Que hay que preguntar antes de usarla",
+    "Que está permitida",
+    "Que está prohibida para siempre",
+    "Que cada uno decide"
+   ],
+   "correcta": 0,
+   "porque": "Si no está escrito, falta decidirlo. Se pregunta."
+  },
+  {
+   "id": "07-2",
+   "modulo": "07-politica-de-uso",
+   "pregunta": "¿Por qué avisar pronto de un error no se castiga?",
+   "opciones": [
+    "Porque si la gente tiene miedo, los fallos se descubren tarde",
+    "Porque los errores no tienen importancia",
+    "Porque lo paga el fabricante",
+    "Porque la ley prohíbe sancionar"
+   ],
+   "correcta": 0,
+   "porque": "Es la regla que sostiene a las demás: un fallo contado a tiempo suele tener arreglo."
+  },
+  {
+   "id": "07-3",
+   "modulo": "07-politica-de-uso",
+   "pregunta": "Tu jefa pide que la IA puntúe a los repartidores para decidir quién sigue. ¿Qué regla choca con eso?",
+   "opciones": [
+    "La IA no decide por sí sola sobre personas",
+    "Solo se usan cuentas de la empresa",
+    "Lo que pasa por real se avisa",
+    "Ninguna"
+   ],
+   "correcta": 0,
+   "porque": "Evaluar o despedir no se deja en manos de una IA. Además es un uso de alto riesgo."
+  },
+  {
+   "id": "07-4",
+   "modulo": "07-politica-de-uso",
+   "pregunta": "¿Por qué se usan las cuentas de la empresa y no las personales?",
+   "opciones": [
+    "Porque la empresa controla las condiciones y los accesos",
+    "Porque escriben mejor",
+    "Porque no cometen errores",
+    "Porque así no hace falta revisar"
+   ],
+   "correcta": 0,
+   "porque": "Con una cuenta personal, lo que escribes se va contigo y nadie puede protegerlo."
+  },
+  {
+   "id": "07-5",
+   "modulo": "07-politica-de-uso",
+   "pregunta": "Un asistente puede enviar correos en tu nombre. ¿Cómo lo configuras?",
+   "opciones": [
+    "Para que prepare y me pida confirmación",
+    "Con permiso permanente para todo",
+    "Con la contraseña del banco, por si acaso",
+    "Para que envíe y me avise después"
+   ],
+   "correcta": 0,
+   "porque": "El asistente prepara y tú confirmas, con el acceso justo para cada tarea."
+  },
+  {
+   "id": "08-1",
+   "modulo": "08-seguridad-y-fraude",
+   "pregunta": "¿Qué tres ingredientes suele tener el fraude del jefe?",
+   "opciones": [
+    "Autoridad, prisa y secreto",
+    "Faltas, colores y enlaces",
+    "Regalos, sorteos y música",
+    "Humor, fotos y saludos"
+   ],
+   "correcta": 0,
+   "porque": "Si ves los tres juntos, para y comprueba por otro canal."
+  },
+  {
+   "id": "08-2",
+   "modulo": "08-seguridad-y-fraude",
+   "pregunta": "Tu jefe te llama, con su voz, y pide una transferencia urgente. ¿Qué haces?",
+   "opciones": [
+    "Cuelgo y le llamo al número que ya tenía",
+    "La hago: he reconocido su voz",
+    "Le pido que me lo repita más despacio",
+    "Le mando un correo respondiendo al último"
+   ],
+   "correcta": 0,
+   "porque": "Una voz se puede imitar. Lo que sirve es comprobar por un canal que tú controlas."
+  },
+  {
+   "id": "08-3",
+   "modulo": "08-seguridad-y-fraude",
+   "pregunta": "Pides un resumen de un PDF y el asistente te propone reenviar tus correos. ¿Qué puede pasar?",
+   "opciones": [
+    "Que el documento lleve instrucciones escondidas",
+    "Que el asistente quiera ayudarte más",
+    "Que el PDF esté en otro idioma",
+    "Que falte memoria en el ordenador"
+   ],
+   "correcta": 0,
+   "porque": "Un documento puede llevar texto oculto para engañar al asistente. No aceptes acciones que no has pedido."
+  },
+  {
+   "id": "08-4",
+   "modulo": "08-seguridad-y-fraude",
+   "pregunta": "Has hecho una transferencia y descubres que era un engaño. ¿Cuál es el primer paso?",
+   "opciones": [
+    "Llamar al banco",
+    "Borrar el correo",
+    "Esperar al lunes",
+    "Contestar al estafador"
+   ],
+   "correcta": 0,
+   "porque": "A veces se puede parar. Después avisa en la empresa, guarda las pruebas y denuncia."
+  },
+  {
+   "id": "08-5",
+   "modulo": "08-seguridad-y-fraude",
+   "pregunta": "Un proveedor avisa por correo de que ha cambiado de cuenta bancaria. ¿Qué haces?",
+   "opciones": [
+    "Llamar al teléfono que ya teníamos de él",
+    "Responder al correo para confirmar",
+    "Cambiarla si el logotipo es correcto",
+    "Cambiarla si no hay faltas de ortografía"
+   ],
+   "correcta": 0,
+   "porque": "El correo puede ser falso o salir de una cuenta robada. Se confirma por otro canal."
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+---
+import { CORREO, TITULAR } from '../consts';
+---
+<ul><li>Titular: {TITULAR.nombre}</li><li>NIF: {TITULAR.nif || 'pendiente de publicar'}</li><li>Domicilio: {TITULAR.domicilio || 'pendiente de publicar'}</li><li>Correo: <a href={`mailto:${CORREO}`}>{CORREO}</a></li></ul>

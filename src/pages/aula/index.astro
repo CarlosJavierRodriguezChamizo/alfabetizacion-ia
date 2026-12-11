@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import Isla from '../../components/islas/Aula';
+---
+<Base titulo="Tu aula | Alfabeta" descripcion="Tu curso, tu avance y tu certificado." noindex aula>
+  <div class="hoja"><section class="min-h-[70vh] max-w-[820px] pb-20 pt-8 lg:pt-14"><div><Isla client:only="preact" /></div></section></div>
+</Base>

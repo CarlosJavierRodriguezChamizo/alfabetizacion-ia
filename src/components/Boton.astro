@@ -1,0 +1,6 @@
+---
+interface Props { href?: string; secundario?: boolean; type?: 'button' | 'submit'; [k: string]: unknown }
+const { href, secundario = false, type = 'submit', ...resto } = Astro.props;
+const clase = ['boton', secundario && 'boton--secundario'].filter(Boolean).join(' ');
+---
+{href ? <a href={href} class={clase} {...resto}><slot /></a> : <button type={type} class={clase} {...resto}><slot /></button>}

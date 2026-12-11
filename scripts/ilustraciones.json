@@ -1,0 +1,26 @@
+{
+  "nota": "Receta única de las ilustraciones de Alfabeta. Para que todas parezcan de la misma mano se repiten cuatro cosas: modelo, semilla, texto de estilo e imagen de referencia. La semilla sola no basta. Para pedir una imagen nueva: `estilo` + ' Subject: ' + escena en inglés, con la carpeta amarilla a la vista.",
+  "herramienta": "Magnific, images_generate",
+  "mode": "gpt-2-6",
+  "seed": 20241689,
+  "resolution": "2k",
+  "references": [{ "type": "style", "identifier": "eIR0Y1sdqL" }],
+  "aspectRatio": { "web": "4:3", "blog": "16:9" },
+  "estilo": "Flat-color editorial illustration, clean modern vector style with flat inks and very subtle paper texture. Limited palette: office blue #1B4F9C, dark navy #14213A, pale blue #DCE8F6, manila folder yellow #F3DFA8, white, natural skin tones. Plain pale blue #DCE8F6 background. Calm, trustworthy, everyday mood, generous negative space. Ordinary Spanish workers, natural proportions, simple friendly faces, work clothes, not corporate models. One yellow manila folder always present in the scene. NO text, NO words, NO letters, NO numbers, NO logos, NO coats of arms, NO robots, NO brains, NO circuits, NO glowing effects, NO gradients.",
+  "escenas": {
+    "archivar": "a woman in her forties, owner of a small company, putting a sheet with a check mark into a yellow manila folder at an office filing cabinet, satisfied, the job is finished",
+    "equipo": "four coworkers of different ages and jobs gathered around one table with a laptop in a small company meeting room, one explaining and the others following with interest",
+    "sector-gestoria": "a woman in her fifties who works at a small Spanish accounting office, at her desk with a laptop, checking a printed sheet with a pen in her hand",
+    "sector-clinica": "a young male receptionist at the front desk of a small physiotherapy clinic, on the desk phone and writing in an appointment book",
+    "sector-tienda": "a shopkeeper in a navy apron behind the counter of a small neighbourhood shoe shop, typing on a tablet while holding a shoe",
+    "sector-taller": "a mechanic in his fifties in navy overalls at a workbench, looking at a laptop and measuring a metal part with a caliper",
+    "modulo-1": "an office worker looking at a chat window with blank bubbles and laying blank paper cards one after another, like choosing the next word",
+    "modulo-2": "a person sorting blank task cards into two piles next to an open laptop, deciding which tasks to delegate",
+    "modulo-3": "a man with glasses comparing a printed sheet with a reference book, one line marked with a small red cross",
+    "modulo-4": "a woman covering with solid navy strips the private lines of a client form before using it",
+    "modulo-5": "two coworkers looking at a printed poster with geometric shapes, one pointing at it, the other shrugging",
+    "modulo-6": "a small business owner calmly reading a thick document with plain blue cover and page markers",
+    "modulo-7": "a woman pinning a one-page checklist on a cork board while a coworker in a warehouse vest reads it",
+    "modulo-8": "an office administrator doubting a mobile phone call while she picks up the landline to double-check"
+  }
+}

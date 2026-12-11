@@ -1,0 +1,10 @@
+---
+/** Ilustración de la serie (receta en scripts/ilustraciones.json). `alt` vacío si solo acompaña a un texto que ya lo dice. */
+interface Props { nombre: string; alt?: string; sizes?: string; prioridad?: boolean; class?: string }
+const { nombre, alt = '', sizes = '(min-width: 1024px) 520px, 100vw', prioridad = false, class: clase = '' } = Astro.props;
+const r = `/ilustraciones/${nombre}`;
+---
+<picture class="contents">
+  <source type="image/avif" srcset={`${r}-480.avif 480w, ${r}-760.avif 760w, ${r}-1120.avif 1120w`} sizes={sizes} />
+  <img src={`${r}-1120.webp`} srcset={`${r}-480.webp 480w, ${r}-1120.webp 1120w`} sizes={sizes} alt={alt} width="1120" height="840" loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} decoding="async" class:list={['h-auto w-full', clase]} />
+</picture>

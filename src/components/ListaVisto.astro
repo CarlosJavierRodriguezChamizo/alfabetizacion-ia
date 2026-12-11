@@ -1,0 +1,5 @@
+---
+import Visto from './Visto.astro';
+interface Props { items: string[] }
+---
+<ul data-anima class="grid gap-3">{Astro.props.items.map((t) => <li class="flex gap-3"><Visto /><span>{t}</span></li>)}</ul>

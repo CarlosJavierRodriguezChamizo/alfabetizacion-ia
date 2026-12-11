@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Captura from '../components/Captura.astro';
+import Carpeta from '../components/Carpeta.astro';
+import Ilustracion from '../components/Ilustracion.astro';
+import Correccion from '../components/Correccion.astro';
+import TablaPlan from '../components/TablaPlan.astro';
+import ListaVisto from '../components/ListaVisto.astro';
+import Docente from '../components/Docente.astro';
+import Testimonios from '../components/Testimonios.astro';
+import BarraAccion from '../components/BarraAccion.astro';
+import Visto from '../components/Visto.astro';
+import Faq from '../components/Faq.astro';
+import { PREGUNTAS } from '../lib/diagnostico';
+import { faqLd } from '../data/jsonld';
+import type { ClaveFaq } from '../data/faq';
+import precios from '../generado/precios.json';
+import { GARANTIA_DIAS, HORAS_CURSO, PLANES, euros, horasTexto } from '../consts';
+const claves: ClaveFaq[] = ['obligatorio', 'chatgpt', 'duracion', 'certificado', 'garantia'];
+const primera = PREGUNTAS[0];
+const desde = euros((precios as Record<string, number>)[PLANES[0].lookupKey]);
+const sectores = [
+  ['gestoria', 'Gestoría o despacho', 'Redactar circulares y resumir normativa', 'Pegar una nómina con nombre y DNI'],
+  ['clinica', 'Clínica', 'Contestar citas y preparar hojas informativas', 'Subir el historial de un paciente'],
+  ['tienda', 'Tienda', 'Escribir fichas de producto y responder opiniones', 'Publicar una característica que el producto no tiene'],
+  ['taller', 'Taller o industria', 'Preparar presupuestos y traducir manuales', 'Dar por buena una medida sin mirar el manual'],
+];
+---
+<Base titulo="Alfabeta: forma a tu equipo en IA y cumple el art. 4" descripcion="Curso de alfabetización en IA para pymes, con casos por puesto. Un precio por empresa, certificados verificables y el dossier del artículo 4 hecho." jsonld={[faqLd(claves)]}>
+  <section class="hoja grid items-center gap-10 pb-12 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pb-16 lg:pt-14">
+    <div>
+      <h1>Forma a tu equipo en IA y guarda el papel que lo demuestra</h1>
+      <p class="entrada mt-5">Un curso en línea de {horasTexto(HORAS_CURSO)}, con casos de cada puesto. Al acabar, cada persona tiene su certificado y tu empresa, el dossier del artículo 4 del Reglamento de IA.</p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-tarea-principal>
+        <a class="boton" href="/diagnostico">Ver qué nos falta, gratis</a>
+        <a class="boton boton--secundario" href="/precios">Ver precios, desde {desde}</a>
+      </div>
+      <p class="etiqueta mt-3">Son {PREGUNTAS.length} preguntas y dos minutos. El resultado sale al momento, sin dejar el correo.</p>
+    </div>
+    <Ilustracion nombre="archivar" prioridad alt="La dueña de una pequeña empresa guarda en su carpeta la hoja que demuestra que el trabajo está hecho" class="rounded-md" />
+  </section>
+
+  <div class="border-y border-linea"><ul data-anima class="hoja grid gap-x-8 gap-y-2 py-5 sm:grid-cols-2 lg:grid-cols-4">
+    {['Un precio por empresa, no por persona', `${GARANTIA_DIAS} días para pedir la devolución`, 'Factura con IVA a nombre de la empresa', 'Te atiende una persona, por correo'].map((t) => <li class="flex gap-2.5"><Visto /><span>{t}</span></li>)}
+  </ul></div>
+
+  <section class="seccion" aria-labelledby="carpeta"><div class="hoja grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-16">
+    <div><h2 id="carpeta">Esto es lo que guardas</h2>
+      <p class="mt-4">Una carpeta con los papeles de tu empresa, como la de prevención de riesgos. La rellenamos con vuestros datos y la descargas en PDF.</p>
+      <div class="mt-6"><ListaVisto items={['Quién se ha formado, cuándo y en qué', 'Vuestras reglas para usar la IA', 'Qué herramientas usáis y para qué', 'Un certificado por persona, con código para comprobarlo']} /></div></div>
+    <Carpeta />
+  </div></section>
+
+  <section class="seccion banda" aria-labelledby="norma"><div class="hoja">
+    <h2 id="norma">Qué te pide la ley, y qué no</h2>
+    <p class="mt-4">Si tu empresa usa IA, aunque sea ChatGPT gratis, esto es lo que dice el artículo 4 del Reglamento europeo.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="ficha"><h3>Sí te pide</h3><ul class="mt-3 list-disc space-y-2 pl-5"><li>Tomar medidas para que quien usa la IA en tu empresa la entienda.</li><li>Tener en cuenta qué sabe cada persona y para qué la usa.</li></ul><p class="mt-4">Y conviene apuntarlo: quién se formó, cuándo y en qué. La Comisión Europea dice que basta un registro interno.</p></div>
+      <div class="ficha"><h3>No te pide</h3><ul class="mt-3 list-disc space-y-2 pl-5"><li>Un certificado oficial. No existe, tampoco el nuestro lo es.</li><li>Un nivel mínimo ni un número de horas.</li><li>Un curso concreto. Formar al equipo es la forma más directa de cumplir, no la única.</li></ul></div>
+    </div>
+    <p class="etiqueta mt-5">Fuentes oficiales, consultadas el <span class="whitespace-nowrap">11-12-2026</span>: <a href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689">Reglamento (UE) 2024/1689</a> y <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers">preguntas frecuentes de la Comisión Europea</a>.</p>
+  </div></section>
+
+  <section class="seccion bg-azul-claro" aria-labelledby="diag"><div class="hoja grid gap-8 lg:grid-cols-2 lg:gap-16">
+    <div><h2 id="diag">Empieza por saber cómo estáis</h2>
+      <p class="mt-4">Contestas, y te decimos qué tenéis bien, qué os falta y en qué orden arreglarlo. Puedes quedarte ahí: la lista te sirve aunque no nos compres nada.</p></div>
+    <form action="/diagnostico" method="get" class="ficha" data-sin-barra>
+      <fieldset><legend class="float-left w-full"><span class="etiqueta block">Pregunta 1 de {PREGUNTAS.length}</span><span class="mt-1 block text-[length:var(--t-lg)] font-bold leading-tight">{primera.texto}</span></legend>
+        <div class="opciones clear-both pt-4 sm:grid-cols-2">{primera.opciones.map((o) => <label class="opcion"><input type="radio" name="plantilla" value={o.v} required />{o.t}</label>)}</div></fieldset>
+      <button class="boton mt-5 w-full" type="submit">Siguiente pregunta</button>
+    </form>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="sectores"><div class="hoja">
+    <h2 id="sectores">Pensado para el trabajo de una pyme</h2>
+    <ul class="mt-7 grid gap-x-6 gap-y-6 sm:mt-9 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
+      {sectores.map(([img, a, b, c]) => <li class="grid max-w-none grid-cols-[104px_1fr] items-start gap-4 sm:block"><Ilustracion nombre={`sector-${img}`} sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 180px" class="aspect-square rounded-md object-cover sm:aspect-[4/3]" /><div><h3 class="sm:mt-4">{a}</h3><p class="mt-1 sm:mt-2">{b}.</p><p class="mt-1 sm:mt-2"><strong class="text-alerta">A evitar:</strong> {c.charAt(0).toLowerCase() + c.slice(1)}.</p></div></li>)}
+    </ul>
+  </div></section>
+
+  <section class="seccion banda" aria-labelledby="practica"><div class="hoja">
+    <h2 id="practica">Se aprende con las herramientas que ya usáis</h2>
+    <p class="mt-4">ChatGPT, Copilot, Claude, Gemini. El curso enseña a pedir bien, a no dar de más y a comprobar lo que sale.</p>
+    <Correccion no="Resume esta nómina de Marta Gil, DNI 12345678Z, y dime si está bien el IRPF." si="Explícame en tres pasos muy cortos cómo se comprueba la retención de IRPF de una nómina, para que la revise yo." />
+    <div class="mt-8 grid items-center gap-8 lg:grid-cols-[6fr_5fr] lg:gap-14">
+      <Captura src="/capturas/chatgpt-nomina.webp" alto={660} herramienta="ChatGPT" fecha="11-12-2026" alt="ChatGPT explica en tres pasos cómo comprobar la retención de IRPF y al final se ofrece a seguir si le das el salario, el tipo de contrato y la situación familiar" />
+      <div><h3>Mira la última frase</h3>
+        <p class="mt-3">La respuesta ayuda, y no ha salido de la empresa ni un dato de Marta.</p>
+        <p class="mt-3">Pero al final pide el salario, el contrato y la situación familiar. Ahí es fácil escribirlos sin pensar.</p>
+        <p class="mt-3"><strong>Eso es lo que practica tu equipo:</strong> quedarse con los pasos y hacer la cuenta en el calculador de la Agencia Tributaria.</p></div>
+    </div>
+  </div></section>
+
+  <section class="seccion" aria-labelledby="como"><div class="hoja">
+    <h2 id="como">De hoy a tenerlo hecho</h2>
+    <ol class="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
+      {[['Haces el diagnóstico', 'Dos minutos. Sabes qué os falta antes de gastar un euro.'], ['Compras el plan de tu tamaño', 'Con tarjeta, a nombre de la empresa. El acceso te llega por correo en unos minutos.'], ['Pegas la lista de correos', 'Cada persona recibe su invitación y hace los casos de su puesto. Tú ves quién va y quién no.'], ['Descargas el dossier', 'Registro de formación, política de uso de IA e inventario de herramientas, en un PDF. Es lo que enseñas si alguien pregunta.']].map(([t, d], i) => <li class="flex max-w-none gap-5"><span class="numeral w-7 flex-none" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p class="mt-1">{d}</p></div></li>)}
+    </ol>
+  </div></section>
+
+  <Testimonios />
+  <section class="seccion banda" aria-labelledby="quien"><div class="hoja grid gap-6 lg:grid-cols-[4fr_7fr] lg:gap-16"><h2 id="quien">Quién responde de esto</h2><Docente /></div></section>
+
+  <section class="seccion" aria-labelledby="planes"><div class="hoja">
+    <h2 id="planes">Elige por el tamaño de tu empresa</h2>
+    <p class="mt-4">Pagas una vez al año. No se renueva solo.</p>
+    <div class="mt-9"><TablaPlan /></div>
+  </div></section>
+  <Faq claves={claves} />
+  <BarraAccion href="/diagnostico">Ver qué nos falta, gratis</BarraAccion>
+</Base>

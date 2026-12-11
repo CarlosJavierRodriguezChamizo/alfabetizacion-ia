@@ -1,0 +1,10 @@
+# Alfabeta
+
+> Formación en línea en alfabetización en IA para pymes españolas. Precio por empresa, casos por puesto, certificados verificables y un dossier que documenta las medidas del artículo 4 del Reglamento (UE) 2024/1689. El certificado no es oficial: no existe uno oficial.
+
+- [El curso](https://alfabeta.es/curso): temario, itinerarios y certificado
+- [Precios](https://alfabeta.es/precios): planes para empresas de hasta 10, 50 y 250 personas
+- [Diagnóstico gratuito](https://alfabeta.es/diagnostico): nueve preguntas, resultado inmediato
+- [Blog](https://alfabeta.es/blog): guías sobre IA en la pyme y el Reglamento de IA
+- [Cómo usamos la IA](https://alfabeta.es/transparencia-ia)
+- [Quién está detrás](https://alfabeta.es/sobre)

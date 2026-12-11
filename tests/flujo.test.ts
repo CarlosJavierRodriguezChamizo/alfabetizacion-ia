@@ -1,0 +1,199 @@
+import { after, before, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import Stripe from 'stripe';
+import { crearSimulador, eventoPago, type Simulador } from './simulador.js';
+import { BANCO, MODULOS } from '../src/generado/curso.js';
+import { corregir, elegirPreguntas } from '../src/lib/servidor/curso.js';
+import { calcular } from '../src/lib/diagnostico.js';
+
+let s: Simulador;
+const api = async (n: string) => (await import(`../api/${n}.ts`)) as Record<'GET' | 'POST', (r: Request) => Promise<Response>>;
+const get = async (n: string, q = '', token?: string) => (await api(n)).GET(new Request(`http://x.test/api/${n}${q}`, { headers: token ? { authorization: `Bearer ${token}` } : {} }));
+const post = async (n: string, d: unknown, token?: string) => (await api(n)).POST(new Request(`http://x.test/api/${n}`, { method: 'POST', body: JSON.stringify(d), headers: token ? { authorization: `Bearer ${token}` } : {} }));
+const webhook = async (cuerpo: string, firma?: string) => (await api('stripe-webhook')).POST(new Request('http://x.test/api/stripe-webhook', { method: 'POST', body: cuerpo,
+  headers: { 'stripe-signature': firma ?? new Stripe('sk_test_x').webhooks.generateTestHeaderString({ payload: cuerpo, secret: 'whsec_simulado' }) } }));
+const cuantos = async (t: string) => Number((await s.db.query<{ n: number }>(`select count(*) n from ${t}`)).rows[0].n);
+/** Canjea el enlace del último correo a esa dirección, como haría el navegador. */
+const entrar = async (email: string) => {
+  const c = s.correos.filter((x) => [x.to].flat().includes(email)).at(-1)!;
+  const h = c.text.match(/#c=(\w+)/)![1];
+  const r = await s.auth('verify', new Request('http://x.test', { method: 'POST', body: JSON.stringify({ token_hash: h }) }));
+  assert.equal(r.status, 200);
+  return (await r.json()).access_token as string;
+};
+const aprobar = (servidas: { id: string; preguntas: { id: string; opciones: string[] }[] }, bien = true) => Object.fromEntries(servidas.preguntas.map((q) => {
+  const p = BANCO.find((b) => b.id === q.id)!; const ok = q.opciones.indexOf(p.opciones[p.correcta]);
+  return [q.id, bien ? ok : (ok + 1) % 4];
+}));
+
+before(async () => { s = await crearSimulador(); });
+after(async () => { await s.cerrar(); });
+
+describe('compra', () => {
+  test('checkout usa el lookup_key, pide CIF y emite factura', async () => {
+    const r = await post('checkout', { plan: 'equipo', origen: 'precios' });
+    assert.equal(r.status, 200); assert.match((await r.json()).url, /^https:\/\/checkout\.stripe\.com/);
+    const d = s.stripeRecibido.find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
+    assert.equal(d.get('line_items[0][price]'), 'price_equipo_anual');
+    assert.equal(d.get('tax_id_collection[enabled]'), 'true'); assert.equal(d.get('invoice_creation[enabled]'), 'true'); assert.equal(d.get('metadata[plan]'), 'equipo');
+  });
+  test('un plan inventado no pasa', async () => assert.equal((await post('checkout', { plan: 'gratis' })).status, 400));
+  test('firma falsa: no crea nada', async () => { assert.equal((await webhook(eventoPago(), 't=1,v1=falsa')).status, 400); assert.equal(await cuantos('pedidos'), 0); });
+  test('pago pendiente: espera', async () => { assert.equal((await webhook(eventoPago({ pagado: false }))).status, 200); assert.equal(await cuantos('pedidos'), 0); });
+  test('si el correo falla, el reintento lo termina sin duplicar', async () => {
+    s.estado.correoFalla = true; assert.equal((await webhook(eventoPago())).status, 500); s.estado.correoFalla = false;
+    assert.equal(s.correos.length, 0); assert.equal((await webhook(eventoPago())).status, 200); assert.equal(s.correos.length, 1);
+  });
+  test('repetir el evento, o mandar otro del mismo pago, no duplica', async () => {
+    await webhook(eventoPago()); await webhook(eventoPago({ evento: 'evt_2', tipo: 'checkout.session.async_payment_succeeded' }));
+    for (const t of ['pedidos', 'empresas', 'licencias', 'usuarios']) assert.equal(await cuantos(t), 1, t);
+    assert.equal(s.correos.length, 1);
+    const p = (await s.db.query<{ importe_cent: number; iva_cent: number }>('select * from pedidos')).rows[0];
+    assert.deepEqual([p.importe_cent, p.iva_cent], [19000, 3990]);
+  });
+});
+
+describe('aula', () => {
+  let admin: string, alumno: string;
+  test('quien compra entra como admin con su licencia', async () => {
+    admin = await entrar('gerencia@taller.test');
+    const p = await (await get('perfil', '', admin)).json();
+    assert.equal(p.rol, 'admin_empresa'); assert.equal(p.licencia.plazas, 10); assert.equal(p.modulos.length, MODULOS.length);
+    assert.equal(p.empresa.stripe_customer_id, undefined);
+  });
+  test('sin sesión no hay curso', async () => { assert.equal((await get('modulo', `?slug=${MODULOS[0].slug}`)).status, 401); assert.equal((await get('modulo', `?slug=${MODULOS[0].slug}`, 'a.b.c')).status >= 400, true); });
+  test('invita con itinerario y respeta las plazas', async () => {
+    const r = await (await post('invitar', { emails: ['ana@taller.test'], itinerario: 'administracion' }, admin)).json();
+    assert.equal(r.resultados[0].estado, 'invitada');
+    const muchos = Array.from({ length: 12 }, (_, i) => `p${i}@taller.test`);
+    const r2 = (await (await post('invitar', { emails: muchos, itinerario: 'general' }, admin)).json()).resultados as { estado: string }[];
+    assert.equal(r2.filter((x) => x.estado === 'invitada').length, 8); assert.equal(r2.filter((x) => x.estado === 'sin_plazas').length, 4);
+    alumno = await entrar('ana@taller.test');
+  });
+  test('el módulo 2 cambia según el puesto', async () => {
+    const slug = MODULOS[1].slug;
+    assert.match((await (await get('modulo', `?slug=${slug}`, alumno)).json()).titulo, /administración/);
+    assert.doesNotMatch((await (await get('modulo', `?slug=${slug}`, admin)).json()).titulo, /administración/);
+  });
+  test('un alumno no administra', async () => {
+    for (const n of ['empresa', 'dossier']) assert.equal((await get(n, '', alumno)).status, 403);
+    assert.equal((await post('invitar', { emails: ['x@x.test'], itinerario: 'general' }, alumno)).status, 403);
+  });
+  test('sin todos los módulos o sin nombre no hay examen', async () => {
+    assert.equal((await get('evaluacion', '', alumno)).status, 409);
+    for (const m of MODULOS) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
+    assert.equal((await post('progreso', { modulo: 'inventado' }, alumno)).status, 404);
+    assert.equal((await get('evaluacion', '', alumno)).status, 409);
+    assert.equal((await post('perfil', { nombre: 'Ana Núñez Íñigo' }, alumno)).status, 200);
+  });
+  test('suspende, repite con otras preguntas y aprueba', async () => {
+    const r1 = await (await get('evaluacion', '', alumno)).json();
+    assert.equal(r1.preguntas.length, 10); assert.doesNotMatch(JSON.stringify(r1), /"(correcta|porque)"/);
+    const mal = await (await post('evaluacion', { id: r1.id, respuestas: aprobar(r1, false) }, alumno)).json();
+    assert.equal(mal.aprobado, false); assert.equal(mal.codigo, null);
+    assert.equal((await post('evaluacion', { id: r1.id, respuestas: aprobar(r1) }, alumno)).status, 409, 'un intento no se corrige dos veces');
+    const r2 = await (await get('evaluacion', '', alumno)).json();
+    assert.equal(r2.preguntas.some((q: { id: string }) => r1.preguntas.some((x: { id: string }) => x.id === q.id)), false);
+    assert.equal((await post('evaluacion', { id: r2.id, respuestas: aprobar(r2) }, admin)).status, 409, 'no vale el intento de otra persona');
+    const ok = await (await post('evaluacion', { id: r2.id, respuestas: aprobar(r2) }, alumno)).json();
+    assert.equal(ok.nota, 100); assert.match(ok.codigo, /^ALF-/);
+    assert.equal((await post('perfil', { nombre: 'Otra Persona' }, alumno)).status, 409);
+  });
+  test('certificado: PDF para quien toca y verificación pública', async () => {
+    const codigo = (await (await get('perfil', '', alumno)).json()).certificado.codigo;
+    for (const t of [alumno, admin]) { const r = await get('certificado', `?codigo=${codigo}`, t); assert.equal(r.headers.get('content-type'), 'application/pdf'); assert.equal(Buffer.from(await r.arrayBuffer()).subarray(0, 5).toString(), '%PDF-'); }
+    assert.equal((await get('certificado', `?codigo=${codigo}`)).status, 401);
+    const v = await (await get('certificado', `?codigo=${codigo.toLowerCase()}&verificar=1`)).json();
+    assert.equal(v.nombre, 'Ana Núñez Íñigo'); assert.equal(v.horas, 3.5); assert.equal(v.usuario_id, undefined); assert.equal(v.email, undefined);
+    assert.equal((await get('certificado', '?codigo=ALF-AAAAA-AAAAA&verificar=1')).status, 404);
+  });
+  test('dossier: pide los datos antes y luego sale', async () => {
+    assert.equal((await get('dossier', '', admin)).status, 409);
+    assert.equal((await post('empresa', { sector: 'Taller mecánico', responsable: 'Gerencia', herramientas: [{ nombre: 'ChatGPT 🤖', uso: 'Redactar correos', datos: false }] }, admin)).status, 200);
+    assert.equal((await get('dossier', '', admin)).headers.get('content-type'), 'application/pdf');
+  });
+  test('portal de facturas solo para quien administra', async () => { assert.equal((await post('portal', {}, alumno)).status, 403); assert.match((await (await post('portal', {}, admin)).json()).url, /billing/); });
+  test('con la licencia caducada se cierra el curso y siguen los certificados', async () => {
+    await s.db.exec("update licencias set fin = now() - interval '1 day'");
+    assert.equal((await get('modulo', `?slug=${MODULOS[0].slug}`, alumno)).status, 402);
+    const codigo = (await (await get('perfil', '', alumno)).json()).certificado.codigo;
+    assert.equal((await get('certificado', `?codigo=${codigo}&verificar=1`)).status, 200);
+    await s.db.exec("update licencias set fin = now() + interval '1 month'");
+  });
+});
+
+describe('casos de compra', () => {
+  test('renovar empalma con la licencia vigente y ampliar empieza hoy', async () => {
+    await webhook(eventoPago({ sesion: 'cs_renueva', evento: 'evt_r' })); await webhook(eventoPago({ sesion: 'cs_amplia', evento: 'evt_a', plan: 'empresa' }));
+    const l = (await s.db.query<{ plazas: number; futura: boolean }>('select plazas, inicio > now() as futura from licencias order by pedido_id is null, plazas, futura')).rows;
+    assert.deepEqual(l, [{ plazas: 10, futura: false }, { plazas: 10, futura: true }, { plazas: 50, futura: false }]);
+    assert.equal(await cuantos('empresas'), 1);
+  });
+  test('un alumno que compra no se queda con la empresa de otro', async () => {
+    const n = s.correos.length;
+    await webhook(eventoPago({ sesion: 'cs_otro', evento: 'evt_o', email: 'ana@taller.test', empresa: 'Ana, S. L.' }));
+    const u = (await s.db.query<{ rol: string }>("select rol from usuarios where email = 'ana@taller.test'")).rows[0];
+    assert.equal(u.rol, 'alumno'); assert.deepEqual([s.correos[n].to].flat(), ['dueno@alfabeta.test']);
+  });
+  test('comisión de un partner activo', async () => {
+    await s.db.exec("insert into partners (nombre, email, codigo, estado) values ('Asesoría', 'a@a.test', 'ASE-1', 'activo')");
+    await webhook(eventoPago({ sesion: 'cs_ref', evento: 'evt_ref', email: 'nueva@empresa.test', ref: 'ASE-1' }));
+    assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 3800);
+  });
+});
+
+describe('formularios', () => {
+  const r = { plantilla: '1-10', sector: 'salud', herramientas: ['chat'], cuentas: 'personales', datos: 'si', personas: 'no', formacion: 'nadie', politica: 'no', revision: 'aveces' };
+  test('diagnóstico con correo: guarda el lead y envía el PDF', async () => {
+    assert.equal((await post('diagnostico', { respuestas: r, email: 'lead@x.test', comercial: false })).status, 200);
+    const c = s.correos.at(-1)!; assert.equal(c.attachments?.[0].filename, 'diagnostico-ia.pdf');
+    const l = (await s.db.query<{ consentimiento_comercial: boolean }>("select * from leads where email = 'lead@x.test'")).rows; assert.equal(l.length, 1); assert.equal(l[0].consentimiento_comercial, false);
+  });
+  test('campo trampa y límite de envíos', async () => {
+    const n = await cuantos('leads'); await post('diagnostico', { respuestas: r, email: 'bot@x.test', web: 'spam' }); assert.equal(await cuantos('leads'), n);
+    let ultimo = 200; for (let i = 0; i < 6; i++) ultimo = (await post('diagnostico', { respuestas: r, email: 'lead@x.test' })).status; assert.equal(ultimo, 429);
+  });
+  test('acceso responde igual exista o no el correo', async () => {
+    const n = s.correos.length;
+    const a = await post('acceso', { email: 'nadie@x.test' }); assert.equal(s.correos.length, n);
+    const b = await post('acceso', { email: 'ANA@taller.test' }); assert.equal(s.correos.length, n + 1);
+    assert.deepEqual([a.status, await a.text()], [b.status, await b.text()]);
+  });
+  test('negocio: solo cifras, y con su clave', async () => {
+    assert.equal((await get('negocio')).status, 401);
+    const d = await (await get('negocio', '', 'lectura-prueba')).text(); assert.doesNotMatch(d, /@|Taller|Ana/); assert.ok(JSON.parse(d).certificados === 1);
+  });
+});
+
+describe('seguridad de la base de datos', () => {
+  const como = async (rol: string, uid: string | null, sql: string) => s.db.transaction(async (t) => { await t.exec(`set local role ${rol}`); await t.query("select set_config('request.jwt.claim.sub', $1, true)", [uid ?? '']); return (await t.query(sql)).rows; });
+  const id = async (e: string) => (await s.db.query<{ id: string }>('select id from usuarios where email = $1', [e])).rows[0].id;
+  test('anónimo no lee ni ejecuta nada', async () => {
+    for (const t of ['empresas', 'usuarios', 'leads', 'certificados']) await assert.rejects(como('anon', null, `select * from ${t}`));
+    await assert.rejects(como('anon', null, 'select cifras_negocio()'));
+  });
+  test('cada cual ve lo suyo', async () => {
+    const ana = await id('ana@taller.test'), jefa = await id('gerencia@taller.test');
+    assert.equal((await como('authenticated', ana, 'select * from usuarios')).length, 1);
+    assert.equal((await como('authenticated', jefa, 'select * from usuarios')).length, 10);
+    assert.equal((await como('authenticated', jefa, 'select * from empresas')).length, 1);
+    for (const u of [ana, jefa]) for (const t of ['leads', 'partners', 'evaluaciones', 'borradores']) assert.equal((await como('authenticated', u, `select * from ${t}`)).length, 0, t);
+    await assert.rejects(como('authenticated', ana, "update usuarios set rol = 'owner'"));
+    await assert.rejects(como('authenticated', ana, `select perfil('${jefa}')`));
+  });
+});
+
+describe('lógica', () => {
+  test('examen: 10 preguntas, todos los módulos y nota de corte', () => {
+    for (let i = 0; i < 50; i++) { const q = elegirPreguntas([]); assert.equal(new Set(q.map((x) => x.id)).size, 10); assert.equal(new Set(q.map((x) => BANCO.find((b) => b.id === x.id)!.modulo)).size, MODULOS.length); }
+    const q = elegirPreguntas([]), r = Object.fromEntries(q.map((x) => [x.id, x.orden.indexOf(0)]));
+    assert.equal(corregir(q, r).nota, 100);
+    q.slice(0, 3).forEach((x) => { r[x.id] = x.orden.indexOf(1); }); assert.equal(corregir(q, r).aprobado, true);
+    r[q[3].id] = q[3].orden.indexOf(1); assert.equal(corregir(q, r).aprobado, false);
+  });
+  test('diagnóstico: extremos y tamaño', () => {
+    const bien = { plantilla: '251', sector: 'salud', herramientas: ['copilot'], cuentas: 'empresa', datos: 'no', personas: 'no', formacion: 'todos', politica: 'si', revision: 'siempre' };
+    const b = calcular(bien); assert.equal(b.nivel, 'bajo'); assert.equal(b.faltas.length, 0); assert.equal(b.plan, null);
+    assert.equal(calcular({ ...bien, plantilla: '11-50', datos: 'si', formacion: 'nadie', politica: 'no' }).nivel, 'alto');
+  });
+});

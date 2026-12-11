@@ -1,0 +1,6 @@
+{
+  "_nota": "Hipótesis de lanzamiento de docs/MODELO-NEGOCIO.md, en céntimos sin IVA. Solo se enseñan si el build no llega a Stripe: con STRIPE_SECRET_KEY, generar.mjs los sustituye por los precios reales. El cobro usa siempre el lookup_key de Stripe.",
+  "equipo_anual": 19000,
+  "empresa_anual": 49000,
+  "grande_anual": 99000
+}

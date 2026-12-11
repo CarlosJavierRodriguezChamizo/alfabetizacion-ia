@@ -1,0 +1,18 @@
+---
+/** Llamada a la acción de los artículos (scripts/PROMPT_REDACTOR.md). Si la página de
+ *  destino aún no existe, lleva al diagnóstico en vez de a un 404. */
+import { PAGINAS } from '../consts';
+interface Props { tipo: 'diagnostico' | 'plantilla' | 'precios' | 'partners' }
+const DIAG = { texto: '¿Cómo estáis en tu empresa? Nueve preguntas y te decimos qué os falta, sin pedirte el correo.', boton: 'Hacer el diagnóstico', href: '/diagnostico' };
+const CTAS = {
+  diagnostico: DIAG,
+  precios: { texto: 'Formad a todo el equipo y guardad el dossier que lo demuestra. Un precio por empresa.', boton: 'Ver planes y precios', href: '/precios' },
+  plantilla: PAGINAS.plantilla ? { texto: 'Descarga la plantilla de política de uso de IA y adáptala a tu empresa.', boton: 'Descargar la plantilla', href: '/recursos/politica-de-uso-de-ia' } : DIAG,
+  partners: PAGINAS.partners ? { texto: '¿Llevas una asesoría? Ofrece esta formación a tus clientes.', boton: 'Ver el programa para asesorías', href: '/para-asesorias' } : DIAG,
+};
+const c = CTAS[Astro.props.tipo] ?? DIAG;
+---
+<aside class="not-prose ficha my-10 bg-azul-claro">
+  <p class="entrada">{c.texto}</p>
+  <a class="boton mt-4" href={c.href}>{c.boton}</a>
+</aside>

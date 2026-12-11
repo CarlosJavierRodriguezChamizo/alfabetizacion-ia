@@ -1,0 +1,10 @@
+---
+/** Prueba social. Solo opiniones reales, con permiso por escrito (docs/DESIGN-SYSTEM.md, §3).
+ *  Mientras src/data/testimonios.json esté vacío, la sección no existe. */
+import lista from '../data/testimonios.json';
+const t = lista as { texto: string; nombre: string; cargo: string; empresa: string }[];
+---
+{t.length > 0 && <section class="seccion" aria-labelledby="opiniones"><div class="hoja">
+  <h2 id="opiniones">Lo que cuentan otras empresas</h2>
+  <div class="mt-8 grid gap-6 md:grid-cols-2">{t.map((x) => <figure class="ficha"><blockquote>«{x.texto}»</blockquote><figcaption class="mt-4"><strong>{x.nombre}</strong><span class="etiqueta block">{x.cargo}, {x.empresa}</span></figcaption></figure>)}</div>
+</div></section>}

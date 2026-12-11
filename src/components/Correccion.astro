@@ -1,0 +1,9 @@
+---
+/** Firma 3: así no / así sí, lado a lado. */
+interface Props { no: string; si: string }
+const { no, si } = Astro.props;
+---
+<div data-anima class="correccion not-prose my-8">
+  <div class="correccion__no"><p class="font-bold text-alerta">Así no</p><p class="mt-1"><s class="tachado">{no}</s></p></div>
+  <div class="correccion__si"><p class="font-bold text-visto">Así sí</p><p class="mt-1">{si}</p></div>
+</div>

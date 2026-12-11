@@ -1,0 +1,30 @@
+---
+/** Captura real de un asistente de IA: sin cuenta abierta, sin datos personales, con fecha. Nunca se retoca ni se simula.
+ *  En el móvil la letra queda pequeña: al tocarla se abre a pantalla completa y se puede mover. Sin JavaScript, abre la imagen. */
+interface Props { src: string; alt: string; alto: number; herramienta: string; fecha: string }
+const { src, alt, alto, herramienta, fecha } = Astro.props;
+---
+<figure>
+  <a href={src} data-ampliar class="block cursor-zoom-in overflow-hidden rounded-md border border-linea">
+    <img src={src} alt={alt} width="800" height={alto} loading="lazy" decoding="async" class="h-auto w-full" />
+    <span class="ampliar">Ampliar la captura</span>
+  </a>
+  <figcaption class="etiqueta mt-2">Captura real de {herramienta}, <span class="whitespace-nowrap">{fecha}</span>.</figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-ampliar]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    const d = Object.assign(document.createElement('dialog'), { className: 'visor' });
+    const cerrar = Object.assign(document.createElement('button'), { type: 'button', className: 'boton visor__cerrar', textContent: 'Cerrar' });
+    const caja = Object.assign(document.createElement('div'), { className: 'visor__caja', tabIndex: 0 });
+    const img = a.querySelector('img')!;
+    caja.append(Object.assign(new Image(800, img.height), { src: a.href, alt: img.alt }));
+    d.setAttribute('aria-label', 'Captura ampliada');
+    d.append(cerrar, caja); document.body.append(d);
+    cerrar.onclick = () => d.close();
+    d.onclick = (x) => { if (x.target === d) d.close(); };
+    d.onclose = () => { d.remove(); a.focus(); };
+    d.showModal();
+  }));
+</script>

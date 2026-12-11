@@ -1,0 +1,2387 @@
+{
+ "config": {
+  "site": "alfabeta.es",
+  "reviewer_name": "Carlos Javier Rodríguez Chamizo",
+  "reviewer_title": "Profesor de marketing digital e IA (ESIC, EIG)",
+  "author": "Alfabeta",
+  "palabras_min": 1100,
+  "palabras_max": 2200,
+  "silos": {
+   "S1": "IA en la pyme",
+   "S2": "Reglamento de IA y cumplimiento",
+   "S3": "Datos, riesgos y seguridad",
+   "S4": "Formación y cultura de IA"
+  },
+  "nota_planificacion": "Ampliado el 2026-12-11 con Ahrefs (España, consulta de ese día): 90 artículos, uno al día del 2026-12-12 al 2027-03-11. volumen = búsquedas al mes de media; kd = dificultad de 0 a 100; trafico_potencial = visitas al mes de la página que hoy sale primera. null = Ahrefs no da el dato; nunca se inventa. Cada búsqueda pertenece a un solo artículo: las variantes van en `secundarias` y se usan en H2 o en el texto, no en otro artículo. «curso ia para empresas» (100) y «precio» se trabajan en /curso y /precios. Orden: se alternan artículos de compra (los que pregunta quien está a punto de decidir), de volumen con dificultad baja y de seguridad; hay fechas ligadas al calendario real (FUNDAE antes de fin de año, rebajas, 28 de enero, 9 de febrero, 8 de marzo). Si el sitio se lanza más tarde: `npm run calendario -- --desde AAAA-MM-DD` mueve los pendientes y los deja a uno por día. Con reviewer_name el propietario respalda la revisión: debe leer cada artículo de verdad o bajar el ritmo.",
+  "reserva": [
+   {
+    "keyword": "consultoría ia para empresas",
+    "volumen": 150,
+    "kd": null,
+    "motivo": "Cuando exista /implantacion"
+   },
+   {
+    "keyword": "ley ia españa",
+    "volumen": 150,
+    "kd": null,
+    "motivo": "Competida (la variante larga tiene KD 46) y cambia a menudo"
+   },
+   {
+    "keyword": "ia para resumir pdf",
+    "volumen": 400,
+    "kd": 4,
+    "motivo": "Quien busca quiere una herramienta, no formación"
+   },
+   {
+    "keyword": "copilot en teams",
+    "volumen": 90,
+    "kd": 0,
+    "titulo": "Copilot en Teams: actas de reunión sin tomar notas",
+    "slug": "copilot-en-teams",
+    "motivo": "Incluir cuándo hay que avisar de que se transcribe. El acta la firma una persona."
+   },
+   {
+    "keyword": "copilot en powerpoint",
+    "volumen": 70,
+    "kd": 1,
+    "titulo": "Copilot en PowerPoint: una presentación comercial que no parezca de IA",
+    "slug": "copilot-en-powerpoint",
+    "motivo": "«ia para hacer presentaciones» (4.000, KD 24) busca una herramienta tipo Gamma: no atacarla."
+   },
+   {
+    "keyword": "ia para hacer infografias",
+    "volumen": 300,
+    "kd": 0,
+    "titulo": "Infografías con IA para explicar un proceso de la empresa",
+    "slug": "ia-para-hacer-infografias",
+    "motivo": "Aviso principal: los textos y las cifras de la imagen se comprueban letra a letra."
+   },
+   {
+    "keyword": "ia para hacer informes",
+    "volumen": 50,
+    "kd": 2,
+    "titulo": "Informes mensuales con IA sin inventar ni un dato",
+    "slug": "ia-para-hacer-informes",
+    "motivo": "La IA redacta; las cifras salen de la hoja de cálculo."
+   },
+   {
+    "keyword": "ia para traducir documentos",
+    "volumen": 80,
+    "kd": 6,
+    "titulo": "Traducir documentos con IA: cuándo basta y cuándo no",
+    "slug": "ia-para-traducir-documentos",
+    "motivo": "El potencial es de DeepL, no nuestro. Ángulo: contratos, fichas técnicas y confidencialidad."
+   },
+   {
+    "keyword": "ia para redes sociales",
+    "volumen": 70,
+    "kd": 0,
+    "titulo": "IA para redes sociales: un mes de publicaciones en una mañana",
+    "slug": "ia-para-redes-sociales",
+    "motivo": "Con un paso obligatorio de revisión. Explicar cuándo se indica que hay IA."
+   },
+   {
+    "keyword": "ia para psicologos",
+    "volumen": 100,
+    "kd": null,
+    "titulo": "IA para psicólogos: usarla sin tocar la historia clínica",
+    "slug": "ia-para-psicologos",
+    "motivo": "Mismo criterio que en ia-para-medicos, con casos de consulta individual."
+   },
+   {
+    "keyword": "ia para autonomos",
+    "volumen": 30,
+    "kd": null,
+    "titulo": "IA para autónomos: ahorrar horas de oficina",
+    "slug": "ia-para-autonomos",
+    "motivo": "Quien trabaja solo y acaba contratando. Aclarar si el artículo 4 le afecta."
+   },
+   {
+    "keyword": "chatbot whatsapp empresas",
+    "volumen": 50,
+    "kd": null,
+    "titulo": "Chatbot de WhatsApp para tu empresa: cuándo compensa",
+    "slug": "chatbot-whatsapp-empresas",
+    "motivo": "Distinguir respuestas automáticas, chatbot e IA. ia-atencion-al-cliente es el artículo general."
+   },
+   {
+    "keyword": "ia para licitaciones",
+    "volumen": 40,
+    "kd": null,
+    "titulo": "IA para preparar licitaciones sin meter la pata",
+    "slug": "ia-para-licitaciones",
+    "motivo": "Resumir pliegos y montar la lista de documentos. Los plazos se miran en el pliego."
+   },
+   {
+    "keyword": "ia generativa ejemplos",
+    "volumen": 150,
+    "kd": 1,
+    "titulo": "IA generativa: ejemplos que ya hay en tu empresa",
+    "slug": "ia-generativa-ejemplos",
+    "motivo": "Incluir la IA escondida en programas que ya usan."
+   },
+   {
+    "keyword": "evaluacion de impacto proteccion de datos",
+    "volumen": 80,
+    "kd": 3,
+    "titulo": "Evaluación de impacto: cuándo la pide el RGPD si usas IA",
+    "slug": "evaluacion-de-impacto-proteccion-de-datos",
+    "motivo": "No confundir con la evaluación de derechos fundamentales del Reglamento de IA."
+   },
+   {
+    "keyword": "verificacion en dos pasos",
+    "volumen": 500,
+    "kd": 14,
+    "titulo": "Verificación en dos pasos en las cuentas de IA de la empresa",
+    "slug": "verificacion-en-dos-pasos",
+    "motivo": "ChatGPT, Google y Microsoft. Y qué hacer con las cuentas compartidas."
+   },
+   {
+    "keyword": "como saber si una imagen es ia",
+    "volumen": 200,
+    "kd": null,
+    "titulo": "Cómo saber si una imagen está hecha con IA",
+    "slug": "como-saber-si-una-imagen-es-ia",
+    "motivo": "Decir claro que no hay método infalible. «detector de ia» busca una herramienta: no atacarla."
+   },
+   {
+    "keyword": "transformacion digital pymes",
+    "volumen": 200,
+    "kd": 3,
+    "titulo": "Transformación digital en pymes: dónde encaja la IA",
+    "slug": "transformacion-digital-pymes",
+    "motivo": "Orden sensato: primero los datos en su sitio, luego la IA."
+   },
+   {
+    "keyword": "kit digital ia",
+    "volumen": 100,
+    "kd": 13,
+    "titulo": "Kit Digital e IA: qué ayudas hay abiertas",
+    "slug": "kit-digital-ia",
+    "motivo": "Comprobar el día de publicar si hay convocatoria abierta. Si no la hay, decirlo en el titular. No afirmar que nuestro curso entra."
+   }
+  ]
+ },
+ "articulos": [
+  {
+   "id": 1,
+   "fecha": "2026-12-12",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "¿Hay que cumplir la ley de IA si en la empresa solo usamos ChatGPT?",
+   "keyword": "hay que cumplir la ley ia al usar chatgpt",
+   "volumen": 90,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "cumplir ley ia usando chatgpt",
+     "volumen": 90
+    },
+    {
+     "keyword": "ai act y chatgpt",
+     "volumen": 70
+    },
+    {
+     "keyword": "empresas que usan ia deben cumplir la ley",
+     "volumen": 30
+    }
+   ],
+   "slug": "cumplir-ley-ia-usando-chatgpt",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "La pregunta literal del comprador. Respuesta en el primer párrafo."
+  },
+  {
+   "id": 2,
+   "fecha": "2026-12-13",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Qué es un prompt, explicado con un correo de la oficina",
+   "keyword": "que es un prompt",
+   "volumen": 3300,
+   "kd": 2,
+   "trafico_potencial": 3000,
+   "secundarias": [
+    {
+     "keyword": "prompts que es",
+     "volumen": 3100
+    },
+    {
+     "keyword": "que son los prompts",
+     "volumen": 250
+    }
+   ],
+   "slug": "que-es-un-prompt",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "La mejor oportunidad del calendario: mucho volumen y KD 2. Definición en dos frases y cuatro partes. Enlaza a como-hacer-prompts-chatgpt."
+  },
+  {
+   "id": 3,
+   "fecha": "2026-12-14",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Formación en IA bonificada por FUNDAE: cómo funciona",
+   "keyword": "curso ia fundae",
+   "volumen": 50,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "fundae inteligencia artificial",
+     "volumen": 60
+    },
+    {
+     "keyword": "curso ia bonificado",
+     "volumen": 40
+    },
+    {
+     "keyword": "formación ia fundae",
+     "volumen": 30
+    }
+   ],
+   "slug": "formacion-ia-fundae",
+   "fuente_principal": "https://www.fundae.es/",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "No afirmar que nuestro curso es bonificable salvo que el propietario lo confirme."
+  },
+  {
+   "id": 4,
+   "fecha": "2026-12-15",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para pymes: 12 usos reales y 4 que conviene evitar",
+   "keyword": "ia para pymes",
+   "volumen": 400,
+   "kd": 8,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "inteligencia artificial para pymes",
+     "volumen": 200
+    },
+    {
+     "keyword": "ia para pequeñas empresas",
+     "volumen": 200
+    }
+   ],
+   "slug": "ia-para-pymes",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Hay webs de autoridad baja (DR 2 a 26) en el top 10: se puede entrar."
+  },
+  {
+   "id": 5,
+   "fecha": "2026-12-16",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Alfabetización en IA: qué pide el artículo 4 y cómo dejarlo por escrito",
+   "keyword": "alfabetización ia",
+   "volumen": 40,
+   "kd": 0,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "alfabetizacion en ia",
+     "volumen": 40
+    },
+    {
+     "keyword": "articulo 4 ai act",
+     "volumen": 10
+    }
+   ],
+   "slug": "alfabetizacion-ia",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Poco volumen, pero es lo que vendemos. Artículo de referencia: los demás enlazan aquí."
+  },
+  {
+   "id": 6,
+   "fecha": "2026-12-17",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Vishing: la estafa por teléfono que ahora imita voces",
+   "keyword": "vishing",
+   "volumen": 4900,
+   "kd": 17,
+   "trafico_potencial": 1500,
+   "secundarias": [
+    {
+     "keyword": "clonacion de voz",
+     "volumen": 100
+    }
+   ],
+   "slug": "vishing",
+   "fuente_principal": "https://www.incibe.es/empresas",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "La palabra clave de seguridad con más volumen. Incluir un guion de comprobación para quien coge el teléfono. fraude-del-ceo-ia trata los pagos."
+  },
+  {
+   "id": 7,
+   "fecha": "2026-12-18",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Smishing: los SMS falsos que llegan al móvil de la empresa",
+   "keyword": "smishing",
+   "volumen": 4000,
+   "kd": 9,
+   "trafico_potencial": 1600,
+   "secundarias": [],
+   "slug": "smishing",
+   "fuente_principal": "https://www.incibe.es/empresas",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Publicado en plena campaña de paquetes de Navidad."
+  },
+  {
+   "id": 8,
+   "fecha": "2026-12-19",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para restaurantes: cartas, reseñas y turnos",
+   "keyword": "ia para restaurantes",
+   "volumen": 150,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ia hoteles",
+     "volumen": 20
+    }
+   ],
+   "slug": "ia-para-restaurantes",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Publicado antes de las comidas de Navidad. Los alérgenos los comprueba siempre una persona."
+  },
+  {
+   "id": 9,
+   "fecha": "2026-12-20",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Gemini o ChatGPT: cuál elegir para la oficina",
+   "keyword": "gemini vs chatgpt",
+   "volumen": 1400,
+   "kd": 0,
+   "trafico_potencial": 1000,
+   "secundarias": [
+    {
+     "keyword": "que es mejor gemini o chatgpt",
+     "volumen": 600
+    },
+    {
+     "keyword": "que es mejor chatgpt o gemini",
+     "volumen": 600
+    }
+   ],
+   "slug": "gemini-vs-chatgpt",
+   "fuente_principal": "https://support.google.com/gemini",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Misma tarea de oficina en los dos, con captura real y fecha. Decide según si la empresa usa Google Workspace o Microsoft 365."
+  },
+  {
+   "id": 10,
+   "fecha": "2026-12-21",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "ChatGPT y protección de datos: qué se puede pegar y qué no",
+   "keyword": "chatgpt y protección de datos empresa",
+   "volumen": 50,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "mis datos con chatgpt son privados o publicos",
+     "volumen": 70
+    },
+    {
+     "keyword": "es chatgpt seguro",
+     "volumen": 60
+    },
+    {
+     "keyword": "privacidad chatgpt",
+     "volumen": 50
+    }
+   ],
+   "slug": "chatgpt-proteccion-de-datos-empresa",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 11,
+   "fecha": "2026-12-22",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Cómo afecta la ley de IA a una pyme, sin tecnicismos",
+   "keyword": "cómo afecta la ley ia a las pymes",
+   "volumen": 100,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ai act pymes",
+     "volumen": 80
+    },
+    {
+     "keyword": "obligaciones ia pymes",
+     "volumen": 80
+    },
+    {
+     "keyword": "ley ia pymes",
+     "volumen": 70
+    }
+   ],
+   "slug": "como-afecta-la-ley-ia-a-las-pymes",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Por tamaño y sector. No repetir el articulado: eso va en reglamento-ia."
+  },
+  {
+   "id": 12,
+   "fecha": "2026-12-23",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Claude o ChatGPT: diferencias con tareas de oficina",
+   "keyword": "claude vs chatgpt",
+   "volumen": 2200,
+   "kd": 0,
+   "trafico_potencial": 500,
+   "secundarias": [
+    {
+     "keyword": "chatgpt o claude",
+     "volumen": 150
+    }
+   ],
+   "slug": "claude-vs-chatgpt",
+   "fuente_principal": "https://support.claude.com/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Probar las dos con el mismo documento inventado. Sin declarar un ganador absoluto. Este artículo compara; «que-es-claude» explica."
+  },
+  {
+   "id": 13,
+   "fecha": "2026-12-24",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo usar ChatGPT por primera vez en el trabajo",
+   "keyword": "como usar chatgpt",
+   "volumen": 500,
+   "kd": 4,
+   "trafico_potencial": 250,
+   "secundarias": [
+    {
+     "keyword": "como utilizar chatgpt",
+     "volumen": 150
+    },
+    {
+     "keyword": "como usar chatgpt en español",
+     "volumen": 90
+    }
+   ],
+   "slug": "como-usar-chatgpt",
+   "fuente_principal": "https://help.openai.com/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Para quien no lo ha abierto nunca. Una tarea real en diez minutos, con capturas fechadas."
+  },
+  {
+   "id": 14,
+   "fecha": "2026-12-25",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Alternativas a ChatGPT, incluidas las europeas",
+   "keyword": "alternativas a chatgpt",
+   "volumen": 1100,
+   "kd": 0,
+   "trafico_potencial": 1500,
+   "secundarias": [
+    {
+     "keyword": "mistral ia",
+     "volumen": 500
+    },
+    {
+     "keyword": "ia como chatgpt",
+     "volumen": 500
+    },
+    {
+     "keyword": "ia europea",
+     "volumen": 150
+    }
+   ],
+   "slug": "alternativas-a-chatgpt",
+   "fuente_principal": "https://mistral.ai/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "KD 0 con 1.100 búsquedas. Comparar por dónde se guardan los datos y en qué idioma responden mejor."
+  },
+  {
+   "id": 15,
+   "fecha": "2026-12-26",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Formación en IA para empresas: qué debe incluir y cómo documentarla",
+   "keyword": "formacion ia para empresas",
+   "volumen": 100,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "formacion ia empresas",
+     "volumen": 100
+    },
+    {
+     "keyword": "formacion en ia para empresas",
+     "volumen": 90
+    },
+    {
+     "keyword": "formacion ia",
+     "volumen": 250
+    }
+   ],
+   "slug": "formacion-ia-empresas",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "La búsqueda «curso ia para empresas» (100) se trabaja en /curso, no aquí."
+  },
+  {
+   "id": 16,
+   "fecha": "2026-12-27",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para Excel: qué le puedes pedir y qué tienes que comprobar",
+   "keyword": "ia para excel",
+   "volumen": 400,
+   "kd": 0,
+   "trafico_potencial": 250,
+   "secundarias": [
+    {
+     "keyword": "ia excel",
+     "volumen": 250
+    },
+    {
+     "keyword": "excel con ia",
+     "volumen": 100
+    }
+   ],
+   "slug": "ia-para-excel",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Dificultad 0 y dos webs pequeñas en el top 6. Ejemplos de administración: cobros, gastos, horas."
+  },
+  {
+   "id": 17,
+   "fecha": "2026-12-28",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "ISO 42001: qué es y por qué una pyme casi nunca la necesita",
+   "keyword": "iso 42001",
+   "volumen": 1100,
+   "kd": 4,
+   "trafico_potencial": 200,
+   "secundarias": [],
+   "slug": "iso-42001",
+   "fuente_principal": "https://www.iso.org/standard/42001",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Respuesta honesta: es voluntaria y no es lo que pide el artículo 4. Mucho volumen y KD 4."
+  },
+  {
+   "id": 18,
+   "fecha": "2026-12-29",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cuánto cuesta ChatGPT y qué plan necesita una empresa",
+   "keyword": "cuanto cuesta chatgpt",
+   "volumen": 800,
+   "kd": 8,
+   "trafico_potencial": 4300,
+   "secundarias": [
+    {
+     "keyword": "chatgpt plus precio",
+     "volumen": 400
+    },
+    {
+     "keyword": "cuanto vale chatgpt",
+     "volumen": 250
+    },
+    {
+     "keyword": "merece la pena chatgpt plus",
+     "volumen": 100
+    }
+   ],
+   "slug": "cuanto-cuesta-chatgpt",
+   "fuente_principal": "https://help.openai.com/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Comprobar los precios en la web de OpenAI el día de publicar y poner la fecha. Los planes de empresa se enlazan a chatgpt-para-empresas."
+  },
+  {
+   "id": 19,
+   "fecha": "2026-12-30",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Política de uso de IA para pymes: qué poner, punto por punto",
+   "keyword": "política ia para pymes",
+   "volumen": 100,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "politica de uso de ia",
+     "volumen": 20
+    }
+   ],
+   "slug": "politica-ia-para-pymes",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "comercial",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Incluir el inventario de herramientas como anexo."
+  },
+  {
+   "id": 20,
+   "fecha": "2026-12-31",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Tipos de IA: los que importan en una empresa",
+   "keyword": "tipos de ia",
+   "volumen": 2300,
+   "kd": 4,
+   "trafico_potencial": 450,
+   "secundarias": [],
+   "slug": "tipos-de-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Dos formas de clasificar: por lo que hace y por el riesgo según el Reglamento."
+  },
+  {
+   "id": 21,
+   "fecha": "2027-01-01",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "NotebookLM: qué es y para qué le sirve a una pyme",
+   "keyword": "notebooklm que es",
+   "volumen": 1400,
+   "kd": 1,
+   "trafico_potencial": 900,
+   "secundarias": [
+    {
+     "keyword": "que es notebooklm",
+     "volumen": 800
+    },
+    {
+     "keyword": "notebooklm es gratis",
+     "volumen": 500
+    }
+   ],
+   "slug": "notebooklm-que-es",
+   "fuente_principal": "https://support.google.com/notebooklm",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Solo qué es, qué cuesta y qué pasa con los documentos. El paso a paso va en como-usar-notebooklm."
+  },
+  {
+   "id": 22,
+   "fecha": "2027-01-02",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Cursos de IA gratis: cuáles sirven para tu empresa y qué les falta",
+   "keyword": "curso ia gratis",
+   "volumen": 1000,
+   "kd": 12,
+   "trafico_potencial": 300,
+   "secundarias": [
+    {
+     "keyword": "cursos ia gratis",
+     "volumen": 700
+    }
+   ],
+   "slug": "curso-ia-gratis",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Recomendar de verdad los buenos. Explicar sin atacar qué no dan: casos por puesto y registro por empresa."
+  },
+  {
+   "id": 23,
+   "fecha": "2027-01-03",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Reglamento de IA: qué obliga hoy a una pyme española y qué no",
+   "keyword": "reglamento ia",
+   "volumen": 800,
+   "kd": 14,
+   "trafico_potencial": 700,
+   "secundarias": [
+    {
+     "keyword": "reglamento de ia",
+     "volumen": 350
+    },
+    {
+     "keyword": "reglamento europeo de ia",
+     "volumen": 150
+    },
+    {
+     "keyword": "reglamento ia ue",
+     "volumen": 150
+    }
+   ],
+   "slug": "reglamento-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Pieza central del silo. Incluir aquí las prácticas prohibidas (art. 5)."
+  },
+  {
+   "id": 24,
+   "fecha": "2027-01-04",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Plan de formación de empresa para 2027: cómo incluir la IA",
+   "keyword": "plan de formacion empresa",
+   "volumen": 70,
+   "kd": 9,
+   "trafico_potencial": 70,
+   "secundarias": [],
+   "slug": "plan-de-formacion-empresa",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Primera semana de enero, cuando se prepara. Modelo de una página."
+  },
+  {
+   "id": 25,
+   "fecha": "2027-01-05",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para ecommerce: fichas de producto que no mienten",
+   "keyword": "ia para ecommerce",
+   "volumen": 150,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [],
+   "slug": "ia-para-ecommerce",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Fechado en vísperas de rebajas. Nunca inventar una característica del producto."
+  },
+  {
+   "id": 26,
+   "fecha": "2027-01-06",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo hacer prompts para ChatGPT: la fórmula que sirve en la oficina",
+   "keyword": "como hacer prompts para chatgpt",
+   "volumen": 150,
+   "kd": 1,
+   "trafico_potencial": 300,
+   "secundarias": [
+    {
+     "keyword": "prompt chatgpt",
+     "volumen": 1600
+    },
+    {
+     "keyword": "prompts chatgpt",
+     "volumen": 250
+    },
+    {
+     "keyword": "como hacer un prompt para chatgpt",
+     "volumen": 100
+    }
+   ],
+   "slug": "como-hacer-prompts-chatgpt",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 27,
+   "fecha": "2027-01-07",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para asesorías y gestorías: usos, riesgos y cómo ayudar a tus clientes",
+   "keyword": "ia para asesorias",
+   "volumen": 90,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ia para gestorias",
+     "volumen": 40
+    },
+    {
+     "keyword": "ia asesoria fiscal",
+     "volumen": 50
+    }
+   ],
+   "slug": "ia-para-asesorias",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "comercial",
+   "cta": "partners",
+   "publicado": false,
+   "nota_editorial": "Al alza: 206 búsquedas en el último mes frente a 90 de media. Capta partners."
+  },
+  {
+   "id": 28,
+   "fecha": "2027-01-08",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Copilot o ChatGPT: qué cambia si ya pagas Microsoft 365",
+   "keyword": "copilot vs chatgpt",
+   "volumen": 300,
+   "kd": 0,
+   "trafico_potencial": 80,
+   "secundarias": [
+    {
+     "keyword": "diferencia entre copilot y chatgpt",
+     "volumen": 50
+    }
+   ],
+   "slug": "copilot-vs-chatgpt",
+   "fuente_principal": "https://support.microsoft.com/es-es/copilot",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "La diferencia útil para una pyme es dónde están los documentos, no el modelo."
+  },
+  {
+   "id": 29,
+   "fecha": "2027-01-09",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Competencias digitales: cuáles necesita tu equipo para usar IA",
+   "keyword": "competencias digitales",
+   "volumen": 4100,
+   "kd": 8,
+   "trafico_potencial": 900,
+   "secundarias": [],
+   "slug": "competencias-digitales",
+   "fuente_principal": "https://joint-research-centre.ec.europa.eu/projects-and-activities/education-and-training/digital-transformation-education/digital-competence-framework-digcomp_en",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Marco DigComp. Parte de las búsquedas son de docentes: dejar claro en el primer párrafo que hablamos de empresas."
+  },
+  {
+   "id": 30,
+   "fecha": "2027-01-10",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Shadow AI: tu equipo usa ChatGPT y no te lo ha dicho",
+   "keyword": "shadow ai",
+   "volumen": 300,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "shadow ia",
+     "volumen": 80
+    }
+   ],
+   "slug": "shadow-ai-empresa",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "CPC de 6 USD: lo busca quien compra. Sin tono de vigilancia."
+  },
+  {
+   "id": 31,
+   "fecha": "2027-01-11",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para contabilidad en una pyme: qué delegar y qué revisar siempre",
+   "keyword": "ia para contabilidad",
+   "volumen": 50,
+   "kd": 7,
+   "trafico_potencial": 200,
+   "secundarias": [
+    {
+     "keyword": "ia contabilidad",
+     "volumen": 300
+    },
+    {
+     "keyword": "ia de contabilidad",
+     "volumen": 200
+    },
+    {
+     "keyword": "contabilidad ia",
+     "volumen": 150
+    }
+   ],
+   "slug": "ia-para-contabilidad",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "La variante «ia contabilidad» tiene KD 36; esta, 7, con el mismo tema."
+  },
+  {
+   "id": 32,
+   "fecha": "2027-01-12",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Sanciones de la ley de IA: qué dice el Reglamento, sin alarmas",
+   "keyword": "sanciones por no cumplir ley ia",
+   "volumen": 90,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ley ia sanciones pymes",
+     "volumen": 80
+    },
+    {
+     "keyword": "ley ia multas españa",
+     "volumen": 70
+    },
+    {
+     "keyword": "multas ai act",
+     "volumen": 60
+    }
+   ],
+   "slug": "sanciones-ley-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Encargo E-3: explicar, nunca vender miedo. CTA al diagnóstico, no a precios."
+  },
+  {
+   "id": 33,
+   "fecha": "2027-01-13",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "ChatGPT para empresas: qué plan necesita una pyme",
+   "keyword": "chatgpt para empresas",
+   "volumen": 150,
+   "kd": 12,
+   "trafico_potencial": 400,
+   "secundarias": [
+    {
+     "keyword": "chatgpt business",
+     "volumen": 800
+    },
+    {
+     "keyword": "chatgpt empresa",
+     "volumen": 150
+    },
+    {
+     "keyword": "chatgpt team",
+     "volumen": 150
+    },
+    {
+     "keyword": "chatgpt business precio",
+     "volumen": 150
+    }
+   ],
+   "slug": "chatgpt-para-empresas",
+   "fuente_principal": null,
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "OpenAI ocupa los primeros puestos; una web con DR 13 está en el 7. Comprobar precios en la web de OpenAI el día de publicar."
+  },
+  {
+   "id": 34,
+   "fecha": "2027-01-14",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Prompts para Gemini que sirven en el trabajo",
+   "keyword": "prompts para gemini",
+   "volumen": 400,
+   "kd": 0,
+   "trafico_potencial": null,
+   "secundarias": [],
+   "slug": "prompts-para-gemini",
+   "fuente_principal": "https://support.google.com/gemini",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Centrado en Gmail, Documentos y Hojas. Casi todo lo que hay habla de fotos: avisarlo al principio."
+  },
+  {
+   "id": 35,
+   "fecha": "2027-01-15",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Fraude del CEO con IA: cómo comprobar una orden de pago urgente",
+   "keyword": "fraude del ceo",
+   "volumen": 200,
+   "kd": 0,
+   "trafico_potencial": 100,
+   "secundarias": [
+    {
+     "keyword": "business email compromise",
+     "volumen": 150
+    },
+    {
+     "keyword": "como detectar deepfake",
+     "volumen": 60
+    }
+   ],
+   "slug": "fraude-del-ceo-ia",
+   "fuente_principal": "https://www.incibe.es/",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Incluir voces y vídeos falsos en la misma pieza."
+  },
+  {
+   "id": 36,
+   "fecha": "2027-01-16",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para empresas: por dónde empezar, departamento a departamento",
+   "keyword": "ia para empresas",
+   "volumen": 600,
+   "kd": 3,
+   "trafico_potencial": 150,
+   "secundarias": [
+    {
+     "keyword": "inteligencia artificial para empresas",
+     "volumen": 350
+    },
+    {
+     "keyword": "ia generativa para empresas",
+     "volumen": 200
+    },
+    {
+     "keyword": "inteligencia artificial en las empresas",
+     "volumen": 200
+    },
+    {
+     "keyword": "ia en las empresas",
+     "volumen": 100
+    }
+   ],
+   "slug": "ia-para-empresas",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Recoge cuatro artículos del calendario anterior que competían entre sí."
+  },
+  {
+   "id": 37,
+   "fecha": "2027-01-17",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Curso de ChatGPT para empleados: qué debe incluir",
+   "keyword": "curso chatgpt",
+   "volumen": 300,
+   "kd": 0,
+   "trafico_potencial": 150,
+   "secundarias": [],
+   "slug": "curso-chatgpt",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "KD 0 e intención de compra. Lista de comprobación para comparar cursos, incluido el nuestro."
+  },
+  {
+   "id": 38,
+   "fecha": "2027-01-18",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Herramientas de IA: las cinco que cubren casi todo en una pyme",
+   "keyword": "herramientas ia",
+   "volumen": 450,
+   "kd": 9,
+   "trafico_potencial": 900,
+   "secundarias": [
+    {
+     "keyword": "herramientas de ia para empresas",
+     "volumen": 90
+    },
+    {
+     "keyword": "herramientas de inteligencia artificial para empresas",
+     "volumen": 70
+    }
+   ],
+   "slug": "herramientas-ia",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Lista corta y razonada, no un catálogo de cincuenta. Sin enlaces de afiliado."
+  },
+  {
+   "id": 39,
+   "fecha": "2027-01-19",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Cómo anonimizar un documento antes de subirlo a una IA",
+   "keyword": "anonimizar documentos",
+   "volumen": 150,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "seudonimizacion",
+     "volumen": 150
+    },
+    {
+     "keyword": "anonimizar datos",
+     "volumen": 50
+    }
+   ],
+   "slug": "anonimizar-documentos",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Explicar que quitar el nombre no basta. Un ejemplo antes y después."
+  },
+  {
+   "id": 40,
+   "fecha": "2027-01-20",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para administrativos: diez tareas de cada semana",
+   "keyword": "ia para administrativos",
+   "volumen": 40,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [],
+   "slug": "ia-para-administrativos",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Poco volumen, pero es el puesto que más hace el curso."
+  },
+  {
+   "id": 41,
+   "fecha": "2027-01-21",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Copilot en Excel: qué hace bien y qué hay que comprobar",
+   "keyword": "copilot en excel",
+   "volumen": 300,
+   "kd": 8,
+   "trafico_potencial": 100,
+   "secundarias": [
+    {
+     "keyword": "copilot excel",
+     "volumen": 250
+    },
+    {
+     "keyword": "como usar copilot en excel",
+     "volumen": 80
+    }
+   ],
+   "slug": "copilot-en-excel",
+   "fuente_principal": "https://support.microsoft.com/es-es/copilot",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Hoja inventada de cobros. Enseñar un error real y cómo se detecta. ia-para-excel es el artículo general."
+  },
+  {
+   "id": 42,
+   "fecha": "2027-01-22",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "IA de alto riesgo: ¿le afecta a tu pyme?",
+   "keyword": "ia alto riesgo pymes",
+   "volumen": 100,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "qué es el alto riesgo de la ley ia",
+     "volumen": 90
+    },
+    {
+     "keyword": "ley ia alto riesgo",
+     "volumen": 80
+    },
+    {
+     "keyword": "ia de alto riesgo ejemplos",
+     "volumen": 40
+    }
+   ],
+   "slug": "ia-alto-riesgo-pymes",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 43,
+   "fecha": "2027-01-23",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para médicos y clínicas pequeñas: qué se puede y qué no",
+   "keyword": "ia para medicos",
+   "volumen": 300,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ia para clinicas",
+     "volumen": 30
+    },
+    {
+     "keyword": "ia para dentistas",
+     "volumen": 10
+    },
+    {
+     "keyword": "ia para fisioterapeutas",
+     "volumen": 10
+    }
+   ],
+   "slug": "ia-para-medicos",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Datos de salud: categoría especial del RGPD. Solo tareas de administración; nada de diagnóstico."
+  },
+  {
+   "id": 44,
+   "fecha": "2027-01-24",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo usar Copilot: primeros pasos en la oficina",
+   "keyword": "como usar copilot",
+   "volumen": 200,
+   "kd": 0,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "como funciona copilot",
+     "volumen": 100
+    }
+   ],
+   "slug": "como-usar-copilot",
+   "fuente_principal": "https://support.microsoft.com/es-es/copilot",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Distinguir desde el principio el Copilot gratuito del que va dentro de Microsoft 365."
+  },
+  {
+   "id": 45,
+   "fecha": "2027-01-25",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "IA en recursos humanos: qué puedes hacer y qué está prohibido",
+   "keyword": "ia en recursos humanos",
+   "volumen": 200,
+   "kd": 8,
+   "trafico_potencial": 30,
+   "secundarias": [
+    {
+     "keyword": "ia recursos humanos",
+     "volumen": 100
+    },
+    {
+     "keyword": "herramientas de ia para recursos humanos",
+     "volumen": 70
+    }
+   ],
+   "slug": "ia-recursos-humanos",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Habla al segundo comprador: quien lleva personal."
+  },
+  {
+   "id": 46,
+   "fecha": "2027-01-26",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Qué es Claude y para qué sirve en una empresa",
+   "keyword": "que es claude",
+   "volumen": 3200,
+   "kd": 12,
+   "trafico_potencial": 119000,
+   "secundarias": [
+    {
+     "keyword": "claude para empresas",
+     "volumen": 300
+    },
+    {
+     "keyword": "claude ia que es",
+     "volumen": 150
+    }
+   ],
+   "slug": "que-es-claude",
+   "fuente_principal": "https://support.claude.com/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "El potencial es de la marca, no nuestro: casi todo va a la web oficial. Apuntar a «claude para empresas»."
+  },
+  {
+   "id": 47,
+   "fecha": "2027-01-27",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Alucinaciones de la IA: por qué se inventa datos y cómo comprobarlo",
+   "keyword": "alucinaciones ia",
+   "volumen": 150,
+   "kd": 5,
+   "trafico_potencial": 30,
+   "secundarias": [
+    {
+     "keyword": "prompt para que chatgpt no mienta",
+     "volumen": 40
+    }
+   ],
+   "slug": "alucinaciones-ia",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 48,
+   "fecha": "2027-01-28",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Datos personales: ejemplos de lo que no debes pegar en ChatGPT",
+   "keyword": "datos personales ejemplos",
+   "volumen": 150,
+   "kd": 0,
+   "trafico_potencial": 60,
+   "secundarias": [],
+   "slug": "datos-personales-ejemplos",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Fechado el Día de la Protección de Datos (28 de enero)."
+  },
+  {
+   "id": 49,
+   "fecha": "2027-01-29",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Fechas de la ley de IA: qué se aplica ya y qué falta",
+   "keyword": "fechas ley ia",
+   "volumen": 80,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "fechas clave ley ia",
+     "volumen": 80
+    },
+    {
+     "keyword": "fechas clave ai act",
+     "volumen": 80
+    },
+    {
+     "keyword": "entrada en vigor ai act",
+     "volumen": 30
+    }
+   ],
+   "slug": "fechas-ley-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Comprobar el calendario vigente en EUR-Lex y en la Comisión el día de publicar: las fechas han cambiado."
+  },
+  {
+   "id": 50,
+   "fecha": "2027-01-30",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para ventas: preparar visitas y propuestas sin copiar y pegar",
+   "keyword": "ia para ventas",
+   "volumen": 150,
+   "kd": 1,
+   "trafico_potencial": 70,
+   "secundarias": [],
+   "slug": "ia-para-ventas",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Caso: comercial que visita cinco clientes al día. Qué datos del cliente no se suben."
+  },
+  {
+   "id": 51,
+   "fecha": "2027-01-31",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo usar NotebookLM con los manuales de tu empresa",
+   "keyword": "como usar notebooklm",
+   "volumen": 500,
+   "kd": 3,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "como funciona notebooklm",
+     "volumen": 500
+    }
+   ],
+   "slug": "como-usar-notebooklm",
+   "fuente_principal": "https://support.google.com/notebooklm",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Ejemplo: manual de una máquina y convenio colectivo, los dos públicos. Nada de expedientes."
+  },
+  {
+   "id": 52,
+   "fecha": "2027-02-01",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "Certificado de IA: cuál vale y cuál no hace falta",
+   "keyword": "certificado ia",
+   "volumen": 60,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "certificacion ia",
+     "volumen": 50
+    }
+   ],
+   "slug": "certificado-ia",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "comercial",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "No existe un certificado oficial para el artículo 4. Decirlo en la primera frase."
+  },
+  {
+   "id": 53,
+   "fecha": "2027-02-02",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Automatizar procesos con IA: cinco tareas de oficina para empezar",
+   "keyword": "automatizar procesos con ia",
+   "volumen": 250,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ia para automatizar procesos",
+     "volumen": 150
+    },
+    {
+     "keyword": "automatizar tareas con ia",
+     "volumen": 80
+    }
+   ],
+   "slug": "automatizar-procesos-con-ia",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 54,
+   "fecha": "2027-02-03",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Brecha de seguridad: qué hacer si alguien pegó datos en una IA",
+   "keyword": "brecha de seguridad",
+   "volumen": 250,
+   "kd": 0,
+   "trafico_potencial": 100,
+   "secundarias": [
+    {
+     "keyword": "fuga de datos",
+     "volumen": 100
+    }
+   ],
+   "slug": "brecha-de-seguridad",
+   "fuente_principal": "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-datos-personales-notificacion",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Pasos de la primera hora. Los plazos de notificación, de la AEPD."
+  },
+  {
+   "id": 55,
+   "fecha": "2027-02-04",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cuánto cuesta Copilot para una empresa pequeña",
+   "keyword": "copilot precio",
+   "volumen": 150,
+   "kd": 1,
+   "trafico_potencial": 150,
+   "secundarias": [
+    {
+     "keyword": "copilot es gratis",
+     "volumen": 150
+    },
+    {
+     "keyword": "microsoft 365 copilot precio",
+     "volumen": 90
+    }
+   ],
+   "slug": "copilot-precio",
+   "fuente_principal": "https://www.microsoft.com/es-es/microsoft-365-copilot/pricing",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Precio por persona multiplicado por 5, 10 y 25 empleados. Comprobarlo en Microsoft el día de publicar."
+  },
+  {
+   "id": 56,
+   "fecha": "2027-02-05",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para abogados y despachos: secreto profesional, citas falsas y buen uso",
+   "keyword": "ia para abogados",
+   "volumen": 450,
+   "kd": 15,
+   "trafico_potencial": 20,
+   "secundarias": [
+    {
+     "keyword": "ia para despachos de abogados",
+     "volumen": 150
+    },
+    {
+     "keyword": "ia para abogados españa",
+     "volumen": 90
+    }
+   ],
+   "slug": "ia-para-abogados",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "partners",
+   "publicado": false,
+   "nota_editorial": "Mucho volumen y poco clic (potencial 20). Interesa por los despachos que pueden recomendarnos."
+  },
+  {
+   "id": 57,
+   "fecha": "2027-02-06",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Qué es un agente de IA, con un ejemplo de oficina",
+   "keyword": "que es un agente de ia",
+   "volumen": 1000,
+   "kd": 24,
+   "trafico_potencial": 700,
+   "secundarias": [
+    {
+     "keyword": "agentes ia ejemplos",
+     "volumen": 60
+    }
+   ],
+   "slug": "que-es-un-agente-de-ia",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Solo la definición y ejemplos. Si conviene o no a una empresa va en agentes-de-ia-para-empresas."
+  },
+  {
+   "id": 58,
+   "fecha": "2027-02-07",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Gobernanza de la IA en una pyme: quién decide y qué se apunta",
+   "keyword": "gobernanza ia",
+   "volumen": 90,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "gobernanza de la ia",
+     "volumen": 80
+    }
+   ],
+   "slug": "gobernanza-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "En una hoja: una persona responsable, una lista y una revisión al año."
+  },
+  {
+   "id": 59,
+   "fecha": "2027-02-08",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Transcribir audios y reuniones con IA: cómo hacerlo con permiso",
+   "keyword": "ia para transcribir audios",
+   "volumen": 400,
+   "kd": 8,
+   "trafico_potencial": 3500,
+   "secundarias": [
+    {
+     "keyword": "ia para transcribir reuniones",
+     "volumen": 10
+    }
+   ],
+   "slug": "ia-para-transcribir-audios",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "La mayoría quiere una herramienta. Nuestro ángulo es el que nadie cuenta: a quién avisar y dónde acaba el audio."
+  },
+  {
+   "id": 60,
+   "fecha": "2027-02-09",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Ciberseguridad para pymes: lo mínimo, y lo que cambia con la IA",
+   "keyword": "ciberseguridad para pymes",
+   "volumen": 350,
+   "kd": 3,
+   "trafico_potencial": 80,
+   "secundarias": [
+    {
+     "keyword": "ciberseguridad pymes",
+     "volumen": 150
+    },
+    {
+     "keyword": "incibe empresas",
+     "volumen": 50
+    }
+   ],
+   "slug": "ciberseguridad-para-pymes",
+   "fuente_principal": "https://www.incibe.es/empresas",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Fechado en el Día de Internet Segura (9 de febrero de 2027; confirmarlo). Enlaza a todo el grupo de fraudes."
+  },
+  {
+   "id": 61,
+   "fecha": "2027-02-10",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Copilot en la empresa: qué hace con tus documentos y cómo prepararlo",
+   "keyword": "copilot empresas",
+   "volumen": 90,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "para que sirve copilot",
+     "volumen": 200
+    },
+    {
+     "keyword": "copilot para empresas",
+     "volumen": 70
+    }
+   ],
+   "slug": "copilot-para-empresas",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Verificar las condiciones de datos en la documentación de Microsoft."
+  },
+  {
+   "id": 62,
+   "fecha": "2027-02-11",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "IA en atención al cliente: chatbots, y lo que tienes que avisar",
+   "keyword": "ia atencion al cliente",
+   "volumen": 80,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "atencion al cliente ia",
+     "volumen": 70
+    },
+    {
+     "keyword": "chatbot para empresas",
+     "volumen": 40
+    }
+   ],
+   "slug": "ia-atencion-al-cliente",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 63,
+   "fecha": "2027-02-12",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Riesgos de la IA en una empresa pequeña y cómo reducirlos",
+   "keyword": "riesgos de la ia",
+   "volumen": 250,
+   "kd": 5,
+   "trafico_potencial": 500,
+   "secundarias": [],
+   "slug": "riesgos-de-la-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Cinco riesgos, cada uno con su medida. Sin catastrofismo."
+  },
+  {
+   "id": 64,
+   "fecha": "2027-02-13",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para inmobiliarias: anuncios, visitas y datos de clientes",
+   "keyword": "ia inmobiliaria",
+   "volumen": 150,
+   "kd": 2,
+   "trafico_potencial": 40,
+   "secundarias": [
+    {
+     "keyword": "ia para inmobiliarias",
+     "volumen": 150
+    }
+   ],
+   "slug": "ia-inmobiliaria",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "No retocar fotos hasta engañar. Datos económicos de los compradores, fuera."
+  },
+  {
+   "id": 65,
+   "fecha": "2027-02-14",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "20 ejemplos de prompts para administración, ventas y atención al cliente",
+   "keyword": "ejemplos de prompts",
+   "volumen": 100,
+   "kd": 0,
+   "trafico_potencial": 100,
+   "secundarias": [
+    {
+     "keyword": "ejemplos de prompts para ia",
+     "volumen": 100
+    },
+    {
+     "keyword": "prompts para marketing",
+     "volumen": 40
+    }
+   ],
+   "slug": "ejemplos-de-prompts",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Prompts probados uno a uno, con huecos entre corchetes en vez de datos."
+  },
+  {
+   "id": 66,
+   "fecha": "2027-02-15",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Registro de actividades de tratamiento: dónde se apunta la IA",
+   "keyword": "registro de actividades de tratamiento",
+   "volumen": 300,
+   "kd": 1,
+   "trafico_potencial": 100,
+   "secundarias": [],
+   "slug": "registro-de-actividades-de-tratamiento",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Para quien ya tiene protección de datos. Una fila de ejemplo con un asistente de IA."
+  },
+  {
+   "id": 67,
+   "fecha": "2027-02-16",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Agentes de IA para empresas: qué son y cuándo compensan en una pyme",
+   "keyword": "agentes de ia para empresas",
+   "volumen": 500,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "agentes ia para empresas",
+     "volumen": 150
+    },
+    {
+     "keyword": "agentes ia empresas",
+     "volumen": 100
+    }
+   ],
+   "slug": "agentes-de-ia-para-empresas",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Quien lo busca suele querer comprar software: CPC de 6 USD en la variante. Ser claros con cuándo no hace falta."
+  },
+  {
+   "id": 68,
+   "fecha": "2027-02-17",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Qué es un deepfake y cómo puede afectar a tu empresa",
+   "keyword": "deepfake que es",
+   "volumen": 600,
+   "kd": 8,
+   "trafico_potencial": 2200,
+   "secundarias": [
+    {
+     "keyword": "que es un deepfake",
+     "volumen": 300
+    }
+   ],
+   "slug": "deepfake-que-es",
+   "fuente_principal": "https://www.incibe.es/empresas",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Enfoque de empresa: suplantación de un jefe o de un proveedor."
+  },
+  {
+   "id": 69,
+   "fecha": "2027-02-18",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para redactar correos: plantillas para cobros, quejas y presupuestos",
+   "keyword": "ia para redactar correos",
+   "volumen": 150,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "reclamar factura impagada",
+     "volumen": 90
+    }
+   ],
+   "slug": "ia-para-redactar-correos",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": ""
+  },
+  {
+   "id": 70,
+   "fecha": "2027-02-19",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Guías de la AESIA: cuáles le sirven a una pyme y cuáles no",
+   "keyword": "guias aesia",
+   "volumen": 80,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "aesia",
+     "volumen": 900
+    },
+    {
+     "keyword": "aesia guias",
+     "volumen": 60
+    }
+   ],
+   "slug": "guias-aesia",
+   "fuente_principal": "https://aesia.digital.gob.es/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "«aesia» (900) se queda casi entera en la web oficial: el cuarto resultado recibe unas 30 visitas al mes. Por eso se ataca «guias aesia»."
+  },
+  {
+   "id": 71,
+   "fecha": "2027-02-20",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para marketing en una pyme: por dónde empezar",
+   "keyword": "ia marketing",
+   "volumen": 150,
+   "kd": 7,
+   "trafico_potencial": 150,
+   "secundarias": [
+    {
+     "keyword": "ia para marketing",
+     "volumen": 100
+    }
+   ],
+   "slug": "ia-marketing",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Ángulo del docente: calendario, textos y revisión."
+  },
+  {
+   "id": 72,
+   "fecha": "2027-02-21",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Copilot en Outlook: ponerse al día con el correo",
+   "keyword": "copilot en outlook",
+   "volumen": 150,
+   "kd": 0,
+   "trafico_potencial": 60,
+   "secundarias": [
+    {
+     "keyword": "copilot outlook",
+     "volumen": 100
+    }
+   ],
+   "slug": "copilot-en-outlook",
+   "fuente_principal": "https://support.microsoft.com/es-es/copilot",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Resumir un hilo largo y preparar una respuesta. Qué revisar antes de enviar."
+  },
+  {
+   "id": 73,
+   "fecha": "2027-02-22",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "RGPD y ley de IA: en qué se diferencian y qué documentos comparten",
+   "keyword": "diferencia rgpd y ai act",
+   "volumen": 30,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ai act y protección de datos",
+     "volumen": 30
+    }
+   ],
+   "slug": "diferencia-rgpd-ley-ia",
+   "fuente_principal": "https://www.aepd.es/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Para quien ya tiene hecha la protección de datos y cree que con eso basta."
+  },
+  {
+   "id": 74,
+   "fecha": "2027-02-23",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Perplexity: qué es y cuándo usarlo en vez de Google",
+   "keyword": "perplexity que es",
+   "volumen": 1300,
+   "kd": 13,
+   "trafico_potencial": 600,
+   "secundarias": [],
+   "slug": "perplexity-que-es",
+   "fuente_principal": "https://www.perplexity.ai/help-center",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Ejercicio: abrir las fuentes que cita y ver si dicen lo que afirma."
+  },
+  {
+   "id": 75,
+   "fecha": "2027-02-24",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Agentes de voz con IA para atender el teléfono: lo que debes saber",
+   "keyword": "agente de voz ia",
+   "volumen": 450,
+   "kd": 2,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "ia para llamadas telefonicas",
+     "volumen": 50
+    }
+   ],
+   "slug": "agente-de-voz-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Hay que avisar a quien llama de que habla con una máquina (art. 50). Cuándo pasar a una persona."
+  },
+  {
+   "id": 76,
+   "fecha": "2027-02-25",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo implantar la IA en una empresa pequeña en cuatro semanas",
+   "keyword": "como implementar ia en una empresa",
+   "volumen": 30,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "implementar ia en la empresa",
+     "volumen": 10
+    }
+   ],
+   "slug": "como-implementar-ia-en-una-empresa",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers",
+   "intencion": "informacional",
+   "cta": "precios",
+   "publicado": false,
+   "nota_editorial": "Plan semana a semana. Intención de compra alta aunque el volumen sea bajo."
+  },
+  {
+   "id": 77,
+   "fecha": "2027-02-26",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Cómo borrar el historial de ChatGPT y qué queda guardado",
+   "keyword": "borrar historial chatgpt",
+   "volumen": 200,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "como borrar historial de chatgpt",
+     "volumen": 80
+    },
+    {
+     "keyword": "chat temporal chatgpt",
+     "volumen": 40
+    }
+   ],
+   "slug": "borrar-historial-chatgpt",
+   "fuente_principal": "https://help.openai.com/",
+   "intencion": "informacional",
+   "cta": "plantilla",
+   "publicado": false,
+   "nota_editorial": "Plazos de conservación: de la ayuda de OpenAI, con fecha."
+  },
+  {
+   "id": 78,
+   "fecha": "2027-02-27",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Carteles con IA para tu tienda: guía y errores típicos",
+   "keyword": "ia para hacer carteles",
+   "volumen": 150,
+   "kd": 0,
+   "trafico_potencial": 800,
+   "secundarias": [
+    {
+     "keyword": "ia para crear carteles",
+     "volumen": 90
+    }
+   ],
+   "slug": "ia-para-hacer-carteles",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Comercio y hostelería. Enlaza a derechos-de-autor-ia."
+  },
+  {
+   "id": 79,
+   "fecha": "2027-02-28",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Marca de agua y etiquetas en contenido hecho con IA: qué toca hacer",
+   "keyword": "marca de agua ia",
+   "volumen": 70,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "articulo 50 reglamento ia",
+     "volumen": 10
+    }
+   ],
+   "slug": "marca-de-agua-ia",
+   "fuente_principal": "https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Comprobar en EUR-Lex las fechas vigentes del artículo 50 el día de publicar. Distinguir proveedor y empresa usuaria."
+  },
+  {
+   "id": 80,
+   "fecha": "2027-03-01",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Crear la web de tu negocio con IA: qué sale bien y qué no",
+   "keyword": "ia para crear paginas web",
+   "volumen": 350,
+   "kd": 7,
+   "trafico_potencial": 2200,
+   "secundarias": [],
+   "slug": "ia-para-crear-paginas-web",
+   "fuente_principal": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Contar lo que la herramienta no hace: aviso legal, cookies, textos comprobados."
+  },
+  {
+   "id": 81,
+   "fecha": "2027-03-02",
+   "silo_code": "S4",
+   "silo": "Formación y cultura de IA",
+   "titulo": "IA y empleo: cómo hablarlo con tu equipo",
+   "keyword": "ia empleo",
+   "volumen": 150,
+   "kd": 6,
+   "trafico_potencial": 150,
+   "secundarias": [
+    {
+     "keyword": "ia y empleo",
+     "volumen": 60
+    }
+   ],
+   "slug": "ia-y-empleo",
+   "fuente_principal": "https://www.ine.es/",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Sin pronósticos inventados. Guion para una reunión de veinte minutos."
+  },
+  {
+   "id": 82,
+   "fecha": "2027-03-03",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Cómo usar Gemini en Gmail y Documentos",
+   "keyword": "como usar gemini",
+   "volumen": 200,
+   "kd": 0,
+   "trafico_potencial": null,
+   "secundarias": [
+    {
+     "keyword": "como utilizar gemini",
+     "volumen": 100
+    },
+    {
+     "keyword": "gemini en gmail",
+     "volumen": 50
+    }
+   ],
+   "slug": "como-usar-gemini",
+   "fuente_principal": "https://support.google.com/gemini",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Para empresas con Google Workspace."
+  },
+  {
+   "id": 83,
+   "fecha": "2027-03-04",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Qué es un LLM, sin tecnicismos",
+   "keyword": "que es un llm",
+   "volumen": 600,
+   "kd": 14,
+   "trafico_potencial": 800,
+   "secundarias": [],
+   "slug": "que-es-un-llm",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Enlaza al módulo 1. Dos minutos de lectura para la definición y luego por qué se inventa cosas."
+  },
+  {
+   "id": 84,
+   "fecha": "2027-03-05",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Quishing: códigos QR falsos en facturas y carteles",
+   "keyword": "quishing",
+   "volumen": 150,
+   "kd": 0,
+   "trafico_potencial": 100,
+   "secundarias": [],
+   "slug": "quishing",
+   "fuente_principal": "https://www.incibe.es/empresas",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Corto y práctico."
+  },
+  {
+   "id": 85,
+   "fecha": "2027-03-06",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA para estudios de arquitectura: memorias, imágenes y límites",
+   "keyword": "ia para arquitectos",
+   "volumen": 150,
+   "kd": 7,
+   "trafico_potencial": 70,
+   "secundarias": [
+    {
+     "keyword": "ia construccion",
+     "volumen": 30
+    }
+   ],
+   "slug": "ia-para-arquitectos",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Normativa y mediciones: se comprueban en la fuente."
+  },
+  {
+   "id": 86,
+   "fecha": "2027-03-07",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "Copilot en Word: del borrador al documento final",
+   "keyword": "copilot en word",
+   "volumen": 150,
+   "kd": 1,
+   "trafico_potencial": 40,
+   "secundarias": [
+    {
+     "keyword": "copilot word",
+     "volumen": 150
+    }
+   ],
+   "slug": "copilot-en-word",
+   "fuente_principal": "https://support.microsoft.com/es-es/copilot",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Ejemplo: procedimiento interno de una página."
+  },
+  {
+   "id": 87,
+   "fecha": "2027-03-08",
+   "silo_code": "S3",
+   "silo": "Datos, riesgos y seguridad",
+   "titulo": "Sesgos de la IA: ejemplos en una oferta de empleo",
+   "keyword": "sesgos ia",
+   "volumen": 50,
+   "kd": 0,
+   "trafico_potencial": 10,
+   "secundarias": [
+    {
+     "keyword": "sesgos inteligencia artificial",
+     "volumen": 30
+    }
+   ],
+   "slug": "sesgos-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Fechado el 8 de marzo. Comparar dos ofertas de trabajo generadas."
+  },
+  {
+   "id": 88,
+   "fecha": "2027-03-09",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Derechos de autor y IA: de quién es lo que genera",
+   "keyword": "derechos de autor ia",
+   "volumen": 10,
+   "kd": 0,
+   "trafico_potencial": 10,
+   "secundarias": [
+    {
+     "keyword": "ia y derechos de autor",
+     "volumen": 20
+    },
+    {
+     "keyword": "propiedad intelectual ia",
+     "volumen": 10
+    }
+   ],
+   "slug": "derechos-de-autor-ia",
+   "fuente_principal": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Poco volumen, pero lo enlazan todos los artículos de imágenes."
+  },
+  {
+   "id": 89,
+   "fecha": "2027-03-10",
+   "silo_code": "S1",
+   "silo": "IA en la pyme",
+   "titulo": "IA en logística: albaranes, rutas e incidencias",
+   "keyword": "ia en logistica",
+   "volumen": 100,
+   "kd": 0,
+   "trafico_potencial": 40,
+   "secundarias": [
+    {
+     "keyword": "ia para logistica",
+     "volumen": 10
+    }
+   ],
+   "slug": "ia-en-logistica",
+   "fuente_principal": null,
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Transportista de 15 personas. Tareas de oficina, no robots de almacén."
+  },
+  {
+   "id": 90,
+   "fecha": "2027-03-11",
+   "silo_code": "S2",
+   "silo": "Reglamento de IA y cumplimiento",
+   "titulo": "Revisar el uso de la IA en tu empresa: lista para hacerlo en una hora",
+   "keyword": "auditoria ia",
+   "volumen": 40,
+   "kd": null,
+   "trafico_potencial": null,
+   "secundarias": [],
+   "slug": "auditoria-ia",
+   "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
+   "intencion": "informacional",
+   "cta": "diagnostico",
+   "publicado": false,
+   "nota_editorial": "Autorrevisión; no llamarla auditoría oficial."
+  }
+ ]
+}
