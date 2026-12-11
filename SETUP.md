@@ -20,9 +20,9 @@ GitHub Actions
 ---
 
 ## PASO 1 — Dominio (tú)
-El dominio es **alfabetizacionenia.com** y la marca sigue siendo «Alfabeta». Regístralo (y
-`alfabetizacionenia.es`, para redirigirlo). Antes, busca «Alfabeta» en la OEPM y la EUIPO:
-es una palabra común. Si más adelante cambia el dominio, se edita en `src/consts.ts` y en
+El dominio es **alfabetizacionenia.com** y la marca sigue siendo «Alfabeta». Está
+comprado en Vercel (11-12-2026, renovación automática); no se usa ningún `.es`. Busca
+«Alfabeta» en la OEPM y la EUIPO antes de vender: es una palabra común. Si más adelante cambia el dominio, se edita en `src/consts.ts` y en
 todo lo que devuelva `git grep alfabetizacionenia`.
 
 ## PASO 2 — Repositorio (tú)
