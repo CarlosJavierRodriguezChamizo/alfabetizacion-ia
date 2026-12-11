@@ -1,0 +1,797 @@
+{
+ "general": [
+  {
+   "id": "tarea-propia",
+   "titulo": "Una tarea tuya, de principio a fin",
+   "minutos": 8,
+   "intro": "Elige algo que tengas que escribir esta semana: un correo, un resumen o un aviso.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Monta tu petición por partes",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "contexto",
+       "titulo": "Contexto",
+       "ayuda": "Quién eres y para quién es.",
+       "ejemplo": "Trabajo en una tienda de bicicletas. Es para un cliente habitual."
+      },
+      {
+       "id": "tarea",
+       "titulo": "Tarea",
+       "ayuda": "Un verbo claro.",
+       "ejemplo": "Escribe un correo."
+      },
+      {
+       "id": "material",
+       "titulo": "Material",
+       "ayuda": "Los datos que solo sabes tú, sin nombres.",
+       "ejemplo": "Su bici estará lista el viernes y no el miércoles, porque falta una pieza."
+      },
+      {
+       "id": "formato",
+       "titulo": "Formato",
+       "ayuda": "Cuánto ocupa, en qué tono y qué no quieres.",
+       "ejemplo": "Cinco líneas, de tú. Una disculpa y sin ofrecer descuentos."
+      }
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "prueba",
+     "pregunta": "Pégala en el asistente que use tu empresa. ¿Cómo ha salido?",
+     "ayuda": "Corrige como mucho dos veces: «más corto», «quita el segundo párrafo».",
+     "opciones": [
+      "A la primera",
+      "Con una o dos correcciones",
+      "No me ha servido",
+      "No la he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "revision",
+     "pregunta": "Antes de usar la respuesta, revísala",
+     "opciones": [
+      "He leído la respuesta entera",
+      "He comprobado cada fecha, cifra y nombre",
+      "He buscado promesas o datos que yo no le di",
+      "Suena a algo que yo firmaría"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "arreglo",
+     "pregunta": "¿Qué has tenido que arreglar, o qué vigilarías?",
+     "ayuda": "Con una frase basta."
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Trabajo en una tienda de bicicletas. Escribe un correo para un cliente habitual: su bici estará lista el viernes y no el miércoles, porque falta una pieza. Cinco líneas, de tú. Una disculpa y sin ofrecer descuentos.»\n\n- **Contexto:** con «cliente habitual» el tono cambia solo.\n- **Material:** están el día nuevo, el viejo y el motivo. Si falta uno, el asistente dejará un hueco o se lo inventará.\n- **Formato:** «sin ofrecer descuentos» es la parte que casi todo el mundo olvida.\n\nSi en la tuya falta alguna de las tres cosas, añádela y guárdala como plantilla, con huecos."
+  },
+  {
+   "id": "que-delegar",
+   "titulo": "Qué delegarías y qué no",
+   "minutos": 6,
+   "intro": "Seis tareas reales. Decide en cada una si se la darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada de cada caso.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Resumir un correo de dos páginas que acabas de recibir. Al final viene la firma de quien lo manda, con su móvil.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Cuesta leerlo y es fácil comprobar el resumen. La firma sobra: se quita antes de pegar."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Saber cuántos días de vacaciones te corresponden según tu convenio, preguntando sin darle el texto.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Puede dar una cifra de otro convenio o de otro año, y no lo notarías. Se mira en el convenio."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Proponer diez ideas para el escaparate de Navidad.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "No hay datos de nadie y si una idea es mala, se tacha. Riesgo mínimo."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Pasar a limpio las notas de una reunión en la que se habló de la baja médica de un compañero.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Las notas, sí. La baja es un dato de salud: esa parte no entra, ni siquiera sin el nombre."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Sumar los gastos de 60 tiques escritos en una lista.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Escribiendo, los asistentes fallan en las cuentas largas. Que te dé la fórmula y que sume la hoja de cálculo."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-6",
+     "pregunta": "Cambiar el tono de un aviso para la puerta: «Prohibido entrar con comida».",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Es corto, es tuyo y se comprueba de un vistazo."
+    },
+    {
+     "tipo": "texto",
+     "id": "mia",
+     "pregunta": "Ahora la tuya: ¿qué tarea que se repite cada semana vas a delegar?",
+     "ayuda": "Tiene que costarte hacerla, ser fácil de comprobar y poder hacerse sin datos de nadie."
+    }
+   ],
+   "solucion": "**La regla que resuelve los seis casos.** Delega si hacerlo te cuesta y comprobarlo es fácil. Si hay datos de alguien, se quitan antes. Si no te enterarías de un error, no es para la IA.\n\nComprueba tu candidata con esa regla. Si falla en una de las tres cosas, busca otra: la primera tiene que salir bien para que le cojas confianza."
+  }
+ ],
+ "direccion": [
+  {
+   "id": "decision-propia",
+   "titulo": "Una decisión sobre la mesa",
+   "minutos": 8,
+   "intro": "Toma una decisión que tengas pendiente. Sin nombres ni cifras confidenciales.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Monta tu petición por partes",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "contexto",
+       "titulo": "Contexto",
+       "ayuda": "Quién eres y para quién es.",
+       "ejemplo": "Tengo un restaurante con doce mesas y cinco personas."
+      },
+      {
+       "id": "tarea",
+       "titulo": "Tarea",
+       "ayuda": "Un verbo claro.",
+       "ejemplo": "Dame las cinco preguntas que debería responder antes de decidir."
+      },
+      {
+       "id": "material",
+       "titulo": "Material",
+       "ayuda": "Los datos que solo sabes tú, sin nombres.",
+       "ejemplo": "Estoy pensando en cerrar los lunes y los martes."
+      },
+      {
+       "id": "formato",
+       "titulo": "Formato",
+       "ayuda": "Cuánto ocupa, en qué tono y qué no quieres.",
+       "ejemplo": "Una línea por pregunta y, al lado, el dato que necesito. No me des tu opinión."
+      }
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "prueba",
+     "pregunta": "Pégala en el asistente que use tu empresa. ¿Cómo ha salido?",
+     "ayuda": "Corrige como mucho dos veces: «más corto», «quita el segundo párrafo».",
+     "opciones": [
+      "A la primera",
+      "Con una o dos correcciones",
+      "No me ha servido",
+      "No la he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "revision",
+     "pregunta": "Antes de quedarte con la respuesta, revísala",
+     "opciones": [
+      "He leído la respuesta entera",
+      "He comprobado cada fecha, cifra y nombre",
+      "He buscado promesas o datos que yo no le di",
+      "Suena a algo que yo firmaría"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "arreglo",
+     "pregunta": "¿Qué has tenido que arreglar, o qué vigilarías?",
+     "ayuda": "Con una frase basta."
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Tengo un restaurante con doce mesas y cinco personas. Estoy pensando en cerrar los lunes y los martes. Dame las cinco preguntas que debería responder antes de decidir, una línea por pregunta y, al lado, el dato que necesito. No me des tu opinión.»\n\n- **«No me des tu opinión»** es lo que la convierte en una lista de deberes. Sin eso, recibes un consejo amable que vale para cualquiera.\n- **El dato al lado** te dice qué tienes que buscar mañana.\n- Tacha las preguntas que ya sabías. Con que quede una en la que no habías caído, ha compensado."
+  },
+  {
+   "id": "que-autorizar",
+   "titulo": "Qué autorizarías en tu empresa",
+   "minutos": 6,
+   "intro": "Seis cosas que te puede pedir tu equipo. Decide en cada una qué contestas. Al enviar, verás la respuesta comentada.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Usar un asistente para redactar las fichas de los productos de la web.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "No hay datos personales y alguien las revisa antes de publicarlas."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Pegar el listado de clientes morosos para que redacte las cartas.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Las cartas, sí. El listado, no: se hace una plantilla con huecos y los datos se rellenan en vuestro ordenador."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Que el asistente ordene los currículos y proponga a quién entrevistar.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Es decidir sobre personas. La Comisión Europea lo pone como ejemplo de uso de alto riesgo."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Resumir el contrato de un proveedor antes de firmarlo.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Para orientarse, sí, quitando los datos de las partes y si la herramienta está aprobada. Quien lo valida es tu asesoría."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Dar a un asistente acceso al correo para que conteste solo.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Enviar en nombre de la empresa necesita que una persona lo apruebe. Puede preparar borradores, no mandarlos."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-6",
+     "pregunta": "Preparar las preguntas de una reunión con el banco.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Solo hace falta contar el tema en general. Si vas a meter tus números, ya es otro caso."
+    },
+    {
+     "tipo": "texto",
+     "id": "mia",
+     "pregunta": "¿Qué tarea del equipo probarías primero, y quién la lleva?",
+     "ayuda": "Di el puesto, no el nombre. Que se repita cada semana y se revise de un vistazo."
+    }
+   ],
+   "solucion": "**Lo que separa un sí de un no.** Mira tres cosas: si entran datos de personas o de la empresa, si alguien revisa antes de que salga y si la máquina decide o actúa por su cuenta.\n\nPara tu primera prueba, añade una medida sencilla: cuánto se tarda hoy y cuánto se tarda dentro de un mes, contando el tiempo de revisar. Y escribe cuándo lo dejaríais: parar también es un resultado."
+  }
+ ],
+ "comercial": [
+  {
+   "id": "correo-propio",
+   "titulo": "Un correo de ventas que suene a ti",
+   "minutos": 8,
+   "intro": "Elige a un cliente al que tengas que escribir esta semana. Sin su nombre ni el de su empresa.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Monta tu petición por partes",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "contexto",
+       "titulo": "Contexto",
+       "ayuda": "Quién eres y para quién es.",
+       "ejemplo": "Vendo toldos a bares y restaurantes."
+      },
+      {
+       "id": "tarea",
+       "titulo": "Tarea",
+       "ayuda": "Un verbo claro.",
+       "ejemplo": "Escribe un correo de seguimiento."
+      },
+      {
+       "id": "material",
+       "titulo": "Material",
+       "ayuda": "Los datos que solo sabes tú, sin nombres.",
+       "ejemplo": "Medimos la terraza hace dos semanas y mandé el presupuesto. No han contestado."
+      },
+      {
+       "id": "formato",
+       "titulo": "Formato",
+       "ayuda": "Cuánto ocupa, en qué tono y qué no quieres.",
+       "ejemplo": "Cuatro líneas, de usted. Pregunta si les falta algún dato. Sin urgencias ni descuentos."
+      }
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "prueba",
+     "pregunta": "Pégala en el asistente que use tu empresa. ¿Cómo ha salido?",
+     "ayuda": "Corrige como mucho dos veces: «más corto», «quita el segundo párrafo».",
+     "opciones": [
+      "A la primera",
+      "Con una o dos correcciones",
+      "No me ha servido",
+      "No la he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "revision",
+     "pregunta": "Antes de usar la respuesta, revísala",
+     "opciones": [
+      "He leído la respuesta entera",
+      "He comprobado cada fecha, cifra y nombre",
+      "He buscado promesas o datos que yo no le di",
+      "Suena a algo que yo firmaría"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "arreglo",
+     "pregunta": "¿Qué has tenido que arreglar, o qué vigilarías?",
+     "ayuda": "Con una frase basta."
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Vendo toldos a bares y restaurantes. Escribe un correo de seguimiento: medimos la terraza hace dos semanas, mandé el presupuesto y no han contestado. Cuatro líneas, de usted. Pregunta si les falta algún dato. Sin urgencias ni descuentos.»\n\n- **«Sin descuentos»** te ahorra un disgusto: si no lo dices, puede ofrecerlo por ti.\n- **Que pregunte algo concreto** es lo que consigue respuesta. «¿Cómo lo veis?» no lo es.\n- Si no suena a ti, pega un correo tuyo que funcionara, sin datos, y pide que siga ese tono."
+  },
+  {
+   "id": "cazar-adornos",
+   "titulo": "Qué publicarías y qué no",
+   "minutos": 6,
+   "intro": "Seis encargos de ventas y marketing. Decide en cada uno si se lo darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Escribir la ficha de un producto con la lista de características del fabricante delante.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Con «usa solo estos datos». Después se compara con la lista."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Redactar tres opiniones de clientes para estrenar la web.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Una opinión inventada engaña a quien compra, la escriba quien la escriba. Se piden a clientes de verdad."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Preparar una propuesta con las notas de una visita, donde salen el nombre y el móvil de la gerente.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "La estructura, sí. El nombre y el móvil no hacen falta para escribirla."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Preguntarle cuánto factura la empresa que vas a visitar, sin que busque en internet.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "De memoria puede confundirla con otra. Si busca, que te dé el enlace y lo abres."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Diez asuntos para el boletín de este mes.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Sin datos de nadie. Eliges uno, y que no prometa nada que no esté dentro."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-6",
+     "pregunta": "Adaptar una propuesta antigua que te gustaba para un cliente nuevo.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Sirve de modelo si antes quitas el nombre, los precios y lo que sea de aquel cliente."
+    },
+    {
+     "tipo": "texto",
+     "id": "mia",
+     "pregunta": "¿Qué frase añadirás a tus peticiones para que no adorne?",
+     "ayuda": "Por ejemplo, una que empiece por «usa solo» o por «no añadas»."
+    }
+   ],
+   "solucion": "**Tú pones los hechos; ella, la redacción.** Los dos casos de «no» tienen algo en común: se le pide un hecho que solo puede inventar.\n\nUna frase que funciona: «Usa solo estos datos. Si falta algo importante, pregúntamelo en vez de suponerlo». Pégala al final de cualquier ficha, propuesta o publicación."
+  }
+ ],
+ "administracion": [
+  {
+   "id": "formula-propia",
+   "titulo": "Una fórmula que te quite trabajo",
+   "minutos": 8,
+   "intro": "Piensa en algo que haces a mano en una hoja de cálculo. Descríbelo: no pegues ni una fila real.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Monta tu petición por partes",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "contexto",
+       "titulo": "Contexto",
+       "ayuda": "Quién eres y para quién es.",
+       "ejemplo": "Uso Excel en español. Llevo el control de facturas de un taller."
+      },
+      {
+       "id": "tarea",
+       "titulo": "Tarea",
+       "ayuda": "Un verbo claro.",
+       "ejemplo": "Dame una fórmula para la fila 2."
+      },
+      {
+       "id": "material",
+       "titulo": "Material",
+       "ayuda": "Los datos que solo sabes tú, sin nombres.",
+       "ejemplo": "En la columna B está la fecha de vencimiento y en la C, el importe pendiente. Quiero que ponga «Vencida» si la fecha ha pasado y queda importe."
+      },
+      {
+       "id": "formato",
+       "titulo": "Formato",
+       "ayuda": "Cuánto ocupa, en qué tono y qué no quieres.",
+       "ejemplo": "Explica cada parte en una línea y dime con qué casos raros puede fallar."
+      }
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "prueba",
+     "pregunta": "Pégala en el asistente que use tu empresa. ¿Cómo ha salido?",
+     "ayuda": "Corrige como mucho dos veces: «más corto», «quita el segundo párrafo».",
+     "opciones": [
+      "A la primera",
+      "Con una o dos correcciones",
+      "No me ha servido",
+      "No la he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "revision",
+     "pregunta": "Antes de usarla con todo, pruébala",
+     "opciones": [
+      "He leído la respuesta entera",
+      "He comprobado cada fecha, cifra y nombre",
+      "He buscado promesas o datos que yo no le di",
+      "Suena a algo que yo firmaría"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "arreglo",
+     "pregunta": "¿Qué has tenido que arreglar, o qué vigilarías?",
+     "ayuda": "Con una frase basta."
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Uso Excel en español. En la columna B está la fecha de vencimiento y en la C, el importe pendiente. Dame una fórmula para la fila 2 que ponga “Vencida” si la fecha ha pasado y queda importe. Explica cada parte en una línea y dime con qué casos raros puede fallar.»\n\n- **Describe las columnas**, no las copies. Así no sale ningún dato.\n- **Pruébala con tres filas inventadas:** una normal, una vacía y una rara. La vacía es la que más falla: para Excel, una fecha en blanco es una fecha muy antigua.\n- Cuando funcione, guarda la petición junto a la hoja. El día que haya que cambiarla, ya está medio hecha."
+  },
+  {
+   "id": "que-no-entra",
+   "titulo": "Qué entra y qué se queda en casa",
+   "minutos": 6,
+   "intro": "Seis tareas reales. Decide en cada una si se la darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada de cada caso.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Una plantilla para reclamar facturas, con huecos para el nombre y el importe.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "No lleva ningún dato real. Los huecos los rellenas tú en tu ordenador."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Explicar las líneas de una nómina que no entiendes, pegando la nómina de una compañera.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Pregunta por el concepto («¿qué es la prorrata de pagas?»), sin pegar la nómina."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Elegir a los cinco mejores de una pila de cuarenta currículos.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Son datos de personas y es decidir sobre ellas. Puede ayudarte con los criterios; leer, los lees tú."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Redactar el acta con tus notas, donde pone quién está de baja.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "El acta, sí. La baja es un dato de salud y además no tendría que estar en el acta."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Cuadrar el IVA del trimestre pidiéndole que sume las facturas.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "En cuentas largas se equivoca y el error sale caro. Que te dé la fórmula y que calcule la hoja."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-6",
+     "pregunta": "Una guía de bienvenida para quien entra nuevo.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Es información general de la empresa. Repasa que no lleve contraseñas ni teléfonos personales."
+    },
+    {
+     "tipo": "texto",
+     "id": "mia",
+     "pregunta": "¿Qué documento de tu día a día no vas a pegar nunca, y qué pedirás en su lugar?",
+     "ayuda": "Por ejemplo: «en vez del listado, describiré las columnas»."
+    }
+   ],
+   "solucion": "**Pide el método y deja el expediente en casa.** Casi todo lo que haces se puede pedir describiéndolo: las columnas en lugar del listado, el concepto en lugar de la nómina, la plantilla en lugar de la carta.\n\nCuando haya que decidir sobre una persona, la IA puede ayudar a redactar, nunca a elegir."
+  }
+ ],
+ "atencion": [
+  {
+   "id": "queja-propia",
+   "titulo": "La queja de la semana",
+   "minutos": 8,
+   "intro": "Recuerda una queja o una duda reciente. Cuéntala de memoria, sin nada que identifique a la persona.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Monta tu petición por partes",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "contexto",
+       "titulo": "Contexto",
+       "ayuda": "Quién eres y para quién es.",
+       "ejemplo": "Trabajo en una clínica de fisioterapia. La persona está enfadada."
+      },
+      {
+       "id": "tarea",
+       "titulo": "Tarea",
+       "ayuda": "Un verbo claro.",
+       "ejemplo": "Escribe la respuesta."
+      },
+      {
+       "id": "material",
+       "titulo": "Material",
+       "ayuda": "Los datos que solo sabes tú, sin nombres.",
+       "ejemplo": "Le hemos cambiado la cita dos veces. Puedo ofrecerle el jueves o el viernes por la tarde."
+      },
+      {
+       "id": "formato",
+       "titulo": "Formato",
+       "ayuda": "Cuánto ocupa, en qué tono y qué no quieres.",
+       "ejemplo": "Cinco líneas, de usted. Una disculpa, sin excusas, y sin prometer que no volverá a pasar."
+      }
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "prueba",
+     "pregunta": "Pégala en el asistente que use tu empresa. ¿Cómo ha salido?",
+     "ayuda": "Corrige como mucho dos veces: «más corto», «quita el segundo párrafo».",
+     "opciones": [
+      "A la primera",
+      "Con una o dos correcciones",
+      "No me ha servido",
+      "No la he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "revision",
+     "pregunta": "Antes de usar la respuesta, revísala",
+     "opciones": [
+      "He leído la respuesta entera",
+      "He comprobado cada fecha, cifra y nombre",
+      "He buscado promesas o datos que yo no le di",
+      "Suena a algo que yo firmaría"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "arreglo",
+     "pregunta": "¿Qué has tenido que arreglar, o qué vigilarías?",
+     "ayuda": "Con una frase basta."
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Trabajo en una clínica de fisioterapia. A una persona le hemos cambiado la cita dos veces y está enfadada. Puedo ofrecerle el jueves o el viernes por la tarde. Escribe una respuesta de cinco líneas, de usted: una disculpa, sin excusas, y sin prometer que no volverá a pasar.»\n\n- **Cómo está la persona** cambia la respuesta más que cualquier otra cosa.\n- **Qué puedes ofrecer** lo decides tú. Si no lo dices, el asistente ofrecerá algo por su cuenta.\n- **Busca las promesas** antes de enviar: plazos, devoluciones y palabras como «nunca» o «seguro»."
+  },
+  {
+   "id": "quien-contesta",
+   "titulo": "Quién contesta a esto",
+   "minutos": 6,
+   "intro": "Seis mensajes de clientes. Decide si usarías un asistente para preparar la respuesta y cómo. Al enviar, verás la respuesta comentada.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "«¿Abrís el sábado por la tarde?»",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Si el horario se lo das tú. De memoria, se lo inventaría."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "«Soy Marta, pedido 5521. Me ha llegado la lámpara rota, os dejo mi móvil.»",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Cuenta el caso sin el nombre, el pedido ni el móvil. Los añades al pegar la respuesta."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "«Después del tratamiento de ayer me encuentro fatal.»",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Es salud. Lo lleva una persona, y enseguida."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "«Quiero que borréis todos mis datos.»",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 2,
+     "porque": "Está ejerciendo un derecho y hay un plazo legal para contestar. Se pasa a quien lo lleve en tu empresa."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Un correo de dos páginas muy enfadado, con la dirección de su casa.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 1,
+     "porque": "Sin la dirección, la IA puede decirte en una frase qué quiere. La respuesta la escribes o la revisas tú."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-6",
+     "pregunta": "La misma pregunta sobre el aparcamiento, por décima vez esta semana.",
+     "opciones": [
+      "Sí, tal cual",
+      "Sí, sin los datos",
+      "No: la hago yo"
+     ],
+     "correcta": 0,
+     "porque": "Es la candidata perfecta para una respuesta tipo: tú pones el contenido y ella la deja clara."
+    },
+    {
+     "tipo": "texto",
+     "id": "mia",
+     "pregunta": "¿Qué pregunta te repiten tanto que merece una respuesta tipo?",
+     "ayuda": "Escribe la pregunta y, en una línea, la respuesta correcta."
+    }
+   ],
+   "solucion": "**Cuenta el caso, no la persona.** Y hay cinco situaciones en las que no se delega: salud, seguridad, dinero importante, un derecho o alguien que ya lo ha intentado tres veces.\n\nPara tu respuesta tipo, el orden importa: primero escribes tú lo que es verdad y después le pides que lo deje claro. Al revés, tendrás una respuesta bonita que puede ser falsa."
+  }
+ ]
+}

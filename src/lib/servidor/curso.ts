@@ -1,5 +1,5 @@
 import { randomInt } from 'node:crypto';
-import { BANCO, MODULOS, type Pregunta, type VersionModulo } from '../../generado/curso.js';
+import { BANCO, MODULOS, type Practica, type Pregunta, type VersionModulo } from '../../generado/curso.js';
 import { EVALUACION } from '../../consts.js';
 
 const version = (m: (typeof MODULOS)[number], it: string): VersionModulo => m.versiones[it] ?? m.versiones.general;
@@ -7,6 +7,13 @@ export const TOTAL_MODULOS = MODULOS.length;
 
 export const indicePara = (it: string) => MODULOS.map((m, i) => ({ slug: m.slug, numero: String(i + 1).padStart(2, '0'), titulo: version(m, it).titulo, duracion_min: version(m, it).duracion_min }));
 export const moduloPara = (slug: string, it: string) => { const m = MODULOS.find((x) => x.slug === slug); return m && { slug, ...version(m, it) }; };
+export const practicasPara = (slug: string, it: string): Practica[] => moduloPara(slug, it)?.practicas ?? [];
+export type Guardadas = Record<string, { respuestas: Record<string, unknown>; enviada: boolean }>;
+/** La solución y las respuestas correctas no salen del servidor hasta que la persona ha enviado lo suyo. */
+export const practicaParaAlumno = (p: Practica, g?: Guardadas[string]) => ({
+  ...p, respuestas: g?.respuestas ?? {}, enviada: !!g?.enviada, solucion: g?.enviada ? p.solucion : undefined,
+  pasos: p.pasos.map(({ correcta, porque, ...s }) => (g?.enviada ? { ...s, correcta, porque } : s)),
+});
 export const haTerminado = (completados: string[]) => MODULOS.length > 0 && MODULOS.every((m) => completados.includes(m.slug));
 
 function barajar<T>(a: T[]): T[] {

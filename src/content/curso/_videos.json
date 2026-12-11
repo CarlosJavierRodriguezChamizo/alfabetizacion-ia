@@ -1,0 +1,40 @@
+{
+ "02-para-que-sirve-en-tu-puesto": {
+  "comunes": [
+   {
+    "archivo": "modulo-2-idea",
+    "titulo": "Qué compensa delegar"
+   },
+   {
+    "archivo": "modulo-2-demo",
+    "titulo": "Cómo se pide bien"
+   },
+   {
+    "archivo": "modulo-2-plantilla",
+    "titulo": "No empieces de cero cada vez"
+   }
+  ],
+  "puesto": {
+   "general": {
+    "archivo": "modulo-2-caso-general",
+    "titulo": "Un caso: las notas de una reunión"
+   },
+   "direccion": {
+    "archivo": "modulo-2-caso-direccion",
+    "titulo": "Un caso: ¿abro otra clínica?"
+   },
+   "comercial": {
+    "archivo": "modulo-2-caso-comercial",
+    "titulo": "Un caso: la ficha de una silla"
+   },
+   "administracion": {
+    "archivo": "modulo-2-caso-administracion",
+    "titulo": "Un caso: las facturas vencidas"
+   },
+   "atencion": {
+    "archivo": "modulo-2-caso-atencion",
+    "titulo": "Un caso: la lavadora con un golpe"
+   }
+  }
+ }
+}

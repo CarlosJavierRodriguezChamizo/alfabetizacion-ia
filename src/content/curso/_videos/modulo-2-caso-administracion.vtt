@@ -1,0 +1,84 @@
+WEBVTT
+
+NOTE segundos 105.6
+
+00:00:00.000 --> 00:00:02.934
+Tienes una hoja con facturas pendientes.
+
+00:00:02.934 --> 00:00:06.517
+En la columna B, la fecha de vencimiento.
+
+00:00:06.517 --> 00:00:10.056
+En la columna C, lo que falta por cobrar.
+
+00:00:10.056 --> 00:00:11.624
+¿Cuáles están vencidas?
+
+00:00:12.531 --> 00:00:16.146
+La tentación es copiar el listado entero y pegarlo.
+
+00:00:16.146 --> 00:00:20.489
+No lo hagas: ahí están los nombres de tus clientes y lo que te deben.
+
+00:00:21.498 --> 00:00:26.750
+Tampoco hace falta. Para que te dé la fórmula, basta con describir las columnas.
+
+00:00:27.732 --> 00:00:29.500
+Después, lo que quieres.
+
+00:00:29.500 --> 00:00:35.135
+«Dame una fórmula para la fila dos que ponga vencida si la fecha ya ha pasado y queda importe».
+
+00:00:36.232 --> 00:00:38.150
+Y la parte que casi nadie pide:
+
+00:00:38.150 --> 00:00:43.513
+«Explícame cada parte en una línea y dime con qué casos raros puede fallar».
+
+00:00:44.658 --> 00:00:47.415
+Esta es la respuesta, sin retocar.
+
+00:00:47.415 --> 00:00:50.160
+La fórmula, y cada parte explicada.
+
+00:00:50.160 --> 00:00:55.310
+Si la fecha es anterior a hoy y el importe es mayor que cero, escribe «Vencida».
+
+00:00:56.304 --> 00:01:00.952
+Y aquí están los fallos. El primero: si la fecha está vacía,
+
+00:01:00.952 --> 00:01:04.118
+Excel la toma como un día muy antiguo y pone «Vencida»,
+
+00:01:04.118 --> 00:01:06.571
+aunque no sepas cuándo vence.
+
+00:01:07.581 --> 00:01:11.577
+Antes de usarla con todo, pruébala con tres filas inventadas.
+
+00:01:11.577 --> 00:01:15.518
+Una que venció el mes pasado: vencida, correcto.
+
+00:01:15.518 --> 00:01:19.123
+Una que vence el año que viene: en blanco, correcto.
+
+00:01:19.123 --> 00:01:22.992
+Y una sin fecha: vencida. Ahí está el fallo.
+
+00:01:23.828 --> 00:01:27.987
+Pídele que lo corrija: «Si no hay fecha, déjalo en blanco».
+
+00:01:27.987 --> 00:01:30.933
+Vuelve a probar las tres filas, y cuando salgan bien,
+
+00:01:30.933 --> 00:01:32.746
+copia la fórmula en el resto.
+
+00:01:33.641 --> 00:01:36.919
+Ahora te toca a ti. Más abajo tienes dos prácticas:
+
+00:01:36.919 --> 00:01:41.361
+pides una fórmula para tu trabajo, paso a paso, y decides seis casos.
+
+00:01:41.361 --> 00:01:43.899
+Al enviarlas, verás nuestra solución.

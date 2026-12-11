@@ -44,6 +44,7 @@ Cada página marca su tarea principal con `data-tarea-principal` (lo revisa
 | `/aula` | Entrar (enlace mágico) | Área privada, `noindex` |
 | `/aula/empresa` | Invitar al equipo / descargar dossier | Solo rol `admin_empresa` |
 | `/aula/curso/[modulo]` | Hacer el módulo | Progreso guardado |
+| `/aula/biblioteca` | Copiar una petición | Por puesto, con sus huecos y qué comprobar |
 | `/aula/evaluacion` | Aprobar el test | 10 preguntas aleatorias, 70 % para aprobar, intentos ilimitados con preguntas distintas |
 | `/admin` | Revisar borradores y cifras | Solo el propietario (rol `owner`). Borradores de correo del agente comercial, leads, partners, ventas |
 | `/sobre`, `/transparencia-ia`, `/aviso-legal`, `/privacidad`, `/cookies`, `/condiciones` | — | Legales completos, con titular real |
@@ -78,8 +79,13 @@ Cada página marca su tarea principal con `data-tarea-principal` (lo revisa
 3. Ve el progreso por persona y puede reenviar invitaciones.
 
 ### 2.3 Alumno
-Módulos en orden; cada uno con lectura, un ejemplo "así no / así sí" y una práctica
-corta. Progreso guardado por módulo. Al terminar, evaluación. Aprobado → certificado.
+Módulos en orden. Cada uno tiene tres partes: **Mira** (3-4 vídeos cortos: idea,
+demostración, error típico y un caso del puesto), **Lee** (el texto, para consultar) y
+**Practica** (2 prácticas por pasos que se guardan solas; la solución comentada llega al
+enviarlas). El módulo se termina con las prácticas enviadas. Hoy solo el módulo 2 sigue
+este molde; el resto conserva lectura y práctica dentro del texto hasta que se rehaga
+(`docs/PLAN-CURSO.md`). Su empresa ve el avance, nunca lo que escribe. `/aula/biblioteca`:
+peticiones listas para copiar, por puesto. Progreso guardado por módulo. Al terminar, evaluación. Aprobado → certificado.
 
 ### 2.4 Certificado
 `api/certificado` genera el PDF (A4 apaisado, diseño `Certificado`) con nombre,
@@ -128,7 +134,9 @@ en v2 si él lo aprueba).
 | `contacto` | POST | Formulario de implantación (cualificador) |
 | `acceso` | POST | Enlace de acceso para quien ya tiene plaza (misma respuesta si no la tiene) |
 | `perfil` | GET/POST | Datos del aula de la persona; guarda su nombre |
-| `modulo` | GET | Texto de un módulo, solo con licencia activa |
+| `modulo` | GET | Texto, prácticas y vídeos de un módulo, solo con licencia activa. Los vídeos van con enlace firmado que caduca a las 4 horas |
+| `practica` | POST | Guarda o envía una práctica; solo al enviarla devuelve la solución |
+| `biblioteca` | GET | Peticiones por puesto, con licencia activa |
 | `empresa` | GET/POST | Panel del equipo y datos para el dossier |
 | `evento` | POST | Paso del embudo, anónimo |
 | `negocio` | GET | Cifras agregadas para el `analista` (token de solo lectura, sin datos personales) |
@@ -144,6 +152,7 @@ usuarios(id = auth.uid, email, nombre, empresa_id, rol: owner|admin_empresa|alum
 licencias(id, empresa_id, plan, plazas, inicio, fin, pedido_id)
 pedidos(id, stripe_session_id unique, stripe_event_id unique, empresa_id, plan, importe_cent, iva_cent, ref_partner, creado)
 progreso(usuario_id, modulo_slug, completado_en)
+practicas(usuario_id, modulo_slug, practica_id, respuestas jsonb, guardada, enviada) -- la empresa no la lee; se borra 90 días después del fin de la licencia
 evaluaciones(id, usuario_id, nota, aprobado, fecha, preguntas jsonb)
 certificados(codigo unique, usuario_id, empresa_id, fecha, horas, version_curso)
 leads(id, email, origen, diagnostico jsonb, consentimiento_comercial bool, estado, creado)
@@ -164,6 +173,12 @@ RLS: un alumno solo ve lo suyo; un admin ve lo de su empresa; `owner` ve todo;
   publicación según `scripts/PROMPT_REDACTOR.md`.
 - `src/content/curso/<itinerario>/<NN-slug>.mdx` — módulos con `titulo`, `duracion_min`,
   `objetivos[]`, `fuentes[]`, `version`. Dueño: subagente `instructor`.
+- `src/content/curso/_practicas/<NN-slug>.json` (prácticas por itinerario), `_videos.json` +
+  `_videos/*.vtt` (qué vídeos lleva cada módulo y sus subtítulos) y `_biblioteca.json`
+  (cada petición lleva qué comprobar y la fecha en que se probó). `generar.mjs` falla si
+  vídeos + lectura + prácticas se apartan más de 2 minutos de `duracion_min`.
+- Los `.mp4` no van en el repositorio: se suben al almacén privado `curso` de Supabase.
+  Se graban con `scripts/videos/grabar.mjs`; las respuestas del asistente que salen son reales.
 - Temario base (8 módulos, ~4 h): 1) Qué es la IA y cómo funciona la generativa;
   2) Para qué sirve en tu puesto (casos por rol); 3) Errores, alucinaciones y cómo
   verificar; 4) Datos personales y confidencialidad; 5) Propiedad intelectual y

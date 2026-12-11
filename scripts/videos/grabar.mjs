@@ -1,19 +1,29 @@
-/** Graba un vídeo del curso: node scripts/videos/grabar.mjs modulo-2
+/** Graba un vídeo del curso: node scripts/videos/grabar.mjs modulo-2-demo
+ *  El guion da la locución entera (locucion + texto por tramo; los tiempos los saca alinear.mjs) o un audio por tramo.
  *  Pantalla real del aula (simulador local, sin datos de nadie) y de scripts/videos/hoja.html; la voz sale de
- *  videos/audio/<nombre>/NN.mp3. Deja videos/<nombre>.mp4 y .vtt. Necesita ffmpeg y
+ *  videos/audio/. Deja videos/<nombre>.mp4 y src/content/curso/_videos/<nombre>.vtt. Necesita ffmpeg y
  *  PUBLIC_SUPABASE_URL=http://localhost:4417 PUBLIC_SUPABASE_ANON_KEY=local npm run build */
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { micromark } from 'micromark';
+import { alinear } from './alinear.mjs';
 const nombre = process.argv[2], raiz = new URL('../../', import.meta.url).pathname, base = 'http://localhost:4417';
-const { tramos } = await import(`./${nombre}.mjs`);
-const original = (i) => `${raiz}videos/audio/${nombre}/${String(i + 1).padStart(2, '0')}.mp3`;
+const { tramos, locucion, portada, despedida } = await import(`./${nombre}.mjs`);
+const respuestas = JSON.parse(await readFile(new URL('./respuestas.json', import.meta.url), 'utf8'));
+if (locucion) {
+  const r = alinear(`${raiz}videos/audio/${locucion}`, tramos.map((t) => t.texto));
+  if (r.raros.length) console.warn('⚠ ritmo raro, revisa el corte:', r.raros);
+  // Lo que se escribe como suena y se lee de otra forma
+  tramos.forEach((t, i) => Object.assign(t, r.tramos[i], { subs: r.tramos[i].subs.map(([s, x]) => [s, x.replace('columna be', 'columna B').replace('columna ce', 'columna C')]) }));
+}
+const original = (i) => (locucion ? ['-ss', String(tramos[i].ini), '-t', String(tramos[i].fin - tramos[i].ini), '-i', `${raiz}videos/audio/${locucion}`] : ['-i', `${raiz}videos/audio/${tramos[i].audio}`]);
 const tmp = `${raiz}videos/.tmp`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
 // Ritmo: la voz va algo más lenta que la original y entre frases hay siempre una pausa completa
 const VELOCIDAD = 0.92, PAUSA = 0.8, ENTRE_TRAMOS = 1, HZ = 48000;
 const audio = (i) => `${tmp}/voz-${i}.wav`;
 const ritmos = tramos.map(({ pausas = [] }, i) => {
-  const crudo = execFileSync('ffmpeg', ['-v', 'error', '-i', original(i), '-af', `atempo=${VELOCIDAD}`, '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-'], { maxBuffer: 1e9 });
+  const crudo = execFileSync('ffmpeg', ['-v', 'error', ...original(i), '-af', `atempo=${VELOCIDAD}`, '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-'], { maxBuffer: 1e9 });
   const x = new Int16Array(crudo.buffer, crudo.byteOffset, crudo.length >> 1), v = HZ / 100, trozos = [], cortes = []; let desde = 0;
   for (const [a, b] of pausas) {
     // Se corta en el punto más callado entre las dos frases, para no partir ningún sonido
@@ -45,17 +55,18 @@ try {
   const fotos = []; let n = 0, activa, parar = false;
   const bucle = (async () => { while (!parar) { if (!activa) { await pausa(5); continue; } const t = Date.now(), b = await activa.screenshot({ type: 'jpeg', quality: 95, timeout: 800 }).catch(() => null); if (b) { const f = `${tmp}/${String(n++).padStart(5, '0')}.jpg`; await writeFile(f, b); fotos.push([t, f]); } await pausa(1); } })();
   const enHoja = (f) => (...x) => { activa = h; return h.evaluate(([f, x]) => window[f](...x), [f, x]); };
-  const hoja = Object.fromEntries(['ver', 'escribir', 'limpiar', 'responder', 'marcar', 'partes'].map((f) => [f, enHoja(f)]));
+  const hoja = Object.fromEntries(['ver', 'escribir', 'limpiar', 'responder', 'marcar', 'partes', 'textos', 'senalar', 'bajar', 'subrayar', 'cambiar', 'clase', 'filas', 'fila', 'celda', 'regla'].map((f) => [f, enHoja(f)]));
   const aula = {
     abrir: async () => { await a.bringToFront(); activa = a; },
     pulsar: async (t) => { const e = a.getByRole('link', { name: t }); await e.evaluate((x) => { const r = x.getBoundingClientRect(), z = 1.6; document.querySelector('#puntero').style.transform = `translate(${(r.left + 260) / z}px,${(r.top + r.height / 2) / z}px)`; }); await pausa(950); activa = null; await e.click(); await a.locator('.prosa h2').first().waitFor(); activa = a; },
     bajarA: (t) => a.evaluate((t) => { const e = [...document.querySelectorAll('.prosa h2, .prosa h3')].find((x) => x.textContent.includes(t)), de = scrollY, a = de + e.getBoundingClientRect().top - 120, ini = performance.now(); (function f(n) { const k = Math.min(1, (n - ini) / 1500), s = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; scrollTo({ top: de + (a - de) * s, behavior: 'instant' }); if (k < 1) requestAnimationFrame(f); })(ini); }, t),
   };
+  await h.evaluate(([p, d]) => window.textos({ titulo: p[0], subtitulo: p[1], final: d[0], final2: d[1] }), [portada, despedida]);
   const marcas = [];
   for (const [i, t] of tramos.entries()) {
     const { d, a: alRitmo, ruido } = ritmos[i], ini = Date.now(); marcas.push({ ini, d });
     const hasta = (s) => pausa(Math.max(0, ini + s * 1000 - Date.now()));
-    await t.hacer({ hoja: { ...hoja, escribir: (x, ms) => hoja.escribir(x, ms / VELOCIDAD), ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: (s) => hasta(alRitmo(s)) }); await hasta(d + (i === tramos.length - 1 ? 2 : ENTRE_TRAMOS));
+    await t.hacer({ hoja: { ...hoja, escribir: (x, ms, nueva) => hoja.escribir(x, ms / VELOCIDAD, nueva), contestar: (id, tipo) => hoja.responder(micromark(respuestas[id]), tipo), ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: (s) => hasta(alRitmo(s)), frase: (x, mas = 0) => hasta(alRitmo(t.frase(x) + mas)) }); await hasta(d + (i === tramos.length - 1 ? 2 : ENTRE_TRAMOS));
     console.log(`tramo ${i + 1}: ${d.toFixed(1)} s (nivel en los cortes: ${ruido.toFixed(0)} de 32768)`);
   }
   const fin = Date.now(); parar = true; await bucle;
@@ -65,9 +76,10 @@ try {
   const parones = fotos.slice(1).map(([t], i) => [(t - fotos[i][0]) / 1000, (fotos[i][0] - t0) / 1000]).filter(([d]) => d > 1.5);
   if (parones.length) throw new Error(`imagen congelada: ${parones.map(([d, s]) => `${d.toFixed(1)} s en el segundo ${s.toFixed(0)}`).join(', ')}`);
   const hms = (s) => new Date(s * 1000).toISOString().slice(11, 23);
-  await writeFile(`${raiz}videos/${nombre}.vtt`, 'WEBVTT\n\n' + tramos.flatMap((t, i) => t.subs.map(([s, x], j) => { const o = (marcas[i].ini - t0) / 1000, sig = t.subs[j + 1]?.[0]; return `${hms(o + ritmos[i].a(s))} --> ${hms(o + (sig === undefined ? marcas[i].d + 0.3 : ritmos[i].a(sig)))}\n${x}\n`; })).join('\n'));
+  const vtt = `${raiz}src/content/curso/_videos/${nombre}.vtt`; await mkdir(new URL('../../src/content/curso/_videos/', import.meta.url), { recursive: true });
+  await writeFile(vtt, `WEBVTT\n\nNOTE segundos ${((fin - t0) / 1000).toFixed(1)}\n\n` + tramos.flatMap((t, i) => t.subs.map(([s, x], j) => { const o = (marcas[i].ini - t0) / 1000, sig = t.subs[j + 1]?.[0]; return `${hms(o + ritmos[i].a(s))} --> ${hms(o + (sig === undefined ? marcas[i].d + 0.3 : ritmos[i].a(sig)))}\n${x}\n`; })).join('\n'));
   const audios = tramos.flatMap((_, i) => ['-i', audio(i)]), mezcla = marcas.map((m, i) => `[${i + 2}:a]aresample=48000,adelay=${m.ini - t0}:all=1[a${i}]`).join(';');
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', `${raiz}videos/${nombre}.vtt`, ...audios, '-filter_complex', `${mezcla};${marcas.map((_, i) => `[a${i}]`).join('')}amix=inputs=${marcas.length}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a];[0:v]fps=30,format=yuv420p[v]`,
-    '-map', '[v]', '-map', '[a]', '-map', '1:s', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=spa', '-t', String((fin - t0) / 1000), '-movflags', '+faststart', `${raiz}videos/${nombre}.mp4`]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', vtt, ...audios, '-filter_complex', `${mezcla};${marcas.map((_, i) => `[a${i}]`).join('')}amix=inputs=${marcas.length}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a];[0:v]fps=30,format=yuv420p[v]`,
+    '-map', '[v]', '-map', '[a]', '-map', '1:s', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=spa', '-t', String((fin - t0) / 1000), '-movflags', '+faststart', `${raiz}videos/${nombre}.mp4`]);
   console.log(`${fotos.length} fotogramas (${(fotos.length / ((fin - t0) / 1000)).toFixed(1)} por segundo) → videos/${nombre}.mp4`);
 } finally { await nav?.close(); srv.kill(); await rm(tmp, { recursive: true, force: true }); }

@@ -19,6 +19,13 @@ export async function sesion(token: string): Promise<string | null> {
   return error ? null : data.user.id;
 }
 
+/** Enlaces a los vídeos, que están en un almacén privado. Caducan: compartir uno no regala el curso. */
+export async function enlacesVideo(archivos: string[]): Promise<(string | null)[]> {
+  const { data, error } = await supabase().storage.from('curso').createSignedUrls(archivos.map((a) => `${a}.mp4`), 4 * 3600);
+  if (error) { console.error('[videos]', error.message); return archivos.map(() => null); }
+  return data.map((d) => (d.error ? null : d.signedUrl));
+}
+
 /** Crea el usuario si no existe y devuelve un enlace de un solo uso.
  *  El enlace lleva a una página con un botón: así los antivirus de correo que abren
  *  enlaces por su cuenta no lo gastan. El código va tras la almohadilla y no llega a logs. */

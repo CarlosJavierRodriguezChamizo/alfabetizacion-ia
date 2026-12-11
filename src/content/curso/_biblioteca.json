@@ -1,0 +1,333 @@
+{
+ "_nota": "Biblioteca de peticiones. Los huecos van entre corchetes y cada uno tiene su ejemplo. 'probada' es la fecha en que se ejecutó con esos ejemplos en un asistente real y se leyó la respuesta: sin esa prueba no se publica.",
+ "peticiones": [
+  {
+   "id": "gen-correo-dificil",
+   "puesto": "general",
+   "sector": "Talleres e industria",
+   "titulo": "Dar una mala noticia por correo",
+   "peticion": "Trabajo en [tipo de empresa]. Tengo que decirle a [a quién, sin nombre] que [lo que ha pasado]. Escribe un correo de seis líneas como mucho, claro y educado. Una sola disculpa, sin excusas y sin añadir motivos ni ofertas que yo no haya dado.",
+   "ejemplo": {
+    "tipo de empresa": "un taller de carpintería metálica",
+    "a quién, sin nombre": "un cliente",
+    "lo que ha pasado": "su barandilla se retrasa una semana porque el color que eligió no ha llegado"
+   },
+   "comprueba": "Que no haya añadido motivos ni ofrecimientos. Al probarla dejó un hueco para la fecha nueva: rellénalo tú o bórralo.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "gen-notas-reunion",
+   "puesto": "general",
+   "sector": "Comercio y hostelería",
+   "titulo": "Ordenar las notas de una reunión",
+   "peticion": "Estas son mis notas de una reunión, sin nombres: [notas]. Sepáralas en tres listas: qué se decidió, quién hace qué y qué quedó sin cerrar. Si algo no está claro, ponlo en la tercera lista. No conviertas dudas en acuerdos.",
+   "ejemplo": {
+    "notas": "carta de invierno empieza el lunes / cocina prueba el guiso el jueves / habría que mirar si abrimos domingos por la noche / sala pide otra persona los viernes, se verá / proveedor de pan: cambiamos, llama encargada"
+   },
+   "comprueba": "Repasa la primera lista con tus notas delante. Al probarla puso una tarea, «probar el guiso», entre las decisiones.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "gen-preguntar-documento",
+   "puesto": "general",
+   "sector": "Despachos y asesorías",
+   "titulo": "Preguntar a un documento largo",
+   "peticion": "Te paso un texto: [texto]. Responde a esta pregunta: [pregunta]. Copia la frase exacta en la que te apoyas. Si el texto no lo dice, contesta «no lo dice».",
+   "ejemplo": {
+    "texto": "El contrato de mantenimiento dura un año y se renueva solo, salvo aviso por escrito con 30 días de antelación. Incluye dos visitas al año. Los repuestos se facturan aparte.",
+    "pregunta": "¿cuánto cuesta cada visita extra?"
+   },
+   "comprueba": "Busca en el texto la frase que cita. Si no está tal cual, no te fíes de la respuesta.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "gen-explicar-facil",
+   "puesto": "general",
+   "sector": "Clínicas y servicios",
+   "titulo": "Explicar algo difícil con palabras fáciles",
+   "peticion": "Explica este texto a [quién lo va a leer], que no sabe del tema: [texto]. Ocho líneas como mucho y sin tecnicismos. No quites ninguna condición ni ningún plazo, y no añadas consejos.",
+   "ejemplo": {
+    "quién lo va a leer": "un paciente",
+    "texto": "La férula de descarga debe utilizarse durante el descanso nocturno. Se higieniza con agua fría y jabón neutro, nunca con agua caliente. Revisión a los 15 días y después cada seis meses."
+   },
+   "comprueba": "Que sigan ahí todos los plazos y los «nunca». Si el texto es de salud, lo revisa quien atiende a la persona.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "gen-instrucciones",
+   "puesto": "general",
+   "sector": "Comercio y hostelería",
+   "titulo": "Convertir notas en instrucciones",
+   "peticion": "Convierte estas notas en instrucciones para alguien que lo hace por primera vez: [notas]. Un paso por línea, empezando por un verbo. Al final, haz una lista con lo que falte o no se entienda, en vez de suponerlo.",
+   "ejemplo": {
+    "notas": "cierre de caja: contar efectivo, dejar el fondo, sacar el informe Z, cuadrar tarjetas, si no cuadra apuntarlo en la libreta, sobre a la caja fuerte"
+   },
+   "comprueba": "Sigue tú los pasos una vez, en orden. Y contesta a la lista de lo que falta: ahí está lo que todos dabais por sabido.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "dir-cinco-preguntas",
+   "puesto": "direccion",
+   "sector": "Clínicas y servicios",
+   "titulo": "Preparar una decisión",
+   "peticion": "Tengo [tu empresa, en una línea]. Estoy pensando en [la decisión]. Dame las cinco preguntas que debería responder antes de decidir y qué dato necesito para cada una. No me des tu opinión.",
+   "ejemplo": {
+    "tu empresa, en una línea": "una clínica dental con seis personas y la agenda llena a tres semanas",
+    "la decisión": "abrir otra clínica a 20 kilómetros"
+   },
+   "comprueba": "Tacha las preguntas que ya habías contestado. Pon al lado de las demás quién consigue el dato y para cuándo.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "dir-en-contra",
+   "puesto": "direccion",
+   "sector": "Comercio y hostelería",
+   "titulo": "Buscar los argumentos en contra",
+   "peticion": "He decidido [la decisión] porque [tus motivos]. Haz de abogado del diablo: dame los tres argumentos más fuertes en contra y, en cada uno, qué tendría que comprobar para saber si tienes razón. Sin suavizarlo y sin resumen final.",
+   "ejemplo": {
+    "la decisión": "dejar de servir comidas entre semana en mi restaurante",
+    "tus motivos": "vienen pocas mesas y me cuesta encontrar personal de cocina"
+   },
+   "comprueba": "Son argumentos, no hechos: no conoce tu negocio. Quédate con los que puedas comprobar con tus números.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "dir-comunicado",
+   "puesto": "direccion",
+   "sector": "Talleres e industria",
+   "titulo": "Revisar un mensaje antes de enviarlo al equipo",
+   "peticion": "Voy a mandar este mensaje a mi equipo: [mensaje]. No lo reescribas. Dime qué puede entender mal alguien que no conoce el tema, qué pregunta me van a hacer y qué dato falta.",
+   "ejemplo": {
+    "mensaje": "A partir del mes que viene cambian los turnos. Os iremos informando. Quien tenga algún problema, que lo diga."
+   },
+   "comprueba": "Contesta a las preguntas antes de enviar. Si no puedes, dilo en el mensaje y pon una fecha.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "dir-comparar-proveedores",
+   "puesto": "direccion",
+   "sector": "Despachos y asesorías",
+   "titulo": "Comparar proveedores con los mismos criterios",
+   "peticion": "Tengo que elegir proveedor de [qué contratas] para una empresa de [tamaño y actividad]. Lo que más me importa es [tus prioridades]. Hazme una tabla con seis criterios y la pregunta exacta que debo hacer a cada proveedor. No recomiendes marcas ni des precios.",
+   "ejemplo": {
+    "qué contratas": "programa de facturación",
+    "tamaño y actividad": "ocho personas, asesoría fiscal",
+    "tus prioridades": "que sea fácil de usar y que pueda sacar mis datos si me voy"
+   },
+   "comprueba": "Haz las mismas preguntas a todos y guarda las respuestas por escrito. No pruebes el programa con datos reales de clientes, aunque la tabla lo proponga.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "dir-prueba-un-mes",
+   "puesto": "direccion",
+   "sector": "Talleres e industria",
+   "titulo": "Probar la IA un mes con una tarea",
+   "peticion": "Quiero probar un mes un asistente de IA en mi empresa de [actividad] para una sola tarea: [la tarea]. Escribe el plan en media página: quién la lleva, cómo se revisa cada resultado, qué se mide al principio y al final, qué datos no se pueden meter y cuándo lo dejaríamos. Donde falte un dato mío, deja un hueco.",
+   "ejemplo": {
+    "actividad": "reparación de maquinaria agrícola",
+    "la tarea": "redactar la explicación de los presupuestos"
+   },
+   "comprueba": "Que puedas cumplirlo. Al probarla añadió una persona suplente y varias medidas que nadie había pedido: quita lo que no vayáis a hacer.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "com-seguimiento",
+   "puesto": "comercial",
+   "sector": "Clínicas y servicios",
+   "titulo": "Reactivar un presupuesto sin respuesta",
+   "peticion": "Vendo [qué vendes] a [tipo de cliente]. Envié un presupuesto hace [cuánto] y no han contestado. Escribe un correo de cuatro líneas que pregunte si les falta algún dato para decidir. Sin urgencias, sin descuentos y sin «espero que estés bien».",
+   "ejemplo": {
+    "qué vendes": "mantenimiento de calderas",
+    "tipo de cliente": "comunidades de vecinos",
+    "cuánto": "diez días"
+   },
+   "comprueba": "El trato: puede mezclar el tú, el vosotros y el usted. Y que no haya metido prisa ni rebajas.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "com-visita",
+   "puesto": "comercial",
+   "sector": "Despachos y asesorías",
+   "titulo": "Ensayar una visita",
+   "peticion": "Vendo [qué vendes]. Mañana visito [tipo de empresa, sin nombre]. Dame cinco preguntas para entender qué necesitan y las tres objeciones más probables, con una respuesta corta para cada una. Si una respuesta depende de un dato mío, deja el hueco en vez de inventarlo.",
+   "ejemplo": {
+    "qué vendes": "un servicio de gestión de nóminas",
+    "tipo de empresa, sin nombre": "una cadena de tres panaderías"
+   },
+   "comprueba": "Los huecos de las respuestas los rellenas con datos tuyos. Si no tienes el dato, no uses esa respuesta en la visita.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "com-propuesta",
+   "puesto": "comercial",
+   "sector": "Talleres e industria",
+   "titulo": "Pasar notas a propuesta",
+   "peticion": "Con estas notas de una reunión, sin nombres: [notas], escribe el borrador de una propuesta con estos apartados: qué necesita el cliente, qué proponemos, qué incluye, qué no incluye. Usa solo lo que está en las notas. Deja [precio] y [plazo] como huecos y haz al final una lista de lo que falta por preguntar.",
+   "ejemplo": {
+    "notas": "nave de 400 metros, quieren cambiar la iluminación a led / trabajan de 7 a 15, la obra por la tarde / les preocupa el ruido / quieren factura en dos partes",
+    "precio": "[precio]",
+    "plazo": "[plazo]"
+   },
+   "comprueba": "Que no haya interpretado de más. Al probarla dio por hecho que el ruido que preocupaba era el de la obra: las notas no lo decían.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "com-ficha-producto",
+   "puesto": "comercial",
+   "sector": "Comercio y hostelería",
+   "titulo": "Escribir una ficha sin adornos inventados",
+   "peticion": "Escribe la ficha para la web de [producto] usando solo estos datos: [datos]. Sesenta palabras como mucho. No añadas materiales, medidas, garantías ni ventajas que no estén en los datos. Si falta algo importante para comprar, pregúntamelo al final.",
+   "ejemplo": {
+    "producto": "una silla de comedor",
+    "datos": "madera de haya maciza, 45 centímetros de asiento, montaje incluido"
+   },
+   "comprueba": "Compara cada frase con tus datos. Las preguntas del final son lo que también se preguntará quien compre.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "com-tu-estilo",
+   "puesto": "comercial",
+   "sector": "Comercio y hostelería",
+   "titulo": "Que el correo suene a ti",
+   "peticion": "Este correo lo escribí yo y me gusta cómo suena: [correo, sin datos de nadie]. Describe mi forma de escribir en cinco rasgos. Después escribe, con ese mismo estilo, un correo de cinco líneas para [el caso nuevo]. No copies frases del original.",
+   "ejemplo": {
+    "correo, sin datos de nadie": "Buenas. Ya tengo lo tuyo. Te lo dejo en el mostrador hasta el sábado, sin prisa. Si vienes por la tarde, mejor: hay menos lío. Cualquier cosa me dices.",
+    "el caso nuevo": "avisar de que el pedido llega el martes en vez del lunes"
+   },
+   "comprueba": "Las promesas. Al probarla cerró con «en cuanto lo tenga, te escribo», y eso no se lo había pedido nadie.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "adm-formula",
+   "puesto": "administracion",
+   "sector": "Despachos y asesorías",
+   "titulo": "Pedir una fórmula de Excel",
+   "peticion": "En una hoja de Excel en español tengo [qué hay en cada columna]. Dame una fórmula para la fila 2 que [lo que quieres saber]. Explícame cada parte en una línea y dime con qué casos raros puede fallar.",
+   "ejemplo": {
+    "qué hay en cada columna": "en la columna B la fecha de vencimiento y en la C el importe pendiente",
+    "lo que quieres saber": "ponga «Vencida» si la fecha ya ha pasado y queda importe"
+   },
+   "comprueba": "Pruébala en tres filas inventadas: una normal, una vacía y una rara. Una fecha vacía suele salir como «Vencida».",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "adm-reclamar-factura",
+   "puesto": "administracion",
+   "sector": "Talleres e industria",
+   "titulo": "Reclamar una factura, en tres tonos",
+   "peticion": "Escribe tres correos para reclamar una factura a [tipo de cliente]: recordatorio amable, segundo aviso y último aviso. Cuatro líneas cada uno. Deja como huecos [nombre], [número], [importe] y [fecha]. No amenaces con acciones legales ni cites leyes.",
+   "ejemplo": {
+    "tipo de cliente": "un cliente habitual de un taller",
+    "nombre": "[nombre]",
+    "número": "[número]",
+    "importe": "[importe]",
+    "fecha": "[fecha]"
+   },
+   "comprueba": "Que la factura siga sin pagar justo antes de enviar. Al probarla puso un plazo, «esta semana»: decide si es el tuyo.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "adm-acta",
+   "puesto": "administracion",
+   "sector": "Clínicas y servicios",
+   "titulo": "Redactar un acta con tus notas",
+   "peticion": "Redacta el acta de una reunión con estas notas, sin nombres: [notas]. Apartados: asuntos tratados, acuerdos con responsable y fecha, y temas abiertos. Si a un acuerdo le falta responsable o fecha, escribe «sin asignar». No añadas nada que no esté en las notas.",
+   "ejemplo": {
+    "notas": "agenda: se amplía los martes hasta las 20 h desde enero, lo prepara recepción / cambiar el sillón del gabinete 2, pedir dos presupuestos / vacaciones de Navidad, se habla la semana que viene"
+   },
+   "comprueba": "Que cada acuerdo esté en tus notas. Y rellena los «sin asignar» antes de mandarla, o nadie lo hará.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "adm-seleccion",
+   "puesto": "administracion",
+   "sector": "Clínicas y servicios",
+   "titulo": "Preparar una entrevista igual para todos",
+   "peticion": "Buscamos a alguien para [puesto] en [tipo de empresa]. Proponme seis criterios objetivos para comparar candidaturas y una pregunta de entrevista para cada uno, la misma para todas las personas. Nada sobre edad, familia, salud u origen. Los currículos los leo yo.",
+   "ejemplo": {
+    "puesto": "recepción a media jornada",
+    "tipo de empresa": "una clínica de fisioterapia"
+   },
+   "comprueba": "Que las seis preguntas sirvan para el puesto y se hagan igual a todo el mundo. Puntuar y elegir es cosa vuestra.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "adm-aviso-oficial",
+   "puesto": "administracion",
+   "sector": "Comercio y hostelería",
+   "titulo": "Entender un escrito oficial",
+   "peticion": "Te paso un escrito oficial sin nombres ni números de identificación: [texto]. Dime en cinco líneas qué piden, a quién y en qué plazo, copiando la frase donde lo dice. Separa lo que está escrito de lo que tú supones. No me digas si es correcto: eso lo mira mi asesoría.",
+   "ejemplo": {
+    "texto": "Se le requiere para que, en el plazo de diez días hábiles contados desde el siguiente al de la notificación, aporte copia del contrato de arrendamiento del local y de las tres últimas facturas de suministro eléctrico."
+   },
+   "comprueba": "El plazo, en el escrito original. Los días hábiles y desde cuándo cuentan, con tu asesoría.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "ate-incidencia",
+   "puesto": "atencion",
+   "sector": "Comercio y hostelería",
+   "titulo": "Contestar a un cliente con un problema",
+   "peticion": "Trabajo en [tipo de empresa]. A una persona le ha pasado esto: [el problema, sin datos suyos]. Escribe una respuesta de cinco líneas que diga: [lo que sí puedes decir]. No prometas [lo que todavía no sabes] ni des plazos que no te haya dado.",
+   "ejemplo": {
+    "tipo de empresa": "una tienda de electrodomésticos",
+    "el problema, sin datos suyos": "la lavadora le ha llegado con un golpe",
+    "lo que sí puedes decir": "lo sentimos, hace falta una foto y contestamos en 24 horas",
+    "lo que todavía no sabes": "el cambio"
+   },
+   "comprueba": "Cada plazo y cada promesa: lo que salga con el nombre de la empresa hay que cumplirlo.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "ate-entender-queja",
+   "puesto": "atencion",
+   "sector": "Clínicas y servicios",
+   "titulo": "Saber qué quiere quien se queja",
+   "peticion": "Este es el mensaje de una persona enfadada, sin sus datos: [mensaje]. Dime en una frase qué quiere que hagamos. Después, en otra, qué es lo que más le ha molestado. No redactes la respuesta.",
+   "ejemplo": {
+    "mensaje": "Es la segunda vez que me cambiáis la cita el mismo día. Pido permiso en el trabajo, voy, y resulta que no está la fisio. Nadie me llama. Para esto me busco otro sitio. ¿Me vais a dar hora esta semana o no?"
+   },
+   "comprueba": "Vuelve al mensaje y mira si pide algo más. Resume en una frase y puede dejarse la segunda petición.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "ate-revisar-promesas",
+   "puesto": "atencion",
+   "sector": "Talleres e industria",
+   "titulo": "Revisar tu respuesta antes de enviarla",
+   "peticion": "Voy a contestar esto a un cliente: [tu respuesta, sin datos suyos]. No la reescribas. Señala cada frase que suene a excusa, cada promesa o plazo que nos compromete y cualquier cosa que no conteste a lo que preguntaba: [lo que preguntaba].",
+   "ejemplo": {
+    "tu respuesta, sin datos suyos": "Sentimos las molestias. Hemos tenido mucho trabajo estas semanas. Su máquina estará arreglada seguro el viernes y no le cobraremos nada por el retraso.",
+    "lo que preguntaba": "si puede pasar a recogerla por la tarde"
+   },
+   "comprueba": "No sabe qué podéis cumplir. Cada promesa que señale, confírmala con quien la tenga que hacer.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "ate-respuestas-tipo",
+   "puesto": "atencion",
+   "sector": "Comercio y hostelería",
+   "titulo": "Preparar respuestas tipo",
+   "peticion": "Estas son las preguntas que más nos hacen y la respuesta correcta de cada una: [preguntas y respuestas]. Redáctalas todas con el mismo tono, de tú, en tres líneas como mucho. No añadas datos. Si una respuesta se queda corta, dímelo aparte.",
+   "ejemplo": {
+    "preguntas y respuestas": "¿Tenéis terraza? Sí, sin reserva. / ¿Hay menú sin gluten? Sí, avisando el día antes. / ¿Se puede ir con perro? Solo en la terraza."
+   },
+   "comprueba": "Una a una, que no haya cambiado el dato. Y pon fecha de revisión: los horarios y los precios cambian.",
+   "probada": "2026-12-11"
+  },
+  {
+   "id": "ate-aviso-cambio",
+   "puesto": "atencion",
+   "sector": "Clínicas y servicios",
+   "titulo": "Avisar de un cambio de cita",
+   "peticion": "Escribe un mensaje corto para el móvil, de 300 caracteres como mucho, para avisar de que [el cambio]. Que diga qué tiene que hacer la persona: [qué tiene que hacer]. No pongas para qué es la cita ni ningún dato de salud. Deja [nombre] como hueco.",
+   "ejemplo": {
+    "el cambio": "la cita del martes a las 10 pasa al miércoles a la misma hora",
+    "qué tiene que hacer": "responder sí o no antes del lunes a las 14",
+    "nombre": "[nombre]"
+   },
+   "comprueba": "El día y la hora. Y cuenta tú los caracteres: al probarla dijo que eran 141 y eran 151.",
+   "probada": "2026-12-11"
+  }
+ ]
+}

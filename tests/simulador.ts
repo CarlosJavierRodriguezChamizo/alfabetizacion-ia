@@ -4,10 +4,9 @@ import { PGlite } from '@electric-sql/pglite';
 import { readdir, readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 
-export const SUPA = 'http://supabase.test';
 export interface CorreoEnviado { to: string; subject: string; text: string; attachments?: { filename: string; content: unknown }[] }
 
-export async function crearSimulador() {
+export async function crearSimulador(SUPA = 'http://supabase.test') {
   Object.assign(process.env, {
     SUPABASE_URL: SUPA, SUPABASE_SERVICE_ROLE_KEY: 'servicio-prueba', STRIPE_SECRET_KEY: 'sk_test_simulada', STRIPE_WEBHOOK_SECRET: 'whsec_simulado',
     RESEND_API_KEY: 're_simulada', MAIL_FROM: 'Alfabetización en IA <avisos@aeia.test>', ALERT_EMAIL: 'dueno@aeia.test', SAL_INTERNA: 'sal-de-prueba', NEGOCIO_READ_TOKEN: 'lectura-prueba',
@@ -64,6 +63,7 @@ export async function crearSimulador() {
     const req = new Request(entrada, init); const u = new URL(req.url);
     if (u.origin === SUPA) {
       if (u.pathname.startsWith('/auth/v1/')) return auth(u.pathname.slice(9), req);
+      if (u.pathname.startsWith('/storage/v1/object/sign/curso')) return j((await req.json()).paths.map((path: string) => ({ path, error: null, signedURL: `/object/sign/curso/${path}?token=prueba` })));
       const fn = u.pathname.match(/^\/rest\/v1\/rpc\/(\w+)$/)?.[1];
       if (!fn) return j({ message: 'solo rpc' }, 404);
       const args = JSON.parse((await req.text()) || '{}'); const ks = Object.keys(args);

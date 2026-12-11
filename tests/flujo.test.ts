@@ -2,8 +2,8 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import { crearSimulador, eventoPago, type Simulador } from './simulador.js';
-import { BANCO, MODULOS } from '../src/generado/curso.js';
-import { corregir, elegirPreguntas } from '../src/lib/servidor/curso.js';
+import { BANCO, MODULOS, type Practica } from '../src/generado/curso.js';
+import { corregir, elegirPreguntas, practicasPara } from '../src/lib/servidor/curso.js';
 import { calcular } from '../src/lib/diagnostico.js';
 
 let s: Simulador;
@@ -53,6 +53,7 @@ describe('compra', () => {
   });
 });
 
+const respuestasDe = (p: Practica) => Object.fromEntries(p.pasos.flatMap((s) => s.partes?.map((x) => [`${s.id}-${x.id}`, 'respuesta de prueba'] as const) ?? [[s.id, s.tipo === 'texto' ? 'respuesta de prueba' : s.tipo === 'casillas' ? [0] : (s.correcta ?? 0)] as const]));
 describe('aula', () => {
   let admin: string, alumno: string;
   test('quien compra entra como admin con su licencia', async () => {
@@ -75,13 +76,33 @@ describe('aula', () => {
     assert.match((await (await get('modulo', `?slug=${slug}`, alumno)).json()).titulo, /administración/);
     assert.doesNotMatch((await (await get('modulo', `?slug=${slug}`, admin)).json()).titulo, /administración/);
   });
+  test('la biblioteca, con licencia y completa por puesto', async () => {
+    assert.equal((await get('biblioteca', '')).status, 401);
+    const b = await (await get('biblioteca', '', alumno)).json(); assert.equal(b.puesto, 'administracion');
+    for (const it of ['general', 'direccion', 'comercial', 'administracion', 'atencion']) assert.ok(b.peticiones.filter((x: { puesto: string }) => x.puesto === it).length >= 5, it);
+  });
   test('un alumno no administra', async () => {
     for (const n of ['empresa', 'dossier']) assert.equal((await get(n, '', alumno)).status, 403);
     assert.equal((await post('invitar', { emails: ['x@x.test'], itinerario: 'general' }, alumno)).status, 403);
   });
   test('sin todos los módulos o sin nombre no hay examen', async () => {
     assert.equal((await get('evaluacion', '', alumno)).status, 409);
-    for (const m of MODULOS) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
+    for (const m of MODULOS) if (!practicasPara(m.slug, 'administracion').length) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
+    for (const m of MODULOS) for (const [i, p] of practicasPara(m.slug, 'administracion').entries()) {
+      if (!i) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 409, 'sin enviar las prácticas no se termina el módulo');
+      const todo = { modulo: m.slug, practica: p.id, respuestas: respuestasDe(p) };
+      assert.equal((await post('practica', { ...todo, enviar: true, respuestas: {} }, alumno)).status, 400);
+      assert.equal((await post('practica', { ...todo, enviar: false, respuestas: { ...todo.respuestas, colada: 'x' } }, alumno)).status, 200);
+      const antes = (await (await get('modulo', `?slug=${m.slug}`, alumno)).json()).practicas[i];
+      assert.deepEqual(antes.respuestas, todo.respuestas, 'guarda el borrador, y solo lo que se pregunta'); assert.equal(antes.enviada, false);
+      assert.doesNotMatch(JSON.stringify(antes), /"(correcta|porque|solucion)"/, 'la solución no viaja antes de enviar');
+      assert.ok((await (await post('practica', { ...todo, enviar: true }, alumno)).json()).solucion);
+      assert.equal((await post('practica', { ...todo, enviar: false }, alumno)).status, 200);
+      const ajena = (await (await get('modulo', `?slug=${m.slug}`, admin)).json()).practicas;
+      assert.ok(ajena.every((x: { respuestas: object; enviada: boolean }) => !x.enviada && !Object.keys(x.respuestas).length), 'nadie ve lo de otra persona');
+      if (i === practicasPara(m.slug, 'administracion').length - 1) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
+    }
+    assert.equal((await get('empresa', '', admin)).status, 200); assert.doesNotMatch(await (await get('empresa', '', admin)).text(), /respuesta de prueba/, 'la empresa no lee las prácticas');
     assert.equal((await post('progreso', { modulo: 'inventado' }, alumno)).status, 404);
     assert.equal((await get('evaluacion', '', alumno)).status, 409);
     assert.equal((await post('perfil', { nombre: 'Ana Núñez Íñigo' }, alumno)).status, 200);
@@ -169,7 +190,7 @@ describe('seguridad de la base de datos', () => {
   const como = async (rol: string, uid: string | null, sql: string) => s.db.transaction(async (t) => { await t.exec(`set local role ${rol}`); await t.query("select set_config('request.jwt.claim.sub', $1, true)", [uid ?? '']); return (await t.query(sql)).rows; });
   const id = async (e: string) => (await s.db.query<{ id: string }>('select id from usuarios where email = $1', [e])).rows[0].id;
   test('anónimo no lee ni ejecuta nada', async () => {
-    for (const t of ['empresas', 'usuarios', 'leads', 'certificados']) await assert.rejects(como('anon', null, `select * from ${t}`));
+    for (const t of ['empresas', 'usuarios', 'leads', 'certificados', 'practicas']) await assert.rejects(como('anon', null, `select * from ${t}`));
     await assert.rejects(como('anon', null, 'select cifras_negocio()'));
   });
   test('cada cual ve lo suyo', async () => {
@@ -178,6 +199,7 @@ describe('seguridad de la base de datos', () => {
     assert.equal((await como('authenticated', jefa, 'select * from usuarios')).length, 10);
     assert.equal((await como('authenticated', jefa, 'select * from empresas')).length, 1);
     for (const u of [ana, jefa]) for (const t of ['leads', 'partners', 'evaluaciones', 'borradores']) assert.equal((await como('authenticated', u, `select * from ${t}`)).length, 0, t);
+    assert.ok((await como('authenticated', ana, 'select * from practicas')).length >= 2); assert.equal((await como('authenticated', jefa, 'select * from practicas')).length, 0, 'quien administra no lee lo que escribe su equipo');
     await assert.rejects(como('authenticated', ana, "update usuarios set rol = 'owner'"));
     await assert.rejects(como('authenticated', ana, `select perfil('${jefa}')`));
   });

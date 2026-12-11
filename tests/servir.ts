@@ -8,7 +8,7 @@ import { crearSimulador, eventoPago } from './simulador.js';
 
 const PUERTO = Number(process.env.PORT ?? 4400), dist = new URL('../dist/', import.meta.url);
 process.env.SITE_ORIGIN = `http://localhost:${PUERTO}`;
-const sim = await crearSimulador();
+const sim = await crearSimulador(process.env.SITE_ORIGIN);
 const { rewrites } = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as { rewrites: { source: string; destination: string }[] };
 const reglas = rewrites.map((r) => [new RegExp(`^${r.source.replace(/:\w+/g, '[^/]+')}$`), r.destination] as const);
 const TIPOS: Record<string, string> = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', json: 'application/json', txt: 'text/plain; charset=utf-8', xml: 'application/xml', jpg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif' };
@@ -17,6 +17,13 @@ async function responder(req: Request): Promise<Response> {
   let p = decodeURIComponent(new URL(req.url).pathname);
   if (p === '/_correos') return new Response(sim.correos.map((c) => `Para: ${c.to}\nAsunto: ${c.subject}\n\n${c.text}`).join(`\n\n${'─'.repeat(60)}\n\n`), { headers: { 'Content-Type': TIPOS.txt } });
   if (p.startsWith('/auth/v1/')) return sim.auth(p.slice(9), req);
+  const video = p.match(/^\/storage\/v1\/object\/sign\/curso\/([a-z0-9-]+\.mp4)$/)?.[1];
+  if (video) {
+    const f = await readFile(new URL(`../videos/${video}`, import.meta.url)).catch(() => null), m = req.headers.get('range')?.match(/bytes=(\d+)-(\d*)/);
+    if (!f) return new Response(null, { status: 404 });
+    const de = Number(m?.[1] ?? 0), a = m?.[2] ? Number(m[2]) : f.length - 1;
+    return new Response(f.subarray(de, a + 1), { status: m ? 206 : 200, headers: { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', ...(m && { 'Content-Range': `bytes ${de}-${a}/${f.length}` }) } });
+  }
   const api = p.match(/^\/api\/([a-z-]+)$/)?.[1];
   if (api && existsSync(new URL(`../api/${api}.ts`, import.meta.url))) { const f = (await import(`../api/${api}.ts`))[req.method]; return f ? f(req) : new Response(null, { status: 405 }); }
   for (const [re, d] of reglas) if (re.test(p)) p = d;

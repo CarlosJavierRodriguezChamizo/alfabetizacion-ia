@@ -94,6 +94,50 @@ for (const it of ITINERARIOS) {
     modulos.get(slug)[it] = { ...r.data, html };
   }
 }
+// ── Vídeos y prácticas guiadas ─────────────────────────────────────────────
+const leerJson = async (u) => JSON.parse(await readFile(u, 'utf8'));
+const aHtml = async (md) => renderToStaticMarkup(h((await evaluate(md, { ...runtime, remarkPlugins: [remarkGfm] })).default));
+const id = z.string().regex(/^[a-z0-9-]+$/), texto = z.string().min(3);
+const Practicas = z.array(z.object({
+  id, titulo: texto, minutos: z.number().int().min(2).max(15), intro: texto, solucion: texto,
+  pasos: z.array(z.discriminatedUnion('tipo', [
+    z.object({ tipo: z.literal('peticion'), id, pregunta: texto, ayuda: texto.optional(), partes: z.array(z.object({ id, titulo: texto, ayuda: texto, ejemplo: texto }).strict()).min(2) }).strict(),
+    z.object({ tipo: z.literal('texto'), id, pregunta: texto, ayuda: texto.optional() }).strict(),
+    z.object({ tipo: z.literal('casillas'), id, pregunta: texto, ayuda: texto.optional(), opciones: z.array(texto).min(2) }).strict(),
+    z.object({ tipo: z.literal('eleccion'), id, pregunta: texto, ayuda: texto.optional(), opciones: z.array(texto).min(2), correcta: z.number().int().min(0).optional(), porque: texto.optional() }).strict(),
+  ])).min(2),
+}).strict()).min(1);
+const videosRuta = new URL('_videos.json', base);
+const guionVideos = existsSync(videosRuta) ? await leerJson(videosRuta) : {};
+for (const [slug, versiones] of modulos) {
+  const pr = new URL(`_practicas/${slug}.json`, base), practicas = existsSync(pr) ? await leerJson(pr) : null;
+  for (const it of ITINERARIOS) {
+    const v = guionVideos[slug], videos = [];
+    for (const x of v ? [...v.comunes, v.puesto[it]] : []) {
+      // La duración sale del archivo grabado: la escribe scripts/videos/grabar.mjs en el .vtt
+      const vtt = await readFile(new URL(`_videos/${x.archivo}.vtt`, base), 'utf8').catch(() => fallo(`${slug}: falta _videos/${x.archivo}.vtt`));
+      const segundos = Number(vtt.match(/^NOTE segundos ([\d.]+)$/m)?.[1]);
+      if (!segundos) fallo(`${x.archivo}.vtt no dice cuánto dura`);
+      videos.push({ ...x, segundos: Math.round(segundos), vtt });
+    }
+    const suyas = practicas && (practicas[it] ?? practicas.general);
+    if (!suyas && !videos.length) continue;
+    const m = (versiones[it] ??= { ...versiones.general });
+    if (suyas) {
+      const r = Practicas.safeParse(suyas);
+      if (!r.success) fallo(`_practicas/${slug}.json (${it}): ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+      for (const p of r.data) for (const s of p.pasos) if (s.correcta !== undefined && (!s.opciones[s.correcta] || !s.porque)) fallo(`${slug} ${p.id} ${s.id}: falta la respuesta correcta o su porqué`);
+      if (m.html.includes('class="practica')) fallo(`${slug} (${it}): las prácticas están repetidas en el texto y en _practicas`);
+      m.practicas = await Promise.all(r.data.map(async (p) => ({ ...p, solucion: await aHtml(p.solucion) })));
+    }
+    if (videos.length) m.videos = videos;
+    if (suyas && videos.length) {
+      m.minutos = { videos: Math.round(videos.reduce((a, x) => a + x.segundos, 0) / 60), lectura: Math.max(1, Math.round(m.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 180)), practicas: m.practicas.reduce((a, p) => a + p.minutos, 0) };
+      const real = m.minutos.videos + m.minutos.lectura + m.minutos.practicas;
+      if (Math.abs(real - m.duracion_min) > 2) fallo(`${slug} (${it}): dice ${m.duracion_min} min y suma ${real} (${JSON.stringify(m.minutos)})`);
+    }
+  }
+}
 const lista = [...modulos].map(([slug, v]) => ({ slug, versiones: v }));
 const indice = lista.map(({ slug, versiones: { general: g } }, i) => ({ slug, numero: String(i + 1).padStart(2, '0'), titulo: g.titulo, duracion_min: g.duracion_min, objetivos: g.objetivos }));
 
@@ -115,11 +159,25 @@ if (lista.length) {
     if (Math.abs(min / 60 - horas) > 0.25) fallo(`itinerario ${it}: suma ${min} min y HORAS_CURSO dice ${horas} h. Aparece en certificados: corrige uno de los dos`);
   }
 }
+const bibliotecaRuta = new URL('_biblioteca.json', base);
+const Peticion = z.object({ id, puesto: z.enum(ITINERARIOS), sector: texto, titulo: texto, peticion: z.string().min(40), ejemplo: z.record(z.string()), comprueba: texto, probada: z.string().date() }).strict();
+const biblioteca = existsSync(bibliotecaRuta) ? (await leerJson(bibliotecaRuta)).peticiones : [];
+for (const p of biblioteca) {
+  const r = Peticion.safeParse(p);
+  if (!r.success) fallo(`_biblioteca.json ${p.id}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+  const huecos = new Set([...p.peticion.matchAll(/\[([^\]]+)\]/g)].map((x) => x[1]));
+  if (huecos.size !== Object.keys(p.ejemplo).length || [...huecos].some((x) => !p.ejemplo[x])) fallo(`_biblioteca.json ${p.id}: los huecos y los ejemplos no coinciden`);
+}
+if (new Set(biblioteca.map((p) => p.id)).size !== biblioteca.length) fallo('_biblioteca.json: id repetido');
 await writeFile(ruta('src/generado/curso-indice.json'), JSON.stringify(indice, null, 2));
 await writeFile(ruta('src/generado/curso.ts'), `// Generado por scripts/generar.mjs. SOLO SERVIDOR: contiene el curso y las respuestas.
-export interface VersionModulo { titulo: string; duracion_min: number; objetivos: string[]; fuentes: string[]; version: string; html: string }
+export interface VersionModulo { titulo: string; duracion_min: number; objetivos: string[]; fuentes: string[]; version: string; html: string; practicas?: Practica[]; videos?: { archivo: string; titulo: string; segundos: number; vtt: string }[]; minutos?: { videos: number; lectura: number; practicas: number } }
+export interface Paso { tipo: 'peticion' | 'texto' | 'casillas' | 'eleccion'; id: string; pregunta: string; ayuda?: string; partes?: { id: string; titulo: string; ayuda: string; ejemplo: string }[]; opciones?: string[]; correcta?: number; porque?: string }
+export interface Practica { id: string; titulo: string; minutos: number; intro: string; pasos: Paso[]; solucion: string }
+export interface Peticion { id: string; puesto: string; sector: string; titulo: string; peticion: string; ejemplo: Record<string, string>; comprueba: string; probada: string }
 export interface Pregunta { id: string; modulo: string; pregunta: string; opciones: string[]; correcta: number; porque: string }
 export const MODULOS: { slug: string; versiones: Partial<Record<string, VersionModulo>> & { general: VersionModulo } }[] = ${JSON.stringify(lista)};
 export const BANCO: Pregunta[] = ${JSON.stringify(banco)};
+export const BIBLIOTECA: Peticion[] = ${JSON.stringify(biblioteca)};
 `);
-console.log(`✓ curso: ${lista.length} módulos, ${banco.length} preguntas`);
+console.log(`✓ curso: ${lista.length} módulos, ${banco.length} preguntas, ${biblioteca.length} peticiones`);

@@ -42,15 +42,36 @@ try {
   await g.getByRole('button', { name: 'Guardar los datos' }).click(); await g.getByText('Guardado.').waitFor(); await foto(g, 'r-empresa-1280');
   ok('compra → acceso de la gerencia → invitaciones');
 
+  // Las prácticas de un módulo: vídeo con imagen, borrador que sobrevive a recargar, y solución al enviar
+  const practicar = async (p, n) => {
+    const seg = await p.locator('video').evaluate(async (v) => { v.muted = true; await v.play(); await new Promise((r) => v.addEventListener('timeupdate', () => v.currentTime > 0.3 && r())); v.pause(); return [v.duration, v.videoWidth, v.textTracks[0].cues?.length ?? 0]; });
+    assert(seg[0] > 40 && seg[1] >= 1280 && seg[2] > 5, `vídeo: ${seg}`);
+    const pr = p.locator('section.ficha');
+    await pr.first().locator('textarea').first().fill('Trabajo en un taller de coches'); await p.getByText('Guardado.').waitFor(); await p.reload(); await pr.first().waitFor();
+    assert.equal(await pr.first().locator('textarea').first().inputValue(), 'Trabajo en un taller de coches');
+    for (const s of await pr.all()) {
+      for (const t of await s.locator('textarea').all()) if (!await t.inputValue()) await t.fill('Una respuesta de prueba, sin datos de nadie');
+      for (const f of await s.locator('fieldset').all()) await f.locator('input').first().check();
+      await s.getByRole('button', { name: 'Enviar y ver la solución' }).click(); await s.getByText('Solución comentada').waitFor();
+    }
+  };
+
   // Alumna en el móvil: ocho módulos, suspenso, aprobado y certificado
   const a = await nueva(390); await entrar(a, 'ana@taller.test'); await foto(a, 'r-aula-390');
   await a.getByRole('link', { name: 'Empezar por el módulo 1' }).or(a.getByRole('link', { name: 'Empezar por el módulo 01' })).click();
   for (let n = 1; n <= 8; n++) {
-    await a.getByText(new RegExp(`Módulo 0?${n} de 8`)).waitFor(); const boton = a.getByRole('button', { name: /marcar como hecho/ }); await boton.waitFor();
+    await a.getByText(new RegExp(`Módulo 0?${n} de 8`)).waitFor(); const boton = a.getByRole('button', { name: /marcar como hecho|Terminar el módulo/ }); await a.locator('article h1').waitFor();
+    if (await a.getByRole('heading', { name: 'Practica' }).count()) await practicar(a, n);
+    await boton.waitFor();
     const ancho = await a.evaluate(() => document.documentElement.scrollWidth); assert(ancho <= 390, `el módulo ${n} desborda: ${ancho} px`);
     if (n === 2 || n === 4) await foto(a, `r-modulo${n}-390`);
     const antes = a.url(); await boton.click(); await a.waitForURL((u) => String(u) !== antes);
   }
+  const b = await nueva(390); await b.context().addInitScript((x) => { for (const k in x) localStorage.setItem(k, x[k]); }, await a.evaluate(() => ({ ...localStorage })));
+  await b.goto(`${base}/aula/biblioteca`); await b.getByText('5 peticiones').waitFor(); await b.locator('details').first().locator('summary').click(); await b.getByRole('button', { name: 'Copiar la petición' }).first().waitFor();
+  assert(await b.evaluate(() => document.documentElement.scrollWidth) <= 390, 'la biblioteca desborda'); await foto(b, 'r-biblioteca-390');
+  await b.setViewportSize({ width: 1280, height: 800 }); await foto(b, 'r-biblioteca-1280');
+  await b.goto(`${base}/aula/curso/02-para-que-sirve-en-tu-puesto`); await b.locator('video').waitFor(); await foto(b, 'r-modulo2-1280');
   await a.getByLabel('Tu nombre y apellidos').fill('Ana Núñez Íñigo'); await a.getByRole('button', { name: 'Empezar' }).click();
   const responder = async (bien) => { await a.locator('fieldset').nth(9).waitFor(); for (const f of await a.locator('fieldset').all()) { const t = await f.locator('legend').innerText(); const q = banco.find((x) => t.includes(x.pregunta)); assert(q, t);
     const i = (await f.locator('label').allInnerTexts()).findIndex((o) => (o.trim() === q.opciones[0].trim()) === bien); await f.locator('input').nth(i).check(); } await a.getByRole('button', { name: 'Entregar' }).click(); };
