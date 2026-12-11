@@ -1,4 +1,4 @@
-# Modelo de negocio — Alfabeta
+# Modelo de negocio — Alfabetización en IA
 
 Documento de referencia para todos los agentes. Lo mantiene el propietario; el
 `estratega-ceo` puede proponer cambios en `scripts/ESTRATEGIA.md`, pero **precios,
@@ -96,7 +96,7 @@ cualificadas/mes, o su equivalente en ventas por partners.
 
 - No prometemos "certificación oficial" ni "evitar multas".
 - No vendemos por persona ni por horas.
-- No hacemos consultoría a medida dentro de Alfabeta más allá del diagnóstico: lo
+- No hacemos consultoría a medida dentro de Alfabetización en IA más allá del diagnóstico: lo
   grande se deriva al propietario aparte.
 - No enviamos correos a leads ni a partners sin que el propietario los apruebe.
 

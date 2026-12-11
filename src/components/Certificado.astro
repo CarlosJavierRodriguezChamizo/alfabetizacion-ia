@@ -1,12 +1,13 @@
 ---
+import Marca from './Marca.astro';
 import Sello from './Sello.astro';
-import { HORAS_CURSO, MARCA, TEXTO_CERTIFICADO } from '../consts';
+import { HORAS_CURSO, TEXTO_CERTIFICADO } from '../consts';
 interface Props { nombre: string; empresa: string; fecha: string; codigo: string; ejemplo?: boolean }
 const { nombre, empresa, fecha, codigo, ejemplo } = Astro.props;
 ---
 <figure data-anima class="certificado max-w-[760px]">
   <div class="documento border-t-8 border-azul p-6 sm:p-9">
-    <p class="text-[length:var(--t-md)] font-[800]">{MARCA}</p>
+    <p class="flex items-center gap-2.5"><Marca /></p>
     <p class="etiqueta mt-5">Certificado de formación en alfabetización en IA</p>
     <p class="mt-1 text-[length:var(--t-2xl)] font-[800] leading-tight">{nombre}</p>
     <p class="mt-3">{empresa.replace(/\.$/, '')}. Ha completado {String(HORAS_CURSO).replace('.', ',')} horas de formación en línea y ha superado la evaluación final el {fecha}.</p>

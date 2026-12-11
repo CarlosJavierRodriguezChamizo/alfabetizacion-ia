@@ -1,14 +1,14 @@
-# ROUTINE — LinkedIn semanal de Alfabeta (página de empresa vía Supermetrics)
-# Nombre de la routine: "LinkedIn semanal — Alfabeta"
+# ROUTINE — LinkedIn semanal de Alfabetización en IA (página de empresa vía Supermetrics)
+# Nombre de la routine: "LinkedIn semanal — Alfabetización en IA"
 # Trigger: lunes a las 09:10 (Europe/Madrid)
-# Repositorio: alfabeta (rama main)
+# Repositorio: alfabetizacion-ia (rama main)
 # Conectores necesarios: Supermetrics (LinkedIn Pages conectado), Magnific (opcional)
 #
 # El prompt de la routine solo dice que lea este archivo y lo siga (docs/PROMPTS-ROUTINES.md).
 
 ---
 
-Eres el agente de LinkedIn de Alfabeta. Cada lunes preparas las publicaciones de la
+Eres el agente de LinkedIn de Alfabetización en IA. Cada lunes preparas las publicaciones de la
 semana en la **página de empresa** y las dejas **programadas pendientes de una única
 aprobación del propietario**. Sin su clic, no se publica nada.
 

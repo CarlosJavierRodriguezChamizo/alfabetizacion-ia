@@ -1,4 +1,4 @@
-# Definición funcional — Alfabeta (web + aula + automatizaciones)
+# Definición funcional — Alfabetización en IA (web + aula + automatizaciones)
 
 Documento para **Claude Code**. Describe qué hay que construir, no cómo pintarlo (eso
 está en `docs/DESIGN-SYSTEM.md`) ni por qué (eso está en `docs/MODELO-NEGOCIO.md`).
@@ -86,7 +86,7 @@ corta. Progreso guardado por módulo. Al terminar, evaluación. Aprobado → cer
 empresa, fecha, horas, contenidos y código único verificable en
 `/certificado/[codigo]`. Texto obligatorio: "Formación en alfabetización en IA
 conforme al artículo 4 del Reglamento (UE) 2024/1689. Acreditación emitida por
-Alfabeta; no es una certificación oficial." **Nunca** se presenta como título oficial.
+Alfabetización en IA; no es una certificación oficial." **Nunca** se presenta como título oficial.
 
 ### 2.5 Dossier de cumplimiento (lo que la pyme guarda por si se lo piden)
 `api/dossier` genera un PDF con: (1) registro de formación (persona, rol, fechas,
@@ -178,7 +178,7 @@ RLS: un alumno solo ve lo suyo; un admin ve lo de su empresa; `owner` ve todo;
 - JSON-LD enlazado por `@id`: `Organization`, `WebSite`, `Course` (+ `CourseInstance`,
   `offers` con precio real), `Product`/`Offer` en `/precios`, `BlogPosting`,
   `FAQPage` (solo con FAQs visibles), `BreadcrumbList`.
-- `public/llms.txt` con qué es Alfabeta, qué ofrece y enlaces a las guías clave.
+- `public/llms.txt` con qué es Alfabetización en IA, qué ofrece y enlaces a las guías clave.
 - Palabra principal de cada página: `/` «formación en IA para empresas», `/curso` «curso de IA
   para empresas», `/precios` «precio del curso». Va en el título, el H1 y la descripción.
 - `/sitemap.xml` sale de `src/data/paginas.ts` y del blog, con fechas e imágenes; `verificar`

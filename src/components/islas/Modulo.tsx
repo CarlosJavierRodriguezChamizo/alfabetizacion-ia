@@ -11,7 +11,7 @@ function Contenido({ p }: { p: MiPerfil }) {
   const [m, setM] = useState<Datos | null>(null);
   const [error, setError] = useState('');
   const [recien, setRecien] = useState(false);
-  useEffect(() => { leer<Datos>(`modulo?slug=${encodeURIComponent(slug)}`).then((d) => { setM(d); document.title = `${d.titulo} | Alfabeta`; }, (e) => setError(mensaje(e))); }, [slug]);
+  useEffect(() => { leer<Datos>(`modulo?slug=${encodeURIComponent(slug)}`).then((d) => { setM(d); document.title = `${d.titulo} | Alfabetización en IA`; }, (e) => setError(mensaje(e))); }, [slug]);
   if (error) return <div className="aviso aviso--atencion" role="alert">{error} <a href="/aula">Volver al aula</a></div>;
   if (!m) return <p className="etiqueta" role="status">Abriendo el módulo…</p>;
   const hecho = p.completados.includes(slug), siguiente = p.modulos[i + 1];

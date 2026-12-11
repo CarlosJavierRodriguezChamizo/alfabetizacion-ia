@@ -6,6 +6,15 @@ import type { Resultado } from '../diagnostico.js';
 
 const hex = (s: string) => rgb(parseInt(s.slice(0, 2), 16) / 255, parseInt(s.slice(2, 4), 16) / 255, parseInt(s.slice(4), 16) / 255);
 const C = { tinta: hex('14213A'), grafito: hex('4B5768'), linea: hex('C5D0DD'), azul: hex('1B4F9C') };
+/** El logotipo de public/icono.svg, trazo a trazo. Si cambia allí, cambia aquí. */
+const ICONO = [
+  ['E9A820', 'M2.6 2.2 33 1.5l28.6 .9 .7 29.3 -.6 30.2 -30.1 .6 -29 -.4L1.7 33Z'],
+  ['14213A', 'M25.2 10.2 38.6 9.8l16.8 44.5 -12.3 .3 -11.4 -31.8 -11.1 31.9 -12.2 -.4Z'],
+  ['D9432B', 'M18.2 37.6l5.3 -4 6.1 6.6C35.8 31 45.2 22.6 59.8 14.8 49.6 25.7 39.8 37.7 31.6 50.6l-3.4 .2c-2.9 -5 -6.1 -9.3 -10 -13.2Z'],
+] as const;
+function icono(p: PDFPage, x: number, y: number, lado: number) {
+  ICONO.forEach(([c, d], i) => p.drawSvgPath(d, { x, y, scale: lado / 64, color: hex(c), ...(i === 2 && { borderColor: hex('E9A820'), borderWidth: 2.2 }) }));
+}
 type Fuentes = Record<'titular' | 'texto' | 'negrita', PDFFont>;
 
 async function abrir(titulo: string) {
@@ -45,7 +54,7 @@ const num = (n: number) => String(n).replace('.', ',');
 function sello(p: PDFPage, f: Fuentes, x: number, y: number, anio: number) {
   p.drawCircle({ x, y, size: 56, borderColor: C.azul, borderWidth: 2 });
   p.drawCircle({ x, y, size: 37, borderColor: C.azul, borderWidth: 1 });
-  const t = `ALFABETA · FORMACIÓN VERIFICADA · ${anio} · `, r = 43, tam = 9;
+  const t = `ALFABETIZACIÓN EN IA · VERIFICADO · ${anio} · `, r = 43, tam = 9;
   [...t].forEach((c, i) => {
     const a = Math.PI + (8 * Math.PI) / 180 - (i / t.length) * 2 * Math.PI;
     const w = f.negrita.widthOfTextAtSize(c, tam) / 2;
@@ -64,7 +73,7 @@ export async function pdfCertificado(c: Certificado): Promise<Uint8Array> {
   p.drawRectangle({ x: 28, y: 22, width: 785.89, height: 538, borderColor: C.linea, borderWidth: 1 });
   const x = 64, ancho = 620;
   const t = (s: string, y: number, font: PDFFont, size: number, color = C.tinta) => p.drawText(limpio(s, font), { x, y, font, size, color });
-  t(MARCA, 516, f.titular, 26);
+  icono(p, x, 544, 38); p.drawText(MARCA, { x: x + 48, y: 516, font: f.titular, size: 26, color: C.tinta });
   t('Certificado de formación en alfabetización en IA', 478, f.negrita, 12, C.azul);
   let tam = 46; while (f.titular.widthOfTextAtSize(limpio(c.nombre, f.titular), tam) > ancho + 90 && tam > 22) tam -= 2;
   t(c.nombre, 418, f.titular, tam);
@@ -88,7 +97,7 @@ async function documento(titulo: string, pie: string) {
   const pagina = () => {
     p = doc.addPage([595.28, 841.89]);
     p.drawRectangle({ x: 0, y: 832, width: 595.28, height: 10, color: C.azul });
-    p.drawText(MARCA, { x: X, y: 806, font: f.titular, size: 16, color: C.tinta }); y = TOPE - 20;
+    icono(p, X, 823, 22); p.drawText(MARCA, { x: X + 29, y: 806, font: f.titular, size: 16, color: C.tinta }); y = TOPE - 20;
   };
   const hueco = (alto: number) => { if (y - alto < FONDO) pagina(); };
   const escribir = (s: string, o: { fuente?: PDFFont; tam?: number; color?: ReturnType<typeof rgb>; x?: number; despues?: number } = {}) => {
@@ -116,7 +125,7 @@ async function documento(titulo: string, pie: string) {
 }
 
 export async function pdfInforme(r: Resultado): Promise<Uint8Array> {
-  const d = await documento('Diagnóstico de uso de IA', `Diagnóstico Alfabeta · ${fechaLarga(new Date())}`);
+  const d = await documento('Diagnóstico de uso de IA', `Alfabetización en IA · Diagnóstico · ${fechaLarga(new Date())}`);
   d.nota('Diagnóstico de uso de IA en tu empresa');
   d.h1(r.titular); d.escribir(r.resumen);
   if (r.faltas.length) { d.h2('Qué os falta, por orden'); r.faltas.forEach((x, i) => { d.negrita(`${i + 1}. ${x.titulo}`); d.escribir(x.porque, { despues: 0 }); d.escribir(`Qué hacer: ${x.hacer}`); }); }

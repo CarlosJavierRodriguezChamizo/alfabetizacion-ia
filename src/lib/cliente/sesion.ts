@@ -5,7 +5,7 @@ let c: InstanceType<typeof AuthClient> | undefined;
 export function auth() {
   const url = import.meta.env.PUBLIC_SUPABASE_URL, clave = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !clave) throw new Error('El aula todavía no está conectada.');
-  return (c ??= new AuthClient({ url: `${url}/auth/v1`, headers: { apikey: clave, Authorization: `Bearer ${clave}` }, detectSessionInUrl: false, storageKey: 'alfabeta-sesion' }));
+  return (c ??= new AuthClient({ url: `${url}/auth/v1`, headers: { apikey: clave, Authorization: `Bearer ${clave}` }, detectSessionInUrl: false, storageKey: 'aeia-sesion' }));
 }
 
 export class ErrorApi extends Error { constructor(public estado: number, m: string) { super(m); } }

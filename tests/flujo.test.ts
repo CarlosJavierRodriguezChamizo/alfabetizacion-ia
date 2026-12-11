@@ -133,7 +133,7 @@ describe('casos de compra', () => {
     const n = s.correos.length;
     await webhook(eventoPago({ sesion: 'cs_otro', evento: 'evt_o', email: 'ana@taller.test', empresa: 'Ana, S. L.' }));
     const u = (await s.db.query<{ rol: string }>("select rol from usuarios where email = 'ana@taller.test'")).rows[0];
-    assert.equal(u.rol, 'alumno'); assert.deepEqual([s.correos[n].to].flat(), ['dueno@alfabeta.test']);
+    assert.equal(u.rol, 'alumno'); assert.deepEqual([s.correos[n].to].flat(), ['dueno@aeia.test']);
   });
   test('comisión de un partner activo', async () => {
     await s.db.exec("insert into partners (nombre, email, codigo, estado) values ('Asesoría', 'a@a.test', 'ASE-1', 'activo')");

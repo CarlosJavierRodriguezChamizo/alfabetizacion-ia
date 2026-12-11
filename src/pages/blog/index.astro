@@ -5,7 +5,7 @@ import CTA from '../../components/CTA.astro';
 import { publicados } from '../../lib/blog';
 const arts = await publicados();
 ---
-<Base titulo="Blog: IA para pymes explicada con ejemplos | Alfabeta" descripcion="Guías claras sobre IA en la pyme: qué dice el Reglamento, cómo usar ChatGPT sin regalar datos y qué tareas merece la pena delegar. Con fuentes oficiales." migas={[['Blog', '/blog']]} noindex={!arts.length /* vacío no aporta nada a Google; con el primer artículo se abre solo */}>
+<Base titulo="Blog de IA para pymes, con ejemplos | Alfabetización en IA" descripcion="Guías claras sobre IA en la pyme: qué dice el Reglamento, cómo usar ChatGPT sin regalar datos y qué tareas merece la pena delegar. Con fuentes oficiales." migas={[['Blog', '/blog']]} noindex={!arts.length /* vacío no aporta nada a Google; con el primer artículo se abre solo */}>
   <div class="hoja"><section class="pb-12 pt-8 lg:pt-14">
     <h1>IA para pymes, con ejemplos</h1><p class="mt-4">Cada artículo responde una pregunta y enlaza a la fuente oficial.</p>
     {arts.length ? <ol class="mt-10" data-tarea-principal>{arts.map((a) => <FichaArticulo titulo={a.data.title} descripcion={a.data.description} slug={a.id} imagen={a.data.heroImage} silo={a.data.silo} minutos={Math.max(1, Math.round((a.body ?? '').split(/\s+/).length / 220))} />)}</ol>

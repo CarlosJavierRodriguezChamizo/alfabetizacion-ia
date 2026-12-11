@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import { env } from './http.js';
-import { CORREO, MARCA } from '../../consts.js';
+import { CORREO, MARCA, SITE } from '../../consts.js';
 
 export interface Correo { para: string; asunto: string; parrafos: string[]; boton?: { texto: string; url: string }; adjunto?: { nombre: string; bytes: Uint8Array }; clave?: string }
 
@@ -8,7 +8,7 @@ const escapar = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<':
 
 export async function enviar({ para, asunto, parrafos, boton, adjunto, clave }: Correo) {
   const html = `<!doctype html><html lang="es"><body style="margin:0;background:#FFFFFF;color:#14213A;font:17px/1.6 'Atkinson Hyperlegible Next',Verdana,sans-serif">
-<div style="max-width:560px;margin:0 auto;padding:32px 24px"><p style="font-size:24px;font-weight:700;color:#1B4F9C;margin:0 0 24px">${MARCA}</p>
+<div style="max-width:560px;margin:0 auto;padding:32px 24px"><p style="font-size:22px;font-weight:700;color:#14213A;margin:0 0 24px"><img src="${SITE}/icono-192.png" alt="" width="44" height="44" style="vertical-align:middle;margin-right:10px">${MARCA}</p>
 ${parrafos.map((p) => `<p style="margin:0 0 16px">${escapar(p)}</p>`).join('\n')}
 ${boton ? `<p style="margin:24px 0"><a href="${escapar(boton.url)}" style="display:inline-block;background:#1B4F9C;color:#FFFFFF;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:700">${escapar(boton.texto)}</a></p>` : ''}
 <p style="margin:32px 0 0;padding-top:16px;border-top:1px solid #C5D0DD;color:#4B5768;font-size:15px">¿Dudas? Escribe a ${CORREO}.</p></div></body></html>`;

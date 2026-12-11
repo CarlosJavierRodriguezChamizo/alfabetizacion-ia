@@ -1,10 +1,10 @@
-# Instrucciones para Claude en este repositorio — Alfabeta (alfabetizacionenia.com)
+# Instrucciones para Claude en este repositorio — Alfabetización en IA (alfabetizacionenia.com)
 
 ## Idioma
 - Responde siempre en español al propietario, salvo que pida otro idioma.
 
 ## Qué es este proyecto
-Alfabeta vende a pymes españolas formación online en alfabetización en IA (art. 4 del Reglamento (UE) 2024/1689), por empresa y no por persona, con certificados verificables y un dossier de cumplimiento. Captación: SEO, LinkedIn (página de empresa) y partners (asesorías y gestorías).
+Alfabetización en IA vende a pymes españolas formación online en alfabetización en IA (art. 4 del Reglamento (UE) 2024/1689), por empresa y no por persona, con certificados verificables y un dossier de cumplimiento. Captación: SEO, LinkedIn (página de empresa) y partners (asesorías y gestorías).
 El negocio se mide en euros. Embudo: tráfico (SEO, LinkedIn, partners) → diagnóstico gratuito → resultado con plan recomendado → checkout de Stripe → pago → alta del equipo → certificados → renovación y extras.
 
 ## Documentos que mandan (léelos antes de tocar nada de su ámbito)

@@ -14,7 +14,7 @@ import { EVALUACION, HORAS_CURSO, horasTexto } from '../consts';
 const claves: ClaveFaq[] = ['tecnico', 'duracion', 'obligatorio', 'chatgpt', 'certificado'];
 const modulos = indice as { slug: string; numero: string; titulo: string; duracion_min: number; objetivos: string[] }[];
 ---
-<Base titulo="Curso de IA para empresas: temario y certificado | Alfabeta" descripcion="Curso de alfabetización en IA para empresas: ocho módulos con casos para dirección, ventas, administración y atención al cliente. Con certificado verificable." jsonld={[cursoLd, faqLd(claves)]} migas={[['Curso de IA para empresas', '/curso']]}>
+<Base titulo="Curso de IA para empresas | Alfabetización en IA" descripcion="Curso de alfabetización en IA para empresas: ocho módulos con casos para dirección, ventas, administración y atención al cliente. Con certificado verificable." jsonld={[cursoLd, faqLd(claves)]} migas={[['Curso de IA para empresas', '/curso']]}>
   <section class="hoja grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-14">
     <div><h1>Curso de IA para empresas, con casos de cada puesto</h1>
       <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
@@ -49,7 +49,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
       <div><h3 class="mb-4">Pedir sin dar datos</h3><Captura src="/capturas/copilot-factura.webp" alto={675} herramienta="la búsqueda de Copilot" fecha="11-12-2026" alt="Copilot escribe un correo para reclamar una factura vencida, con huecos para el nombre y el importe" /><p class="mt-3">Se pide con huecos. El nombre y el importe los pones tú después, en tu correo.</p></div>
       <div><h3 class="mb-4">Saber cuándo parar</h3><Captura src="/capturas/chatgpt-nomina.webp" alto={660} herramienta="ChatGPT" fecha="11-12-2026" alt="ChatGPT explica en tres pasos cómo comprobar la retención de IRPF y al final se ofrece a seguir si le das el salario y la situación familiar" /><p class="mt-3">La explicación sirve. Los datos personales que pide al final, no hace falta dárselos.</p></div>
     </div>
-    <p class="etiqueta mt-6">Alfabeta no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
+    <p class="etiqueta mt-6">Alfabetización en IA no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
   </div></section>
   <section class="seccion" aria-labelledby="papel"><div class="hoja">
     <h2 id="papel">Lo que queda por escrito</h2>

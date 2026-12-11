@@ -1,4 +1,4 @@
-/* Alfabeta — tokens del design system (docs/DESIGN-SYSTEM.md). Única fuente de color,
+/* Alfabetización en IA — tokens del design system (docs/DESIGN-SYSTEM.md). Única fuente de color,
    tipografía y espacio. Los componentes no usan valores sueltos: solo estas variables. */
 :root {
   /* Color */
@@ -17,7 +17,7 @@
   --alerta: #B42318;      /* error, "así no" */
 
   /* Tipografía: una sola familia, autoalojada en public/fonts/ */
-  --f-texto: 'Alfabeta Cifras', 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --f-texto: 'Cifras Planas', 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
 
   --t-xs: 1rem;       /* 16 */
   --t-base: 1.125rem; /* 18 */

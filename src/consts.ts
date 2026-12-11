@@ -1,6 +1,6 @@
 /** Única fuente de marca, planes, plazas, vigencias y horas. Los importes NO están aquí:
  *  salen de Stripe por lookup_key (ver scripts/generar.mjs). */
-export const MARCA = 'Alfabeta';
+export const MARCA = 'Alfabetización en IA';
 export const SITE = 'https://alfabetizacionenia.com';
 /** Contenedor de Google Tag Manager. No se carga hasta que el visitante acepta (components/Cookies.astro). */
 export const GTM = 'GTM-PHSL83LX';
@@ -66,7 +66,7 @@ export const ITINERARIOS = {
 export type Itinerario = keyof typeof ITINERARIOS;
 
 export const TEXTO_CERTIFICADO =
-  'Formación en alfabetización en IA conforme al artículo 4 del Reglamento (UE) 2024/1689. Acreditación emitida por Alfabeta; no es una certificación oficial.';
+  'Formación en alfabetización en IA conforme al artículo 4 del Reglamento (UE) 2024/1689. Acreditación emitida por Alfabetización en IA (alfabetizacionenia.com); no es una certificación oficial.';
 
 /** Páginas de fases posteriores. Mientras sean false nada enlaza a ellas. */
 export const PAGINAS = { plantilla: false, partners: false };

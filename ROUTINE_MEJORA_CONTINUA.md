@@ -1,7 +1,7 @@
 # ROUTINE — Mejora continua de alfabetizacionenia.com
-# Nombre de la routine: "Mejora continua — Alfabeta"
+# Nombre de la routine: "Mejora continua — Alfabetización en IA"
 # Trigger: diario a las 14:00 (Europe/Madrid). NO a las 08:00: ahí corre la de publicación.
-# Repositorio: alfabeta (parte de main y publica en main)
+# Repositorio: alfabetizacion-ia (parte de main y publica en main)
 #
 # La routine programada NO lleva este texto copiado: su prompt solo dice que lea este
 # archivo y lo siga (ver docs/PROMPTS-ROUTINES.md). Cualquier cambio aquí entra en vigor

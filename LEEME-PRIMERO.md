@@ -1,7 +1,7 @@
-# Kit de lanzamiento — Alfabeta (alfabetización en IA para pymes)
+# Kit de lanzamiento — Alfabetización en IA (alfabetización en IA para pymes)
 
 Este kit es el esqueleto de un repositorio nuevo. Se copia tal cual a la raíz del repo
-`alfabeta` y Claude Code construye la web encima. Replica el sistema de
+`alfabetizacion-ia` y Claude Code construye la web encima. Replica el sistema de
 tujubilacionanticipada.com (routines, agentes, backlog, calendario, CI y correos) con
 las lecciones que dejó ese proyecto ya incorporadas.
 

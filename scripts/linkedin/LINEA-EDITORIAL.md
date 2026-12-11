@@ -1,4 +1,4 @@
-# Línea editorial de LinkedIn — página de empresa de Alfabeta
+# Línea editorial de LinkedIn — página de empresa de Alfabetización en IA
 
 ## Para quién escribimos
 Gerentes y responsables de administración/RRHH de pymes de 5-100 personas, y

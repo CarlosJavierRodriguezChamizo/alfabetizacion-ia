@@ -1,5 +1,5 @@
 {
-  "nota": "Receta única de las ilustraciones de Alfabeta: cartel comercial de tintas planas, con manos y objetos, nunca caras. Para que todas parezcan de la misma mano se repiten cuatro cosas: modelo, semilla, texto de estilo e imagen de referencia. La semilla sola no basta. Para pedir una imagen nueva: `estilo` + ' Background: solid ' + uno de los `fondos` + '. Subject: ' + escena en inglés. Una escena = una mano (o varias) haciendo una sola cosa con un objeto que se entiende a 80 px de ancho. No repitas el fondo de la imagen anterior.",
+  "nota": "Receta única de las ilustraciones de Alfabetización en IA: cartel comercial de tintas planas, con manos y objetos, nunca caras. Para que todas parezcan de la misma mano se repiten cuatro cosas: modelo, semilla, texto de estilo e imagen de referencia. La semilla sola no basta. Para pedir una imagen nueva: `estilo` + ' Background: solid ' + uno de los `fondos` + '. Subject: ' + escena en inglés. Una escena = una mano (o varias) haciendo una sola cosa con un objeto que se entiende a 80 px de ancho. No repitas el fondo de la imagen anterior.",
   "herramienta": "Magnific, images_generate",
   "mode": "gpt-2-6",
   "seed": 41689,

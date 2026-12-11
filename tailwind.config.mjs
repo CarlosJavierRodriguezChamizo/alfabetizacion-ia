@@ -1,4 +1,4 @@
-/** Alfabeta — Tailwind mapeado a los tokens. No añadas colores ni radios fuera de aquí. */
+/** Alfabetización en IA — Tailwind mapeado a los tokens. No añadas colores ni radios fuera de aquí. */
 import typography from '@tailwindcss/typography';
 
 const color = (n) => `var(--${n})`;

@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "alfabeta", "runtimeExecutable": "npm", "runtimeArgs": ["run", "local"], "port": 4400 }
+    { "name": "alfabetizacion-en-ia", "runtimeExecutable": "npm", "runtimeArgs": ["run", "local"], "port": 4400 }
   ]
 }

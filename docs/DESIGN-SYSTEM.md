@@ -1,4 +1,4 @@
-# Design System — Alfabeta (versión 2, 2026-12-11)
+# Design System — Alfabetización en IA (versión 2, 2026-12-11)
 
 > Este documento manda sobre cualquier decisión visual o de tono. Los agentes `ux-ui` y
 > `cro` lo aplican; `ux-ui`, en modo revisor, rechaza lo que lo contradiga. La versión 1
@@ -84,7 +84,7 @@ Si algo es azul, se puede pulsar o indica avance. El color nunca va solo: acompa
 
 Una sola familia, **Atkinson Hyperlegible Next** (OFL, autoalojada), creada para que
 leerla no cueste. Titulares en 800, subtítulos en 700, texto en 400. El cero de Atkinson
-lleva barra y en un precio parece un código: lo sustituye `Alfabeta Cifras`, el mismo
+lleva barra y en un precio parece un código: lo sustituye `Cifras Planas`, el mismo
 cero sin ella (en los PDF se mantiene el original). Cuerpo de 18 px, mínimo 16. Línea
 máxima de 64 caracteres. Titulares cortos: dos líneas en escritorio, tres como mucho.
 
@@ -107,7 +107,7 @@ blanco y niebla alternos, con 88 px de aire (56 en móvil). Las páginas de una 
 
 | Componente | Para qué |
 |---|---|
-| `Marca` | Logotipo: carpeta con la A, y el nombre |
+| `Marca` | Logotipo: una A de cartel en tinta sobre mostaza, con un visto bermellón por travesaño, y el nombre. Única copia en `public/icono.svg`; los iconos salen de `scripts/iconos.mjs`. No se cambia de color ni se separa la A del visto |
 | `Boton` / `.boton` | Alto mínimo 52 px. Relleno = la acción del bloque; contorno = la alternativa. Dice qué pasa al pulsar |
 | `Carpeta` | Los documentos del cliente, en HTML, con datos de ejemplo |
 | `Certificado`, `Sello` | Certificado de ejemplo. El sello solo aparece ahí |
@@ -136,8 +136,8 @@ Tres tipos, y ninguno más:
 - **Ilustraciones** (`Ilustracion`): carteles de tinta plana con grano, en mostaza, tinta,
   papel y un golpe de bermellón. Manos y objetos muy de cerca, haciendo una sola cosa.
   **Nunca caras ni personajes**, ni sonrisas, plantas o tazas: el propietario descartó esa
-  línea por ñoña (11-12-2026). El bermellón y el mostaza son solo de las ilustraciones; en
-  la interfaz el color de acción sigue siendo el azul. Se generan con Magnific y la receta
+  línea por ñoña (11-12-2026). El bermellón y el mostaza son solo de las ilustraciones y del
+  logotipo; en la interfaz el color de acción sigue siendo el azul. Se generan con Magnific y la receta
   de `scripts/ilustraciones.json`: mismo modelo, misma semilla, mismo texto de estilo y
   misma imagen de referencia. Cambian solo la escena y el fondo. Los originales se pasan por
   `scripts/comprimir-ilustraciones.mjs`. Sin texto, logos, escudos, robots ni cerebros. Se

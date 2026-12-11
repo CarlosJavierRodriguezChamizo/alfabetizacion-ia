@@ -9,9 +9,9 @@
 @font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 
 /* El cero de Atkinson lleva barra y en un precio parece un código. Este es el mismo, sin ella (solo el glifo 0; OFL 1.1). */
-@font-face { font-family: 'Alfabeta Cifras'; src: url('/fonts/alfabeta-cifras-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+30; }
-@font-face { font-family: 'Alfabeta Cifras'; src: url('/fonts/alfabeta-cifras-700.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+30; }
-@font-face { font-family: 'Alfabeta Cifras'; src: url('/fonts/alfabeta-cifras-800.woff2') format('woff2'); font-weight: 800; font-display: swap; unicode-range: U+30; }
+@font-face { font-family: 'Cifras Planas'; src: url('/fonts/cifras-planas-400.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+30; }
+@font-face { font-family: 'Cifras Planas'; src: url('/fonts/cifras-planas-700.woff2') format('woff2'); font-weight: 600 700; font-display: swap; unicode-range: U+30; }
+@font-face { font-family: 'Cifras Planas'; src: url('/fonts/cifras-planas-800.woff2') format('woff2'); font-weight: 800; font-display: swap; unicode-range: U+30; }
 
 @layer base {
   html { background: var(--blanco); scroll-padding-top: 24px; }
@@ -68,6 +68,8 @@
 
   .avance { height: 10px; overflow: hidden; border-radius: 5px; background: var(--azul-claro); }
   .avance__lleno { height: 100%; background: var(--azul); transform-origin: left; transition: transform var(--lento) var(--curva); }
+
+  .marca__icono svg { display: block; width: 38px; height: 38px; }
 
   /* Firma 1: la carpeta. Cuerpo de cartulina con una pestaña rotulada. */
   .carpeta { position: relative; }

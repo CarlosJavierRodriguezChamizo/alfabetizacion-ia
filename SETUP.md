@@ -1,4 +1,4 @@
-# SETUP — Alfabeta (alfabetizacionenia.com)
+# SETUP — Alfabetización en IA (alfabetizacionenia.com)
 ## Stack: Astro + Vercel + Supabase + Stripe + Resend + Claude Code Routines + GitHub Actions
 
 Orden recomendado. Cada paso dice quién lo hace: **tú** (propietario) o **Claude Code**.
@@ -20,9 +20,10 @@ GitHub Actions
 ---
 
 ## PASO 1 — Dominio (tú)
-El dominio es **alfabetizacionenia.com** y la marca sigue siendo «Alfabeta». Está
+El dominio es **alfabetizacionenia.com** y la marca es «Alfabetización en IA» desde el 11-12-2026. Está
 comprado en Vercel (11-12-2026, renovación automática); no se usa ningún `.es`. Busca
-«Alfabeta» en la OEPM y la EUIPO antes de vender: es una palabra común. Si más adelante cambia el dominio, se edita en `src/consts.ts` y en
+«Alfabetización en IA» en la OEPM y la EUIPO antes de vender: es una expresión descriptiva y como
+palabra sola no se puede registrar; con el logotipo, quizá. Si más adelante cambia el dominio, se edita en `src/consts.ts` y en
 todo lo que devuelva `git grep alfabetizacionenia`.
 
 ## PASO 2 — Repositorio (tú)
@@ -31,7 +32,7 @@ todo lo que devuelva `git grep alfabetizacionenia`.
    `.github/`) y haz el primer commit en `main`.
 
 ## PASO 3 — Construir la Fase 1 (Claude Code, sesión manual)
-Abre Claude Code con los repos `alfabeta` **y** `tujubilacionanticipada` (para portar
+Abre Claude Code con los repos `alfabetizacion-ia` **y** `tujubilacionanticipada` (para portar
 los scripts) y pega:
 
 ```
@@ -82,14 +83,14 @@ observación: `_dmarc TXT "v=DMARC1; p=none; rua=mailto:hola@alfabetizacionenia.
 **Secrets:** `RESEND_API_KEY`,
 `ALERT_EMAIL`, `GSC_SERVICE_ACCOUNT_JSON`, `GSC_SITE_URL`,
 `STRIPE_SECRET_KEY_READONLY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
-**Variables:** `MAIL_FROM` (`Alfabeta <avisos@alfabetizacionenia.com>`), `SITE_URL` (`alfabetizacionenia.com`). Mientras `SITE_URL` no exista, los avisos y los volcados de datos no se ejecutan.
+**Variables:** `MAIL_FROM` (`Alfabetización en IA <avisos@alfabetizacionenia.com>`), `SITE_URL` (`alfabetizacionenia.com`). Mientras `SITE_URL` no exista, los avisos y los volcados de datos no se ejecutan.
 
 Search Console: crea la propiedad de dominio, una cuenta de servicio en Google Cloud con
 la Search Console API activada, y añade su correo como usuario de **lectura** (igual que
 en tujubilacionanticipada, `SETUP.md` paso 4).
 
 ## PASO 9 — LinkedIn + Supermetrics (tú)
-1. Crea la página de empresa de LinkedIn de Alfabeta (logo, descripción, web).
+1. Crea la página de empresa de LinkedIn de Alfabetización en IA (logo, descripción, web).
 2. En Supermetrics conecta **LinkedIn Pages** con tu usuario administrador de la página.
 3. En un chat con Claude: "lista mis cuentas de LinkedIn Pages en Supermetrics" →
    copia el ID de la página en `scripts/linkedin/config.json` → `account_id`.
@@ -100,9 +101,9 @@ Crea las tres con los textos de `docs/PROMPTS-ROUTINES.md`:
 
 | Routine | Cuándo | Conectores |
 |---|---|---|
-| Publicación diaria — Alfabeta | Diario 08:00 | Magnific (+ Ahrefs opcional) |
-| Mejora continua — Alfabeta | Diario 14:00 | Ahrefs, Supermetrics |
-| LinkedIn semanal — Alfabeta | Lunes 09:10 | Supermetrics, Magnific |
+| Publicación diaria — Alfabetización en IA | Diario 08:00 | Magnific (+ Ahrefs opcional) |
+| Mejora continua — Alfabetización en IA | Diario 14:00 | Ahrefs, Supermetrics |
+| LinkedIn semanal — Alfabetización en IA | Lunes 09:10 | Supermetrics, Magnific |
 
 En las tres: repo `alfabetizacion-ia`, rama `main`, **permiso de push a `main`**, zona
 Europe/Madrid. En el entorno de la routine, permite los hosts de descarga de Magnific si

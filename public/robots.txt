@@ -1,4 +1,4 @@
-# Alfabeta. Todo lo público se puede rastrear, también por los buscadores de IA.
+# Alfabetización en IA. Todo lo público se puede rastrear, también por los buscadores de IA.
 # El aula y los certificados llevan noindex: no se bloquean aquí para que Google pueda leerlo.
 User-agent: *
 Disallow: /api/

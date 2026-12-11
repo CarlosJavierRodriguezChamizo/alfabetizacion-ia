@@ -1,7 +1,7 @@
 # ROUTINE — Publicación diaria de alfabetizacionenia.com
-# Nombre de la routine: "Publicación diaria — Alfabeta"
+# Nombre de la routine: "Publicación diaria — Alfabetización en IA"
 # Trigger: diario a las 08:00 (Europe/Madrid)
-# Repositorio: alfabeta (rama main)
+# Repositorio: alfabetizacion-ia (rama main)
 # Conectores necesarios: Magnific (portadas). Opcional: Ahrefs.
 #
 # El prompt de la routine solo dice que lea este archivo y lo siga (docs/PROMPTS-ROUTINES.md).

@@ -1,4 +1,4 @@
--- Alfabeta — esquema inicial (docs/DEFINICION-FUNCIONAL.md, sección 4).
+-- Alfabetización en IA — esquema inicial (docs/DEFINICION-FUNCIONAL.md, sección 4).
 -- Regla: el navegador solo usa Supabase para la sesión. Todos los datos pasan por /api con
 -- service_role y por las funciones de abajo, cada una en una transacción. RLS queda como
 -- segunda barrera por si algún día se lee directamente.

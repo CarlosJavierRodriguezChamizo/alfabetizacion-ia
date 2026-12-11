@@ -10,7 +10,7 @@ export interface CorreoEnviado { to: string; subject: string; text: string; atta
 export async function crearSimulador() {
   Object.assign(process.env, {
     SUPABASE_URL: SUPA, SUPABASE_SERVICE_ROLE_KEY: 'servicio-prueba', STRIPE_SECRET_KEY: 'sk_test_simulada', STRIPE_WEBHOOK_SECRET: 'whsec_simulado',
-    RESEND_API_KEY: 're_simulada', MAIL_FROM: 'Alfabeta <avisos@alfabeta.test>', ALERT_EMAIL: 'dueno@alfabeta.test', SAL_INTERNA: 'sal-de-prueba', NEGOCIO_READ_TOKEN: 'lectura-prueba',
+    RESEND_API_KEY: 're_simulada', MAIL_FROM: 'Alfabetización en IA <avisos@aeia.test>', ALERT_EMAIL: 'dueno@aeia.test', SAL_INTERNA: 'sal-de-prueba', NEGOCIO_READ_TOKEN: 'lectura-prueba',
   });
   const db = new PGlite();
   await db.exec(`create role anon; create role authenticated; create role service_role bypassrls;

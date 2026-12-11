@@ -5,7 +5,7 @@ propósito: solo manda leer el archivo del repo, de modo que cualquier cambio en
 archivo entra en vigor al día siguiente sin tocar la routine.
 
 Configuración común a todas:
-- **Repositorio:** alfabeta, rama `main`, **con permiso de push a `main`**.
+- **Repositorio:** alfabetizacion-ia, rama `main`, **con permiso de push a `main`**.
 - **Zona horaria:** Europe/Madrid.
 - **Conectores:** los de claude.ai viajan con la routine. Deja solo los que usa.
 
@@ -33,7 +33,7 @@ Tú no escribes código: delegas, verificas y consolidas. Todo termina con commi
 ## 3. LinkedIn semanal — lunes 09:10 (conectores: Supermetrics, Magnific)
 
 ```
-Eres el agente de LinkedIn de Alfabeta.
+Eres el agente de LinkedIn de Alfabetización en IA.
 1. Ejecuta: git checkout main && git pull --ff-only origin main
 2. Lee ROUTINE_LINKEDIN.md en la raíz del repositorio y sigue TODOS sus pasos.
 Programa las publicaciones de la semana en la página de empresa mediante Supermetrics con UNA sola aprobación del propietario, y envíale el enlace de aprobación con el commit "linkedin: …". Nunca publiques sin esa aprobación.

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Diagnostico from '../components/islas/Diagnostico';
 import precios from '../generado/precios.json';
 ---
-<Base titulo="Diagnóstico gratis de IA para empresas | Alfabeta" descripcion="Nueve preguntas para saber si tu empresa usa la IA con orden: datos, cuentas, formación y política. Resultado inmediato, gratis y sin dejar el correo." migas={[['Diagnóstico de IA', '/diagnostico']]}>
+<Base titulo="Diagnóstico de IA gratis para pymes | Alfabetización en IA" descripcion="Nueve preguntas para saber si tu empresa usa la IA con orden: datos, cuentas, formación y política. Resultado inmediato, gratis y sin dejar el correo." migas={[['Diagnóstico de IA', '/diagnostico']]}>
   <div class="hoja"><section class="max-w-[820px] pb-20 pt-5 lg:pt-14">
     <div><h1 class="!text-[length:var(--t-md)] sm:!text-[length:var(--t-lg)]">¿Cómo usáis la IA en tu empresa?</h1><div class="mt-3 sm:mt-5" data-tarea-principal><Diagnostico client:load precios={precios} /></div><noscript><p class="aviso mt-6">El diagnóstico necesita JavaScript. Si no puedes activarlo, escríbenos a hola@alfabetizacionenia.com y lo hacemos por correo.</p></noscript></div>
   </section></div>

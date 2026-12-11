@@ -1,5 +1,5 @@
 /** Consentimiento de cookies (Google Consent Mode v2) y carga de Tag Manager. Ver components/Cookies.astro. */
-const CLAVE = 'alfabeta:cookies';
+const CLAVE = 'aeia:cookies';
 const DOCE_MESES = 365 * 24 * 3600 * 1000;
 type Ventana = Window & { dataLayer?: unknown[] };
 
