@@ -5,15 +5,15 @@ import ListaVisto from '../components/ListaVisto.astro';
 import Docente from '../components/Docente.astro';
 import Testimonios from '../components/Testimonios.astro';
 import Faq from '../components/Faq.astro';
-import { faqLd, migasLd, productoLd } from '../data/jsonld';
+import { faqLd, productoLd } from '../data/jsonld';
 import type { ClaveFaq } from '../data/faq';
 import { GARANTIA_DIAS } from '../consts';
 const claves: ClaveFaq[] = ['empresa', 'factura', 'garantia', 'renovacion', 'certificado'];
 ---
-<Base titulo="Precios del curso de IA para empresas | Alfabeta" descripcion="Desde 1 hasta 250 personas, un solo precio por empresa y año. Curso, evaluación, certificados y dossier del artículo 4 incluidos. Garantía de 14 días." jsonld={[productoLd, faqLd(claves), migasLd([['Precios', '/precios']])]}>
+<Base titulo="Precios del curso de IA para empresas | Alfabeta" descripcion="De 1 a 250 personas, un solo precio por empresa y año. Curso, evaluación, certificados y dossier del artículo 4 incluidos. Garantía de 14 días." jsonld={[productoLd, faqLd(claves)]} migas={[['Precios', '/precios']]}>
   <section class="banda pb-14 pt-8 lg:pb-20 lg:pt-14"><div class="hoja">
-    <h1>Un precio por empresa, no por persona</h1>
-    <p class="entrada mt-4">¿Cuántos sois? Ese es tu plan. Los tres llevan el curso completo, los certificados y el dossier.</p>
+    <h1>Precio del curso de IA: por empresa, no por persona</h1>
+    <p class="entrada mt-4">¿Cuántos sois? Ese es tu plan. Los tres llevan <a href="/curso">el curso completo</a>, los certificados y el dossier.</p>
     <div class="mt-9" data-tarea-principal><TablaPlan titulo="h2" /></div>
     <p class="mt-6">Pagas con tarjeta en la pasarela de Stripe: nosotros no vemos ni guardamos los datos de la tarjeta. ¿Sois más de 250? Escribe a <a href="mailto:hola@alfabetizacionenia.com">hola@alfabetizacionenia.com</a>.</p>
   </div></section>

@@ -137,7 +137,7 @@
   html[data-cookies] { scroll-padding-bottom: 240px; }
   html[data-cookies] body > footer { padding-bottom: 270px; }
   .cookies .boton { min-height: 48px; padding: 8px 12px; }
-  @media (min-width: 768px) { .cookies { inset: auto auto 24px 24px; width: 440px; padding: 20px; border: 2px solid var(--tinta); border-radius: 8px; } }
+  @media (min-width: 768px) { .cookies { inset: auto 24px 24px auto; width: 420px; padding: 20px; border: 2px solid var(--tinta); border-radius: 8px; } }
 
   /* Firma 3: así no / así sí, siempre juntos para poder compararlos. */
   .correccion { display: grid; border: var(--borde); border-radius: 8px; background: var(--blanco); overflow: hidden; }

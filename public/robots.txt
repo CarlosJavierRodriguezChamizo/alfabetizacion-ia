@@ -1,4 +1,6 @@
+# Alfabeta. Todo lo público se puede rastrear, también por los buscadores de IA.
+# El aula y los certificados llevan noindex: no se bloquean aquí para que Google pueda leerlo.
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://alfabetizacionenia.com/sitemap-index.xml
+Sitemap: https://alfabetizacionenia.com/sitemap.xml

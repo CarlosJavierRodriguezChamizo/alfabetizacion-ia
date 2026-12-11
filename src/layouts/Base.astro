@@ -2,14 +2,18 @@
 import '../styles/global.css';
 import Marca from '../components/Marca.astro';
 import Cookies from '../components/Cookies.astro';
+import { migasLd } from '../data/jsonld';
 import { MARCA, SITE, CORREO, TITULAR } from '../consts';
-interface Props { titulo: string; descripcion: string; noindex?: boolean; jsonld?: object[]; imagen?: string; tipo?: string; aula?: boolean }
-const { titulo, descripcion, noindex = false, jsonld = [], imagen, tipo = 'website', aula = false } = Astro.props;
+interface Props { titulo: string; descripcion: string; noindex?: boolean; jsonld?: object[]; imagen?: string; imagenAlt?: string; tipo?: string; aula?: boolean; migas?: [string, string][] }
+const { titulo, descripcion, noindex = false, jsonld = [], imagen, imagenAlt = 'Una mano guarda en una carpeta una hoja marcada con un visto rojo', migas = [], tipo = 'website', aula = false } = Astro.props;
 const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(ruta, SITE).href;
 const grafo = [
-  { '@type': 'Organization', '@id': `${SITE}/#org`, name: MARCA, url: SITE, email: CORREO, logo: `${SITE}/icono.svg`, founder: { '@type': 'Person', '@id': `${SITE}/#titular`, name: TITULAR.nombre, jobTitle: TITULAR.cargo } },
+  { '@type': 'Organization', '@id': `${SITE}/#org`, name: MARCA, url: SITE, email: CORREO, logo: { '@type': 'ImageObject', url: `${SITE}/icono-512.png`, width: 512, height: 512 }, description: 'Formación en IA para empresas pequeñas y medianas: curso en línea, certificados verificables y dossier del artículo 4 del Reglamento de IA.', areaServed: 'ES', knowsAbout: ['Formación en IA para empresas', 'Alfabetización en IA', 'Reglamento (UE) 2024/1689'], founder: { '@id': `${SITE}/#titular` } },
+  { '@type': 'Person', '@id': `${SITE}/#titular`, name: TITULAR.nombre, jobTitle: TITULAR.cargo, url: `${SITE}/sobre`, worksFor: { '@id': `${SITE}/#org` } },
   { '@type': 'WebSite', '@id': `${SITE}/#web`, url: SITE, name: MARCA, inLanguage: 'es-ES', publisher: { '@id': `${SITE}/#org` } },
+  { '@type': 'WebPage', '@id': `${canonical}#pagina`, url: canonical, name: titulo, description: descripcion, inLanguage: 'es-ES', isPartOf: { '@id': `${SITE}/#web` }, about: { '@id': `${SITE}/#org` } },
+  ...(migas.length ? [migasLd(migas)] : []),
   ...jsonld,
 ];
 // El aula y los certificados llevan datos de personas en la pantalla o en la dirección: ahí Google no entra.
@@ -23,12 +27,14 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <><link rel="canonical" href={canonical} /><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" /></>}
     <meta property="og:type" content={tipo} /><meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content={MARCA} />
-    <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/cartel/compartir.jpg', SITE).href} /><meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/cartel/compartir.jpg', SITE).href} /><meta property="og:image:alt" content={imagenAlt} />{!imagen && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}<meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#FFFFFF" />
-    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/icono.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Blog de Alfabeta" href="/rss.xml" />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -57,7 +63,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
           <p class="mt-3">Formación en alfabetización en IA para pymes. Lo lleva {TITULAR.nombre}, {TITULAR.cargo.charAt(0).toLowerCase() + TITULAR.cargo.slice(1)}.</p>
           <p class="mt-3 text-[length:var(--t-xs)]">Las ilustraciones de esta web están generadas con IA.</p>
           <p class="mt-3"><a class="inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`mailto:${CORREO}`}>{CORREO}</a>{TITULAR.telefono && <a class="ml-5 inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`tel:${TITULAR.telefono.replace(/\s/g, '')}`}>{TITULAR.telefono}</a>}</p></div>
-        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}{medible && col[0][0] === '/transparencia-ia' && <li><button type="button" data-cookies-abrir class="inline-flex min-h-[44px] items-center py-1.5 text-left leading-snug underline underline-offset-[3px]">Cambiar cookies</button></li>}</ul>)}
+        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/diagnostico', 'Diagnóstico gratis'], ['/blog', 'Blog'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}{medible && col[0][0] === '/transparencia-ia' && <li><button type="button" data-cookies-abrir class="inline-flex min-h-[44px] items-center py-1.5 text-left leading-snug underline underline-offset-[3px]">Cambiar cookies</button></li>}</ul>)}
       </div>
     </footer>
     <script>

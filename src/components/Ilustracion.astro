@@ -1,7 +1,8 @@
 ---
-/** Ilustración de la serie (receta en scripts/ilustraciones.json). `alt` vacío si solo acompaña a un texto que ya lo dice. */
+/** Ilustración de la serie (receta en scripts/ilustraciones.json). Sin `alt`, usa el de data/ilustraciones.ts. */
+import { ALT } from '../data/ilustraciones';
 interface Props { nombre: string; alt?: string; sizes?: string; prioridad?: boolean; class?: string }
-const { nombre, alt = '', sizes = '(min-width: 1024px) 520px, 100vw', prioridad = false, class: clase = '' } = Astro.props;
+const { nombre, alt = ALT[Astro.props.nombre] ?? '', sizes = '(min-width: 1024px) 520px, 100vw', prioridad = false, class: clase = '' } = Astro.props;
 const r = `/ilustraciones/cartel/${nombre}`;
 ---
 <picture class="contents">

@@ -179,7 +179,11 @@ RLS: un alumno solo ve lo suyo; un admin ve lo de su empresa; `owner` ve todo;
   `offers` con precio real), `Product`/`Offer` en `/precios`, `BlogPosting`,
   `FAQPage` (solo con FAQs visibles), `BreadcrumbList`.
 - `public/llms.txt` con qué es Alfabeta, qué ofrece y enlaces a las guías clave.
-- Sitemap, canonical, `noindex` en `/aula`, `/admin`, `/certificado/*`, `/gracias`.
+- Palabra principal de cada página: `/` «formación en IA para empresas», `/curso` «curso de IA
+  para empresas», `/precios` «precio del curso». Va en el título, el H1 y la descripción.
+- `/sitemap.xml` sale de `src/data/paginas.ts` y del blog, con fechas e imágenes; `verificar`
+  falla si una página indexable no está. `/rss.xml` para el blog. El blog vacío lleva `noindex`.
+- Canonical, `noindex` en los dominios `*.vercel.app` y en `/aula`, `/admin`, `/certificado/*`, `/gracias`.
 - Títulos ≤ 60 caracteres (lo comprueba `scripts/verificar-titulos.mjs`).
 
 ## 7. Transparencia y legal

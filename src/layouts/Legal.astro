@@ -3,7 +3,7 @@ import Base from './Base.astro';
 interface Props { titulo: string; h1: string; descripcion: string }
 const { titulo, h1, descripcion } = Astro.props;
 ---
-<Base titulo={titulo} descripcion={descripcion}>
+<Base titulo={titulo} descripcion={descripcion} migas={[[h1, Astro.url.pathname.replace(/\.html$/, '')]]}>
   <div class="hoja"><article class="seccion max-w-[820px]" data-tarea-principal>
     <div class="prosa"><h1>{h1}</h1><slot /></div>
   </article></div>

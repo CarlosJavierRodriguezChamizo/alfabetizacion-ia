@@ -22,6 +22,8 @@ try {
       const x = [], t = document.querySelector('[data-tarea-principal]');
       if (document.documentElement.scrollWidth > w) x.push(`desborda: ${document.documentElement.scrollWidth} px`);
       if (!t) x.push('falta data-tarea-principal'); else { const y = t.getBoundingClientRect().top; if (y > h) x.push(`la tarea principal empieza en ${Math.round(y)} px`); }
+      const av = document.querySelector('[data-aviso-cookies]:not([hidden])')?.getBoundingClientRect();
+      if (av && h > 700) for (const b of [...document.querySelectorAll('[data-tarea-principal] .boton:not([disabled])')].slice(0, 1)) { const r = b.getBoundingClientRect(); if (r.top < h && r.bottom > av.top && r.right > av.left && r.left < av.right && r.bottom < h) x.push(`el aviso de cookies tapa "${b.textContent.trim()}"`); }
       if (w < 500) for (const e of document.querySelectorAll('main button, main .boton, nav a, main label.opcion, main input:not([type=radio]):not([type=checkbox]), main select')) { const b = e.getBoundingClientRect(); if (b.height && b.left >= 0 && b.height < 43.5) x.push(`objetivo de ${Math.round(b.height)} px: "${(e.textContent || e.id).trim().slice(0, 30)}"`); }
       for (const i of document.querySelectorAll('input:not([type=hidden]), select, textarea')) if (!i.labels?.length && !i.ariaLabel) x.push(`campo sin etiqueta: ${i.name || i.id}`);
       return x;

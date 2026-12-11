@@ -24,6 +24,17 @@ for (const f of todos.filter((x) => x.endsWith('.html'))) {
   if (indexable && !h.includes('data-tarea-principal')) errores.push(`${f}: falta data-tarea-principal`);
   for (const [, r] of h.matchAll(/href="(\/[^"#?]*)/g)) if (!r.startsWith('/_astro') && !existe(r)) errores.push(`${f}: enlace roto a ${r}`);
 }
+const mapa = await readFile(new URL('sitemap.xml', dist), 'utf8');
+const enMapa = new Set([...mapa.matchAll(/<url><loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]));
+for (const f of todos.filter((x) => x.endsWith('.html'))) {
+  const h = await readFile(new URL(f, dist), 'utf8'), ruta = `/${f.replace(/\.html$/, '').replace(/^index$/, '')}`, abierta = !h.includes('content="noindex');
+  if (abierta && !enMapa.has(ruta)) errores.push(`${f}: indexable y no está en el sitemap (src/data/paginas.ts)`);
+  if (!abierta && enMapa.has(ruta)) errores.push(`${f}: noindex y está en el sitemap`);
+  enMapa.delete(ruta);
+  if (abierta) { const t = JSON.parse(h.match(/application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? '{"@graph":[]}')['@graph'].map((x) => x['@type']); for (const n of ['Organization', 'WebPage', ...(ruta === '/' ? [] : ['BreadcrumbList'])]) if (!t.includes(n)) errores.push(`${f}: falta ${n} en los datos estructurados`); }
+}
+for (const r of enMapa) errores.push(`sitemap: ${r} no existe`);
+for (const [, i] of mapa.matchAll(/<image:loc>https:\/\/[^/]+(\/[^<]*)</g)) if (!existsSync(new URL(`.${i}`, dist))) errores.push(`sitemap: imagen que no existe ${i}`);
 const banco = JSON.parse(await readFile(new URL('../src/content/curso/_evaluacion.json', import.meta.url), 'utf8')).preguntas;
 const secretos = [banco[0].porque, banco.at(-1).pregunta, 'Pegar un texto en una herramienta de IA es enviárselo'];
 for (const f of todos.filter((x) => /\.(html|js|json|xml|txt)$/.test(x))) { const c = await readFile(new URL(f, dist), 'utf8'); if (secretos.some((s) => c.includes(s))) errores.push(`${f}: publica contenido del curso de pago`); }

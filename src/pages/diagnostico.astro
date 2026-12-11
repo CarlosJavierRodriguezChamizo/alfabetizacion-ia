@@ -2,10 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Diagnostico from '../components/islas/Diagnostico';
 import precios from '../generado/precios.json';
-import { migasLd } from '../data/jsonld';
 ---
-<Base titulo="Diagnóstico gratuito de uso de IA en tu empresa" descripcion="Nueve preguntas para saber si tu empresa usa la IA con orden: datos, cuentas, formación y política. Resultado inmediato, gratis y sin dejar el correo." jsonld={[migasLd([['Diagnóstico', '/diagnostico']])]}>
+<Base titulo="Diagnóstico gratis de IA para empresas | Alfabeta" descripcion="Nueve preguntas para saber si tu empresa usa la IA con orden: datos, cuentas, formación y política. Resultado inmediato, gratis y sin dejar el correo." migas={[['Diagnóstico de IA', '/diagnostico']]}>
   <div class="hoja"><section class="max-w-[820px] pb-20 pt-5 lg:pt-14">
     <div><h1 class="!text-[length:var(--t-md)] sm:!text-[length:var(--t-lg)]">¿Cómo usáis la IA en tu empresa?</h1><div class="mt-3 sm:mt-5" data-tarea-principal><Diagnostico client:load precios={precios} /></div><noscript><p class="aviso mt-6">El diagnóstico necesita JavaScript. Si no puedes activarlo, escríbenos a hola@alfabetizacionenia.com y lo hacemos por correo.</p></noscript></div>
   </section></div>
+  <section class="seccion banda" aria-labelledby="miramos"><div class="hoja grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div><h2 id="miramos">Qué miramos</h2>
+      <ul class="mt-5 list-disc space-y-2 pl-5"><li><strong>Datos.</strong> Si alguien pega en la IA datos de clientes o de empleados.</li><li><strong>Cuentas.</strong> Si son de la empresa o de cada uno.</li><li><strong>Personas.</strong> Si la IA influye en a quién contratáis o cómo evaluáis.</li><li><strong>Formación.</strong> Quién ha aprendido a usarla y si está apuntado.</li><li><strong>Reglas.</strong> Si hay una política escrita y quién revisa lo que sale.</li></ul></div>
+    <div><h2>Qué te llevas</h2>
+      <p class="mt-5">Una lista de lo que hacéis bien y de lo que os falta, en orden de importancia y con el primer paso de cada cosa. Sale al terminar, sin dejar el correo.</p>
+      <p class="mt-4">No es una auditoría ni un informe legal. Es un punto de partida. Si lo que falta es formar al equipo, aquí tienes <a href="/curso">el temario del curso de IA para empresas</a> y <a href="/precios">lo que cuesta</a>.</p></div>
+  </div></section>
 </Base>

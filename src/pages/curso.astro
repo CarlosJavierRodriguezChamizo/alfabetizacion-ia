@@ -8,18 +8,18 @@ import Certificado from '../components/Certificado.astro';
 import BarraAccion from '../components/BarraAccion.astro';
 import Faq from '../components/Faq.astro';
 import indice from '../generado/curso-indice.json';
-import { cursoLd, faqLd, migasLd } from '../data/jsonld';
+import { cursoLd, faqLd } from '../data/jsonld';
 import type { ClaveFaq } from '../data/faq';
 import { EVALUACION, HORAS_CURSO, horasTexto } from '../consts';
 const claves: ClaveFaq[] = ['tecnico', 'duracion', 'obligatorio', 'chatgpt', 'certificado'];
 const modulos = indice as { slug: string; numero: string; titulo: string; duracion_min: number; objetivos: string[] }[];
 ---
-<Base titulo="Curso de alfabetización en IA para empresas | Alfabeta" descripcion="Ocho módulos prácticos, con casos para dirección, ventas, administración y atención al cliente. Evaluación, certificado verificable y dossier del art. 4." jsonld={[cursoLd, faqLd(claves), migasLd([['El curso', '/curso']])]}>
+<Base titulo="Curso de IA para empresas: temario y certificado | Alfabeta" descripcion="Curso de alfabetización en IA para empresas: ocho módulos con casos para dirección, ventas, administración y atención al cliente. Con certificado verificable." jsonld={[cursoLd, faqLd(claves)]} migas={[['Curso de IA para empresas', '/curso']]}>
   <section class="hoja grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-14">
-    <div><h1>Aprender a usar la IA en el puesto de cada uno</h1>
+    <div><h1>Curso de IA para empresas, con casos de cada puesto</h1>
       <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
       <p class="mt-7" data-tarea-principal><a class="boton w-full sm:w-auto" href="#planes">Elegir plan para mi empresa</a></p></div>
-    <Ilustracion nombre="equipo" prioridad alt="Cuatro manos de edades y oficios distintos señalan el mismo portátil sobre una mesa" class="rounded-md" />
+    <Ilustracion nombre="equipo" prioridad class="rounded-md" />
   </section>
   <div class="border-y border-linea"><div class="hoja py-7"><h2 class="sr-only">En resumen</h2><dl class="grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-3">
       {[['Módulos', String(modulos.length)], ['Tiempo', `${String(HORAS_CURSO).replace('.', ',')} horas, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
@@ -61,7 +61,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
         <div class="mt-3"><ListaVisto items={['Registro de formación: persona, itinerario, fecha, horas, contenidos y nota', 'Política de uso de IA rellenada con vuestros datos', 'Inventario de las herramientas de IA que usáis y para qué', 'Fecha de la próxima revisión']} /></div></div>
     </div>
   </div></section>
-  <section class="seccion banda" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><div class="mt-9"><TablaPlan /></div></div></section>
+  <section class="seccion banda" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><p class="mt-4">Todos los planes llevan el curso completo. <a href="/precios">Precios y condiciones</a>.</p><div class="mt-9"><TablaPlan /></div></div></section>
   <Faq claves={claves} />
   <BarraAccion href="/diagnostico">Ver qué nos falta, gratis</BarraAccion>
 </Base>

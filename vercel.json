@@ -5,6 +5,10 @@
   "regions": ["fra1"],
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/sitemap-0.xml", "destination": "/sitemap.xml", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/certificado/:codigo", "destination": "/certificado" },
     { "source": "/aula/curso/:modulo", "destination": "/aula/modulo" }
@@ -23,6 +27,11 @@
     {
       "source": "/(aula|admin|certificado|gracias)(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
       "source": "/fonts/(.*)",
