@@ -23,6 +23,11 @@ Toda la web, el curso y el contenido deben reflejar que la obligación del art. 
 existe pero sin nivel "suficiente" fijado ni certificado oficial. Prohibido el
 marketing del miedo. El `instructor` y el `editor` lo vigilan.
 
+### E-4 (abierto) — Que el curso valga más de lo que cuesta
+Ejecutar `docs/PLAN-CURSO.md`: vídeos cortos, prácticas guiadas, biblioteca por puesto, kit de gerencia y directo
+mensual, sin subir el precio. Nada se anuncia en la web antes de estar en el aula, y las horas publicadas tienen
+que poder comprobarse.
+
 ## Diagnóstico
 Sin datos todavía: sitio en construcción. Primer ciclo a ciegas por definición.
 
