@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": "24.x"
   },
   "scripts": {
     "postinstall": "node scripts/generar.mjs",
@@ -13,7 +13,7 @@
     "build": "npm run generar && astro build --force",
     "preview": "astro preview",
     "check": "astro check && tsc -p tsconfig.api.json",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test --test-force-exit tests/*.test.ts",
     "verificar": "npm run generar && node scripts/validate-frontmatter.mjs && node scripts/verificar-vercel-json.mjs && npm run check && npm test && astro build --force && node scripts/verificar-titulos.mjs",
     "local": "PUBLIC_SUPABASE_URL=http://localhost:4400 PUBLIC_SUPABASE_ANON_KEY=local npm run build && node --import tsx tests/servir.ts",
     "calendario": "node scripts/calendario.mjs",
