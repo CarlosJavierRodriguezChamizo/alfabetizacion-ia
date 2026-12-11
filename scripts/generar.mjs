@@ -8,6 +8,7 @@ import { inflateSync } from 'node:zlib';
 import matter from 'gray-matter';
 import { z } from 'zod';
 import { evaluate } from '@mdx-js/mdx';
+import remarkGfm from 'remark-gfm';
 import * as runtime from 'react/jsx-runtime';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -85,8 +86,9 @@ for (const it of ITINERARIOS) {
     const { data, content } = matter(await readFile(new URL(f, dir), 'utf8'));
     const r = Modulo.safeParse(data);
     if (!r.success) fallo(`${it}/${f}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
-    const { default: Contenido } = await evaluate(content, { ...runtime });
+    const { default: Contenido } = await evaluate(content, { ...runtime, remarkPlugins: [remarkGfm] });
     const html = renderToStaticMarkup(h(Contenido, { components: componentes }));
+    if (/<(p|li)>\s*\||\|\s*-{3}/.test(html)) fallo(`${it}/${f}: una tabla se ha quedado como texto`);
     if (it !== 'general' && !modulos.has(slug)) fallo(`${it}/${f}: no existe en el itinerario general`);
     if (!modulos.has(slug)) modulos.set(slug, {});
     modulos.get(slug)[it] = { ...r.data, html };

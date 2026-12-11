@@ -8,3 +8,5 @@ dist/
 .ux/
 .DS_Store
 src/generado/
+# Vídeos del curso: pesan y son de pago. No van al repositorio, que es público
+/videos/

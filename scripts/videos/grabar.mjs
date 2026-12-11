@@ -1,0 +1,56 @@
+/** Graba un vídeo del curso: node scripts/videos/grabar.mjs modulo-2
+ *  Pantalla real del aula (simulador local, sin datos de nadie) y de scripts/videos/hoja.html; la voz sale de
+ *  videos/audio/<nombre>/NN.mp3. Deja videos/<nombre>.mp4 y .vtt. Necesita ffmpeg y
+ *  PUBLIC_SUPABASE_URL=http://localhost:4417 PUBLIC_SUPABASE_ANON_KEY=local npm run build */
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+const nombre = process.argv[2], raiz = new URL('../../', import.meta.url).pathname, base = 'http://localhost:4417';
+const { tramos } = await import(`./${nombre}.mjs`);
+const audio = (i) => `${raiz}videos/audio/${nombre}/${String(i + 1).padStart(2, '0')}.mp3`, dura = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]));
+const tmp = `${raiz}videos/.tmp`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
+const srv = spawn(process.execPath, ['--import', 'tsx', 'tests/servir.ts'], { cwd: raiz, env: { ...process.env, PORT: 4417 }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise((ok, no) => { srv.stdout.on('data', (d) => String(d).includes('Listo') && ok()); srv.on('exit', () => no(new Error('el servidor no ha arrancado'))); });
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+let nav;
+try {
+  nav = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
+  const ctx = await nav.newContext({ viewport: { width: 1920, height: 1080 }, locale: 'es-ES' });
+  await ctx.route('**/_hoja/**', async (r) => r.fulfill(r.request().url().endsWith('.css') ? { contentType: 'text/css', path: `${raiz}src/styles/tokens.css` } : { contentType: 'text/html', path: `${raiz}scripts/videos/hoja.html` }));
+  const a = await ctx.newPage(), h = await ctx.newPage();
+  const enlace = (await (await fetch(`${base}/_correos`)).text()).match(/http:\/\/localhost:4417\/aula\/entrar#\S+/)[0];
+  await a.goto(enlace); await a.getByRole('button', { name: 'Entrar en el aula' }).click(); await a.waitForURL(`${base}/aula`);
+  // Letra más grande y un puntero visible: el navegador sin ventana no pinta el suyo
+  await a.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = 1.6; const p = document.createElement('div'); p.id = 'puntero'; p.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#14213A" stroke="#fff" stroke-width="1.6"/></svg>'; p.style.cssText = 'position:fixed;left:0;top:0;z-index:99;pointer-events:none;transform:translate(600px,420px);transition:transform .9s cubic-bezier(.3,.1,.2,1)'; document.documentElement.append(p); }));
+  await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); await h.goto(`${base}/_hoja/`); await h.evaluate(() => document.fonts.ready);
+  await Promise.all([a, h].map((p) => p.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })))));
+
+  const fotos = []; let n = 0, activa, parar = false;
+  const bucle = (async () => { while (!parar) { if (!activa) { await pausa(5); continue; } const t = Date.now(), b = await activa.screenshot({ type: 'jpeg', quality: 95, timeout: 800 }).catch(() => null); if (b) { const f = `${tmp}/${String(n++).padStart(5, '0')}.jpg`; await writeFile(f, b); fotos.push([t, f]); } await pausa(1); } })();
+  const enHoja = (f) => (...x) => { activa = h; return h.evaluate(([f, x]) => window[f](...x), [f, x]); };
+  const hoja = Object.fromEntries(['ver', 'escribir', 'limpiar', 'responder', 'marcar', 'partes'].map((f) => [f, enHoja(f)]));
+  const aula = {
+    abrir: async () => { await a.bringToFront(); activa = a; },
+    pulsar: async (t) => { const e = a.getByRole('link', { name: t }); await e.evaluate((x) => { const r = x.getBoundingClientRect(), z = 1.6; document.querySelector('#puntero').style.transform = `translate(${(r.left + 260) / z}px,${(r.top + r.height / 2) / z}px)`; }); await pausa(950); activa = null; await e.click(); await a.locator('.prosa h2').first().waitFor(); activa = a; },
+    bajarA: (t) => a.evaluate((t) => { const e = [...document.querySelectorAll('.prosa h2, .prosa h3')].find((x) => x.textContent.includes(t)), de = scrollY, a = de + e.getBoundingClientRect().top - 120, ini = performance.now(); (function f(n) { const k = Math.min(1, (n - ini) / 1500), s = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; scrollTo({ top: de + (a - de) * s, behavior: 'instant' }); if (k < 1) requestAnimationFrame(f); })(ini); }, t),
+  };
+  const marcas = [];
+  for (const [i, t] of tramos.entries()) {
+    const d = dura(audio(i)), ini = Date.now(); marcas.push({ ini, d });
+    const hasta = (s) => pausa(Math.max(0, ini + s * 1000 - Date.now()));
+    await t.hacer({ hoja: { ...hoja, ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: hasta }); await hasta(d + (i === tramos.length - 1 ? 1.5 : 0.5));
+    console.log(`tramo ${i + 1}: ${d.toFixed(1)} s`);
+  }
+  const fin = Date.now(); parar = true; await bucle;
+  const t0 = marcas[0].ini; while (fotos.length > 1 && fotos[1][0] <= t0) fotos.shift();
+  await writeFile(`${tmp}/lista.txt`, fotos.map(([t, f], i) => `file '${f}'\nduration ${(((fotos[i + 1]?.[0] ?? fin) - (i ? t : t0)) / 1000).toFixed(3)}`).join('\n') + `\nfile '${fotos.at(-1)[1]}'\n`);
+  // Una captura colgada deja la imagen congelada mientras la voz sigue: mejor no dar el vídeo por bueno
+  const parones = fotos.slice(1).map(([t], i) => [(t - fotos[i][0]) / 1000, (fotos[i][0] - t0) / 1000]).filter(([d]) => d > 1.5);
+  if (parones.length) throw new Error(`imagen congelada: ${parones.map(([d, s]) => `${d.toFixed(1)} s en el segundo ${s.toFixed(0)}`).join(', ')}`);
+  const hms = (s) => new Date(s * 1000).toISOString().slice(11, 23);
+  await writeFile(`${raiz}videos/${nombre}.vtt`, 'WEBVTT\n\n' + tramos.flatMap((t, i) => t.subs.map(([s, x], j) => { const o = (marcas[i].ini - t0) / 1000; return `${hms(o + s)} --> ${hms(o + (t.subs[j + 1]?.[0] ?? marcas[i].d + 0.2))}\n${x}\n`; })).join('\n'));
+  const audios = tramos.flatMap((_, i) => ['-i', audio(i)]), mezcla = marcas.map((m, i) => `[${i + 2}:a]aresample=48000,adelay=${m.ini - t0}:all=1[a${i}]`).join(';');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', `${raiz}videos/${nombre}.vtt`, ...audios, '-filter_complex', `${mezcla};${marcas.map((_, i) => `[a${i}]`).join('')}amix=inputs=${marcas.length}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a];[0:v]fps=30,format=yuv420p[v]`,
+    '-map', '[v]', '-map', '[a]', '-map', '1:s', '-c:v', 'libx264', '-crf', '20', '-preset', 'slow', '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=spa', '-t', String((fin - t0) / 1000), '-movflags', '+faststart', `${raiz}videos/${nombre}.mp4`]);
+  console.log(`${fotos.length} fotogramas (${(fotos.length / ((fin - t0) / 1000)).toFixed(1)} por segundo) → videos/${nombre}.mp4`);
+} finally { await nav?.close(); srv.kill(); await rm(tmp, { recursive: true, force: true }); }

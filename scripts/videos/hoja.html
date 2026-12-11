@@ -1,0 +1,31 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Hoja de trabajo</title>
+<link rel="stylesheet" href="/_hoja/tokens.css">
+<style>
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:'Atkinson Hyperlegible Next';src:url(/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:var(--niebla);color:var(--tinta);font:30px/1.5 var(--f-texto)}
+.p{position:absolute;inset:0;opacity:0;transition:opacity .35s}.p.ver{opacity:1}
+header{display:flex;align-items:center;gap:20px;padding:34px 72px;background:#fff;border-bottom:2px solid var(--linea);font-weight:800;font-size:34px}header img{width:56px}header span{margin-left:auto;font-weight:400;font-size:26px;color:var(--grafito)}
+.mesa{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:44px 72px}.hoja{background:#fff;box-shadow:var(--sombra-hoja);border-top:10px solid var(--linea);padding:34px 40px;height:700px;font-size:29px}
+.hoja h2{font-size:26px;font-weight:700;color:var(--grafito);margin-bottom:18px}.hoja.no{border-color:var(--alerta)}.hoja.si{border-color:var(--visto)}
+#peticion{font-size:36px;line-height:1.5;min-height:60px}#peticion i{display:inline-block;width:3px;height:1.1em;background:var(--azul);vertical-align:-.2em;margin-left:3px}
+#respuesta{opacity:0;transition:opacity .4s;line-height:1.42}#respuesta.ver{opacity:1}#respuesta p+p{margin-top:13px}
+mark{background:linear-gradient(var(--subrayador),var(--subrayador)) no-repeat 0/0 100%;color:inherit;transition:background-size .6s}.m1 mark.a,.m2 mark.b,.m3 mark.c{background-size:100% 100%}
+ul{position:absolute;left:72px;bottom:34px;display:flex;gap:20px;list-style:none;padding:0;opacity:0;transition:opacity .4s}ul.ver{opacity:1}li{border:3px solid var(--linea);border-radius:8px;padding:12px 26px;background:#fff;font-weight:700;color:var(--grafito);transition:.25s}li.on{background:var(--azul-claro);border-color:var(--azul);color:var(--tinta)}li.ok{border-color:var(--visto);color:var(--visto)}li.ok::before{content:"✓ "}
+.porta{background:#fff;display:grid;grid-template-columns:1fr 900px}.porta div{padding:96px 72px;display:flex;flex-direction:column}.porta .marca{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800}.porta .marca img{width:70px}.porta h1{font-size:88px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:auto 0 24px}.porta p{font-size:34px;color:var(--grafito)}.porta small{margin-top:auto;font-size:24px;color:var(--grafito)}.porta>img{width:900px;height:1080px;object-fit:cover}
+</style>
+<section class="p porta" id="inicio"><div><span class="marca"><img src="/icono.svg" alt="">Alfabetización en IA</span><h1>Para qué sirve en tu puesto</h1><p>Módulo 2 · Cómo pedir bien</p><small>Voz clonada con IA</small></div><img src="/ilustraciones/cartel/modulo-2-1120.avif" alt=""></section>
+<section class="p" id="trabajo"><header><img src="/icono.svg" alt="">Hoja de trabajo<span>Ejemplo inventado · Respuestas reales de Claude, sin retocar</span></header>
+<div class="mesa"><div class="hoja"><h2>Lo que pides</h2><div id="peticion"></div></div><div class="hoja" id="der"><h2>Lo que responde</h2><div id="respuesta"></div></div></div>
+<ul id="partes"><li>Contexto</li><li>Tarea</li><li>Material</li><li>Formato</li></ul></section>
+<section class="p porta" id="fin"><div><span class="marca"><img src="/icono.svg" alt="">Alfabetización en IA</span><h1>Ahora te toca a ti</h1><p>Primera práctica del módulo 2: una tarea tuya, de principio a fin. Diez minutos.</p><small>Voz clonada con IA</small></div><img src="/ilustraciones/cartel/modulo-2-1120.avif" alt="" style="object-position:70% 50%"></section>
+<script>
+const $=(s)=>document.querySelector(s);
+window.ver=(id)=>document.querySelectorAll('.p').forEach((p)=>p.classList.toggle('ver',p.id===id));
+window.escribir=(t,ms)=>new Promise((ok)=>{const c=$('#peticion'),antes=c.textContent,ini=performance.now();(function f(n){const k=Math.min(1,(n-ini)/ms);c.textContent=antes+t.slice(0,Math.round(t.length*k));c.append(document.createElement('i'));k<1?requestAnimationFrame(f):ok();})(ini);});
+window.limpiar=()=>{$('#peticion').textContent='';$('#respuesta').className='';$('#der').className='hoja';};
+window.responder=(html,tipo)=>{$('#respuesta').innerHTML=html;$('#respuesta').className='ver';$('#der').className='hoja '+tipo;$('#peticion i')?.remove();};
+window.marcar=(c)=>$('#respuesta').classList.add(c);
+window.partes=(on,ok)=>{$('#partes').className='ver';document.querySelectorAll('#partes li').forEach((l,i)=>l.className=on.includes(i)?'on':ok.includes(i)?'ok':'');};
+</script></html>
