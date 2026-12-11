@@ -1,4 +1,4 @@
-# Instrucciones para Claude en este repositorio — Alfabeta (alfabeta.es)
+# Instrucciones para Claude en este repositorio — Alfabeta (alfabetizacionenia.com)
 
 ## Idioma
 - Responde siempre en español al propietario, salvo que pida otro idioma.

@@ -17,7 +17,7 @@ export default function Aula() {
             : p.licencia && (siguiente ? <a className="boton w-full sm:w-auto" href={`/aula/curso/${siguiente.slug}`}>{hechos ? 'Seguir con' : 'Empezar por'} el módulo {Number(siguiente.numero)}</a> : <a className="boton w-full sm:w-auto" href="/aula/evaluacion">Hacer la evaluación</a>)}
           {p.rol !== 'alumno' && <a className="boton boton--secundario w-full sm:w-auto" href="/aula/empresa">Gestionar mi empresa</a>}
         </div>
-        {p.certificado && <p className="mt-4">Emitido el {fecha(p.certificado.fecha)}. Cualquiera puede comprobarlo en <a href={`/certificado/${p.certificado.codigo}`}>alfabeta.es/certificado/{p.certificado.codigo}</a>.</p>}
+        {p.certificado && <p className="mt-4">Emitido el {fecha(p.certificado.fecha)}. Cualquiera puede comprobarlo en <a href={`/certificado/${p.certificado.codigo}`}>alfabetizacionenia.com/certificado/{p.certificado.codigo}</a>.</p>}
         <p className="etiqueta mt-10">{hechos} de {p.modulos.length} módulos</p>
         <div className="mt-2"><Avance hecho={hechos} total={p.modulos.length} etiqueta="Avance del curso" /></div>
         <ol className="mt-5 border-t border-linea">{p.modulos.map((m) => {

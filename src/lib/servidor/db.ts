@@ -29,4 +29,4 @@ export async function enlaceAcceso(email: string): Promise<{ id: string; url: st
   return { id: data.user.id, url: `${sitio()}/aula/entrar#c=${hashed_token}&t=${verification_type}` };
 }
 
-export const sitio = () => process.env.SITE_ORIGIN ?? 'https://alfabeta.es';
+export const sitio = () => process.env.SITE_ORIGIN ?? 'https://alfabetizacionenia.com';

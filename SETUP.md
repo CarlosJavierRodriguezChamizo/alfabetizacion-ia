@@ -1,4 +1,4 @@
-# SETUP — Alfabeta (alfabeta.es)
+# SETUP — Alfabeta (alfabetizacionenia.com)
 ## Stack: Astro + Vercel + Supabase + Stripe + Resend + Claude Code Routines + GitHub Actions
 
 Orden recomendado. Cada paso dice quién lo hace: **tú** (propietario) o **Claude Code**.
@@ -19,11 +19,11 @@ GitHub Actions
 
 ---
 
-## PASO 1 — Nombre y dominio (tú)
-"Alfabeta" es un nombre de trabajo. Comprueba que `alfabeta.es` (o la alternativa que
-elijas) está libre y que no choca con una marca registrada en tu clase (OEPM/EUIPO).
-Alternativas: `criterioia.es`, `pymealfabetizada.es`. Si cambias el nombre: dile a
-Claude Code "renombra la marca a X en todo el kit".
+## PASO 1 — Dominio (tú)
+El dominio es **alfabetizacionenia.com** y la marca sigue siendo «Alfabeta». Regístralo (y
+`alfabetizacionenia.es`, para redirigirlo). Antes, busca «Alfabeta» en la OEPM y la EUIPO:
+es una palabra común. Si más adelante cambia el dominio, se edita en `src/consts.ts` y en
+todo lo que devuelva `git grep alfabetizacionenia`.
 
 ## PASO 2 — Repositorio (tú)
 1. Repo: `CarlosJavierRodriguezChamizo/alfabetizacion-ia`. Es **público** por decisión del propietario: cualquiera puede leer el curso y las respuestas de la evaluación. Se cambia en GitHub → Settings → General.
@@ -68,7 +68,7 @@ entero en el SQL Editor.
 1. Cuenta en modo test primero. Activa Stripe Tax o configura el IVA (21 %) y Invoicing.
 2. Productos y precios con `lookup_key`: `equipo_anual` (190 €), `empresa_anual`
    (490 €), `grande_anual` (990 €), `sesion_directo` (450 €), `diagnostico` (750 €).
-3. Webhook → `https://alfabeta.es/api/stripe-webhook` con
+3. Webhook → `https://alfabetizacionenia.com/api/stripe-webhook` con
    `checkout.session.completed` y `checkout.session.async_payment_succeeded`; copia el secreto a `STRIPE_WEBHOOK_SECRET`.
 4. Una **clave restringida de solo lectura** (Charges, Checkout Sessions, Invoices: read)
    para `STRIPE_SECRET_KEY_READONLY`, que usa `datos.yml`.
@@ -76,13 +76,13 @@ entero en el SQL Editor.
 
 ## PASO 7 — Resend (tú)
 Verifica el dominio (DKIM, SPF, MX en región eu-west-1) y añade DMARC en modo
-observación: `_dmarc TXT "v=DMARC1; p=none; rua=mailto:hola@alfabeta.es"`.
+observación: `_dmarc TXT "v=DMARC1; p=none; rua=mailto:hola@alfabetizacionenia.com"`.
 
 ## PASO 8 — GitHub: secrets y variables (tú)
 **Secrets:** `RESEND_API_KEY`,
 `ALERT_EMAIL`, `GSC_SERVICE_ACCOUNT_JSON`, `GSC_SITE_URL`,
 `STRIPE_SECRET_KEY_READONLY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
-**Variables:** `MAIL_FROM` (`Alfabeta <avisos@alfabeta.es>`), `SITE_URL` (`alfabeta.es`). Mientras `SITE_URL` no exista, los avisos y los volcados de datos no se ejecutan.
+**Variables:** `MAIL_FROM` (`Alfabeta <avisos@alfabetizacionenia.com>`), `SITE_URL` (`alfabetizacionenia.com`). Mientras `SITE_URL` no exista, los avisos y los volcados de datos no se ejecutan.
 
 Search Console: crea la propiedad de dominio, una cuenta de servicio en Google Cloud con
 la Search Console API activada, y añade su correo como usuario de **lectura** (igual que
@@ -119,10 +119,10 @@ el proxy los bloquea (en TJA hizo falta `pikaso.cdnpk.net`).
 
 | Asunto | Cuándo |
 |---|---|
-| ✅ alfabeta.es — Publicado | Cada día, artículo publicado (+ informe) |
-| 🔧 alfabeta.es — Mejora continua | Cada día, informe del orquestador |
-| 💼 alfabeta.es — LinkedIn | Cada lunes, **con el enlace para aprobar** las publicaciones |
-| ❌ alfabeta.es — Fallo en el pipeline | Si algo se rompe |
+| ✅ alfabetizacionenia.com — Publicado | Cada día, artículo publicado (+ informe) |
+| 🔧 alfabetizacionenia.com — Mejora continua | Cada día, informe del orquestador |
+| 💼 alfabetizacionenia.com — LinkedIn | Cada lunes, **con el enlace para aprobar** las publicaciones |
+| ❌ alfabetizacionenia.com — Fallo en el pipeline | Si algo se rompe |
 
 Además, en `/admin` tendrás cada día los borradores del agente comercial para revisar
 y enviar.

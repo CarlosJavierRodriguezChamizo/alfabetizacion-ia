@@ -3,7 +3,7 @@
  *  si no existe public/<clave>.txt, el script lo dice y no hace nada. */
 import { execFileSync } from 'node:child_process';
 import { readdir } from 'node:fs/promises';
-const host = 'alfabeta.es';
+const host = 'alfabetizacionenia.com';
 const clave = (await readdir(new URL('../public/', import.meta.url))).find((f) => /^[a-f0-9]{32}\.txt$/.test(f))?.replace('.txt', '');
 if (!clave) { console.log('Sin clave de IndexNow en public/: se omite'); process.exit(0); }
 const cambiados = execFileSync('git', ['diff', '--name-only', 'HEAD~1', 'HEAD'], { encoding: 'utf8' }).split('\n');

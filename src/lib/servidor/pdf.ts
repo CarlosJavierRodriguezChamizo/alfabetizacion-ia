@@ -75,7 +75,7 @@ export async function pdfCertificado(c: Certificado): Promise<Uint8Array> {
     p.drawText(l[0] + (l.length > 1 ? '…' : ''), { x: x + col * 290, y: y - fila * 17, font: f.texto, size: 10.5, color: C.tinta }); });
   let pie = 92;
   for (const l of lineas(TEXTO_CERTIFICADO, f.texto, 9.5, 500)) { t(l, pie, f.texto, 9.5, C.grafito); pie -= 13; }
-  t(`${c.codigo}  ·  Compruébalo en alfabeta.es/certificado/${c.codigo}`, 40, f.negrita, 10);
+  t(`${c.codigo}  ·  Compruébalo en alfabetizacionenia.com/certificado/${c.codigo}`, 40, f.negrita, 10);
   sello(p, f, 728, 112, new Date(c.fecha).getFullYear());
   return doc.save();
 }

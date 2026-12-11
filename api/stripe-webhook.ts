@@ -40,7 +40,7 @@ export async function POST(req: Request): Promise<Response> {
         parrafos: [
           `Gracias por la compra. Ya tienes ${plan.plazas} plazas, válidas durante ${VIGENCIA_MESES} meses.`,
           'Entra en el aula, cuéntanos qué herramientas de IA usáis (son cinco minutos y con eso se rellena vuestro dossier) e invita a tu equipo.',
-          'El botón sirve una sola vez y caduca pronto. Si llegas tarde, entra en alfabeta.es/aula con este mismo correo y te mandamos otro.',
+          'El botón sirve una sola vez y caduca pronto. Si llegas tarde, entra en alfabetizacionenia.com/aula con este mismo correo y te mandamos otro.',
           'La factura te llega aparte, desde Stripe.',
         ],
         boton: { texto: 'Entrar en el aula', url },

@@ -21,7 +21,7 @@ export const POST = manejar('diagnostico', async (req) => {
   await enviar({
     para: d.email, asunto: 'Tu diagnóstico de uso de IA',
     parrafos: [`${r.titular}. ${r.resumen}`, 'Tienes el informe completo en el PDF adjunto, con lo que falta por orden de importancia y qué hacer en cada caso.'],
-    boton: { texto: 'Ver los planes', url: 'https://alfabeta.es/precios' }, adjunto: { nombre: 'diagnostico-ia.pdf', bytes: await pdfInforme(r) },
+    boton: { texto: 'Ver los planes', url: 'https://alfabetizacionenia.com/precios' }, adjunto: { nombre: 'diagnostico-ia.pdf', bytes: await pdfInforme(r) },
   });
   return json({ ok: true });
 });

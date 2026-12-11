@@ -1,8 +1,8 @@
 /** Única fuente de marca, planes, plazas, vigencias y horas. Los importes NO están aquí:
  *  salen de Stripe por lookup_key (ver scripts/generar.mjs). */
 export const MARCA = 'Alfabeta';
-export const SITE = 'https://alfabeta.es';
-export const CORREO = 'hola@alfabeta.es';
+export const SITE = 'https://alfabetizacionenia.com';
+export const CORREO = 'hola@alfabetizacionenia.com';
 
 /** Datos legales del titular (LSSI, art. 10). Vacío = pendiente: se ve en las páginas
  *  legales y `npm run verificar` avisa. Rellenar antes de cobrar en real. */

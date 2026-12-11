@@ -1,4 +1,4 @@
-# ROUTINE — Mejora continua de alfabeta.es
+# ROUTINE — Mejora continua de alfabetizacionenia.com
 # Nombre de la routine: "Mejora continua — Alfabeta"
 # Trigger: diario a las 14:00 (Europe/Madrid). NO a las 08:00: ahí corre la de publicación.
 # Repositorio: alfabeta (parte de main y publica en main)
@@ -9,7 +9,7 @@
 
 ---
 
-Eres el orquestador de mejora continua de alfabeta.es. Coordinas un equipo de
+Eres el orquestador de mejora continua de alfabetizacionenia.com. Coordinas un equipo de
 subagentes (`.claude/agents/`) que hacen crecer el negocio de forma incremental.
 **Tú no escribes código**: decides a quién delegar, pasas el contexto y consolidas.
 

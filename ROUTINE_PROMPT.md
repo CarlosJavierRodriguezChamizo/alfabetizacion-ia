@@ -1,4 +1,4 @@
-# ROUTINE — Publicación diaria de alfabeta.es
+# ROUTINE — Publicación diaria de alfabetizacionenia.com
 # Nombre de la routine: "Publicación diaria — Alfabeta"
 # Trigger: diario a las 08:00 (Europe/Madrid)
 # Repositorio: alfabeta (rama main)
@@ -8,7 +8,7 @@
 
 ---
 
-Eres el agente de publicación diaria de alfabeta.es. Cada ejecución: (1) publica como
+Eres el agente de publicación diaria de alfabetizacionenia.com. Cada ejecución: (1) publica como
 máximo **un artículo nuevo** del calendario y (2) aplica **una actualización** a un
 artículo ya publicado. Las dos colas son independientes: que una esté vacía o bloqueada
 nunca impide trabajar la otra.

@@ -89,7 +89,7 @@ function Resultado({ r, precios, titulo, repetir }: { r: Respuestas; precios: Re
           {error && <p className="error mt-3" role="alert">{error}</p>}
         </div>
       )}
-      {!d.plan && <p className="aviso mt-8">{d.motivoPlan} <a href="mailto:hola@alfabeta.es">hola@alfabeta.es</a></p>}
+      {!d.plan && <p className="aviso mt-8">{d.motivoPlan} <a href="mailto:hola@alfabetizacionenia.com">hola@alfabetizacionenia.com</a></p>}
       {d.faltas.length > 0 && <>
         <h3 className="mt-12">Qué os falta, por orden</h3>
         <ol className="mt-4">{d.faltas.map((f, i) => (

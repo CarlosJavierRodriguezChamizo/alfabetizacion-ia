@@ -66,7 +66,7 @@ origen y la semana; revisa su texto contra `LINEA-EDITORIAL.md`. Para cada publi
 
 **Imagen (opcional, solo para "así no / así sí"):** genera con Magnific una imagen 1:1
 con la receta de `scripts/ilustraciones.json`, guárdala en `public/linkedin/<id>.jpg` y usa
-como `media_url` la URL pública `https://alfabeta.es/linkedin/<id>.jpg`. Como la imagen
+como `media_url` la URL pública `https://alfabetizacionenia.com/linkedin/<id>.jpg`. Como la imagen
 solo existe en la web tras el deploy, **en ese caso** haz primero commit y push (Paso 5)
 de las imágenes, espera a que la URL responda 200 (`curl -sI`, hasta 5 min) y después
 programa. Si no responde, publica como TEXT y anótalo.

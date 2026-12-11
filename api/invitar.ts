@@ -21,7 +21,7 @@ export const POST = manejar('invitar', async (req) => {
       const estado = await rpc<string>('invitar', { p_empresa: p.empresa.id, p_usuario: id, p_email: email, p_itinerario: d.itinerario });
       if (estado === 'invitada' || estado === 'reenviada')
         await enviar({ para: email, asunto: `${p.empresa.razon_social} te invita al curso de IA`, boton: { texto: 'Empezar el curso', url },
-          parrafos: [`${p.empresa.razon_social} te ha apuntado a un curso práctico sobre cómo usar la IA en tu trabajo.`, 'Se hace en una tarde o a ratos: el aula guarda por dónde vas. Al final hay un test de diez preguntas y un certificado a tu nombre.', 'El botón sirve una sola vez y caduca pronto. Después entra siempre en alfabeta.es/aula con este correo.'] });
+          parrafos: [`${p.empresa.razon_social} te ha apuntado a un curso práctico sobre cómo usar la IA en tu trabajo.`, 'Se hace en una tarde o a ratos: el aula guarda por dónde vas. Al final hay un test de diez preguntas y un certificado a tu nombre.', 'El botón sirve una sola vez y caduca pronto. Después entra siempre en alfabetizacionenia.com/aula con este correo.'] });
       resultados.push({ email, estado });
     } catch (e) {
       console.error('[invitar]', e instanceof Error ? e.message : 'error');
