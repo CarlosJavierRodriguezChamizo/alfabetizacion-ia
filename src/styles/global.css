@@ -128,8 +128,16 @@
 
   /* Botón fijo del móvil */
   .barra-accion { position: fixed; z-index: 5; inset: auto 0 0; padding: 10px 20px max(10px, env(safe-area-inset-bottom)); border-top: var(--borde); background: var(--blanco); transform: translateY(105%); visibility: hidden; transition: transform var(--medio) var(--curva), visibility 0s var(--medio); }
+  html[data-cookies] .barra-accion { display: none; }
   .barra-accion.a-la-vista { transform: none; visibility: visible; transition-delay: 0s; }
   @media (min-width: 768px) { .barra-accion { display: none; } }
+
+  /* Aviso de cookies: mientras está abierto, el final de la página y el foco quedan por encima de él. */
+  .cookies { position: fixed; z-index: 6; inset: auto 0 0; padding: 14px 20px max(14px, env(safe-area-inset-bottom)); border-top: 3px solid var(--tinta); background: var(--blanco); font-size: var(--t-xs); line-height: 1.45; }
+  html[data-cookies] { scroll-padding-bottom: 240px; }
+  html[data-cookies] body > footer { padding-bottom: 270px; }
+  .cookies .boton { min-height: 48px; padding: 8px 12px; }
+  @media (min-width: 768px) { .cookies { inset: auto auto 24px 24px; width: 440px; padding: 20px; border: 2px solid var(--tinta); border-radius: 8px; } }
 
   /* Firma 3: así no / así sí, siempre juntos para poder compararlos. */
   .correccion { display: grid; border: var(--borde); border-radius: 8px; background: var(--blanco); overflow: hidden; }

@@ -22,7 +22,7 @@ export default function Aula() {
         <div className="mt-2"><Avance hecho={hechos} total={p.modulos.length} etiqueta="Avance del curso" /></div>
         <ol className="mt-5 border-t border-linea">{p.modulos.map((m) => {
           const hecho = p.completados.includes(m.slug);
-          return <li key={m.slug} className="max-w-none border-b border-linea"><a href={`/aula/curso/${m.slug}`} className="flex min-h-[64px] items-center gap-4 py-3 no-underline text-tinta hover:bg-niebla"><img src={`/ilustraciones/modulo-${Number(m.numero)}-480.avif`} alt="" width={96} height={72} loading="lazy" className="h-[60px] w-20 flex-none rounded object-cover sm:h-[72px] sm:w-24" /><span className="flex-1 font-bold">{Number(m.numero)}. {m.titulo}<span className="etiqueta block font-normal">{m.duracion_min} min</span></span>{hecho && <Visto titulo="Completado" />}</a></li>;
+          return <li key={m.slug} className="max-w-none border-b border-linea"><a href={`/aula/curso/${m.slug}`} className="flex min-h-[64px] items-center gap-4 py-3 no-underline text-tinta hover:bg-niebla"><img src={`/ilustraciones/cartel/modulo-${Number(m.numero)}-480.avif`} alt="" width={96} height={72} loading="lazy" className="h-[60px] w-20 flex-none rounded object-cover sm:h-[72px] sm:w-24" /><span className="flex-1 font-bold">{Number(m.numero)}. {m.titulo}<span className="etiqueta block font-normal">{m.duracion_min} min</span></span>{hecho && <Visto titulo="Completado" />}</a></li>;
         })}</ol>
         <p className="mt-8 text-grafito">Has entrado como {p.email}. <button className="min-h-[44px] underline" onClick={salir}>Salir</button></p>
       </div>

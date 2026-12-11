@@ -2,6 +2,8 @@
  *  salen de Stripe por lookup_key (ver scripts/generar.mjs). */
 export const MARCA = 'Alfabeta';
 export const SITE = 'https://alfabetizacionenia.com';
+/** Contenedor de Google Tag Manager. No se carga hasta que el visitante acepta (components/Cookies.astro). */
+export const GTM = 'GTM-PHSL83LX';
 export const CORREO = 'hola@alfabetizacionenia.com';
 
 /** Datos legales del titular (LSSI, art. 10). Vacío = pendiente: se ve en las páginas
@@ -12,8 +14,8 @@ export const TITULAR = {
   /** Opcionales. Si están vacíos no se enseñan. Foto real, cuadrada, en public/ (p. ej. '/carlos.jpg'). */
   foto: '',
   telefono: '',
-  nif: '',
-  domicilio: '',
+  nif: '25348949M',
+  domicilio: 'Calle Jorge Manrique, 20, Marbella (Málaga)',
 };
 
 export type PlanId = 'equipo' | 'empresa' | 'grande';

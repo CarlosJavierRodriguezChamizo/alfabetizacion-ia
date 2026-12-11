@@ -19,7 +19,7 @@ Constrúyelo por fases. Cada fase termina con `npm run verificar` en verde y un 
 | Pagos | **Stripe** Checkout + Customer Portal + webhooks | Cobro sin tocar tarjetas |
 | Correo | **Resend** (dominio verificado, región UE) | Transaccional y avisos |
 | PDF | `pdf-lib` en función serverless | Certificados y dossier |
-| Analítica | Vercel Web Analytics (sin cookies) + tabla `eventos` propia | Embudo medible sin banner de cookies para analítica |
+| Analítica | Vercel Web Analytics (sin cookies) + tabla `eventos` propia + Google Analytics 4 por Tag Manager, solo si el visitante acepta (`components/Cookies.astro`, Consent Mode v2) | El embudo se mide entero sin cookies; Google añade detalle de quien acepta |
 
 Principios: estático salvo lo imprescindible; ningún dato personal en el repositorio;
 toda cifra normativa con fuente oficial enlazada; accesible AA; LCP < 2 s en 4G.

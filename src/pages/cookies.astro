@@ -1,9 +1,19 @@
 ---
 import Legal from '../layouts/Legal.astro';
 ---
-<Legal titulo="Cookies | Alfabeta" h1="Cookies" descripcion="Alfabeta no usa cookies de publicidad ni de analítica. Qué guarda tu navegador cuando entras en el aula, para qué sirve y cómo puedes borrarlo.">
-  <p>No usamos cookies de publicidad ni de analítica. Por eso no ves un cartel pidiéndote permiso.</p>
-  <h2>Qué se guarda en tu navegador</h2>
-  <ul><li><strong>Al entrar en el aula</strong>, tu sesión, en el almacenamiento local. Sin ella tendrías que pedir un enlace en cada página. Se borra al pulsar «Salir».</li><li><strong>Al pagar</strong>, Stripe usa sus propias cookies en su pasarela, para el pago y contra el fraude.</li></ul>
-  <h2>Cómo medimos las visitas</h2><p>Con Vercel Web Analytics, que funciona sin cookies, y con un contador propio de pasos (por ejemplo, cuánta gente termina el diagnóstico) que no guarda quién eres.</p>
+<Legal titulo="Cookies | Alfabeta" h1="Cookies" descripcion="Qué guarda Alfabeta en tu navegador, para qué y cuánto tiempo. Las cookies de Google Analytics solo se usan si las aceptas, y puedes cambiar de idea.">
+  <p>Solo usamos cookies de analítica, y solo si las aceptas. No usamos cookies de publicidad.</p>
+  <p><button type="button" class="boton" data-cookies-abrir>Cambiar mi respuesta</button></p>
+  <h2>Solo si aceptas: Google Analytics</h2>
+  <p>Sirve para saber qué páginas se leen y desde dónde se llega a ellas. Se carga con Google Tag Manager y lo presta Google Ireland Limited. Mientras no aceptes, no se carga nada de Google.</p>
+  <table><thead><tr><th>Cookie</th><th>Para qué</th><th>Cuánto dura</th></tr></thead><tbody>
+    <tr><td><code>_ga</code></td><td>Distinguir un navegador de otro</td><td>Hasta 2 años</td></tr>
+    <tr><td><code>_ga_MV3G2SYDBV</code></td><td>Saber qué páginas van en la misma visita</td><td>Hasta 2 años</td></tr>
+  </tbody></table>
+  <p>Google puede tratar estos datos en Estados Unidos, con las garantías que prevé el RGPD. Lo explica en <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo usa la información de las webs que utilizan sus servicios</a>. Estas cookies no se usan en el aula ni en los certificados.</p>
+  <h2>Siempre: lo necesario para que la web funcione</h2>
+  <ul><li><strong>Tu respuesta sobre las cookies</strong>, en el almacenamiento local, durante 12 meses. Así no te preguntamos en cada página.</li><li><strong>Al entrar en el aula</strong>, tu sesión, en el almacenamiento local. Sin ella tendrías que pedir un enlace en cada página. Se borra al pulsar «Salir».</li><li><strong>Al pagar</strong>, Stripe usa sus propias cookies en su pasarela, para el pago y contra el fraude.</li></ul>
+  <h2>Cómo retirar el permiso</h2>
+  <p>Pulsa «Cambiar cookies», al pie de cualquier página, y elige «Rechazar». Borramos las de Google en ese momento. También puedes borrarlas desde los ajustes de tu navegador.</p>
+  <h2>Lo que medimos sin cookies</h2><p>Usamos Vercel Web Analytics, que funciona sin cookies, y un contador propio de pasos (por ejemplo, cuánta gente termina el diagnóstico) que no guarda quién eres.</p>
 </Legal>

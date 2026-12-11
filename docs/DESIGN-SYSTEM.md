@@ -133,10 +133,13 @@ Un componente nuevo se propone en un informe y se añade aquí antes de usarse.
 
 Tres tipos, y ninguno más:
 
-- **Ilustraciones** (`Ilustracion`): personas corrientes haciendo su trabajo, en tintas
-  planas, siempre con la carpeta amarilla en escena. Se generan con Magnific y la receta
+- **Ilustraciones** (`Ilustracion`): carteles de tinta plana con grano, en mostaza, tinta,
+  papel y un golpe de bermellón. Manos y objetos muy de cerca, haciendo una sola cosa.
+  **Nunca caras ni personajes**, ni sonrisas, plantas o tazas: el propietario descartó esa
+  línea por ñoña (11-12-2026). El bermellón y el mostaza son solo de las ilustraciones; en
+  la interfaz el color de acción sigue siendo el azul. Se generan con Magnific y la receta
   de `scripts/ilustraciones.json`: mismo modelo, misma semilla, mismo texto de estilo y
-  misma imagen de referencia. Cambia solo la escena. Los originales se pasan por
+  misma imagen de referencia. Cambian solo la escena y el fondo. Los originales se pasan por
   `scripts/comprimir-ilustraciones.mjs`. Sin texto, logos, escudos, robots ni cerebros. Se
   rechaza la que tenga manos mal resueltas, letras inventadas u otra paleta. Una
   ilustración nunca acompaña a un testimonio ni se presenta como cliente.

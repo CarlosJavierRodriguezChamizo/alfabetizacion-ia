@@ -19,7 +19,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
     <div><h1>Aprender a usar la IA en el puesto de cada uno</h1>
       <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
       <p class="mt-7" data-tarea-principal><a class="boton w-full sm:w-auto" href="#planes">Elegir plan para mi empresa</a></p></div>
-    <Ilustracion nombre="equipo" prioridad alt="Cuatro compañeros de una pequeña empresa, de edades y oficios distintos, siguen una explicación alrededor de un portátil" class="rounded-md" />
+    <Ilustracion nombre="equipo" prioridad alt="Cuatro manos de edades y oficios distintos señalan el mismo portátil sobre una mesa" class="rounded-md" />
   </section>
   <div class="border-y border-linea"><div class="hoja py-7"><h2 class="sr-only">En resumen</h2><dl class="grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-3">
       {[['Módulos', String(modulos.length)], ['Tiempo', `${String(HORAS_CURSO).replace('.', ',')} horas, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}

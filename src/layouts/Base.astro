@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Marca from '../components/Marca.astro';
+import Cookies from '../components/Cookies.astro';
 import { MARCA, SITE, CORREO, TITULAR } from '../consts';
 interface Props { titulo: string; descripcion: string; noindex?: boolean; jsonld?: object[]; imagen?: string; tipo?: string; aula?: boolean }
 const { titulo, descripcion, noindex = false, jsonld = [], imagen, tipo = 'website', aula = false } = Astro.props;
@@ -11,6 +12,8 @@ const grafo = [
   { '@type': 'WebSite', '@id': `${SITE}/#web`, url: SITE, name: MARCA, inLanguage: 'es-ES', publisher: { '@id': `${SITE}/#org` } },
   ...jsonld,
 ];
+// El aula y los certificados llevan datos de personas en la pantalla o en la dirección: ahí Google no entra.
+const medible = !aula && ruta !== '/certificado';
 const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'], ['/aula', 'Entrar']];
 ---
 <!doctype html>
@@ -23,7 +26,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content={tipo} /><meta property="og:title" content={titulo} /><meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content={MARCA} />
-    <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/compartir.jpg', SITE).href} /><meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/cartel/compartir.jpg', SITE).href} /><meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -35,6 +38,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
   </head>
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-blanco focus:p-3">Ir al contenido</a>
+    {medible && <Cookies />}
     <header class="cabecera border-b border-linea">
       <div class="hoja flex flex-wrap items-center justify-between gap-x-6 pb-0 pt-2 sm:py-2 lg:py-3">
         <a href={aula ? '/aula' : '/'} class="inline-flex min-h-[48px] items-center gap-2.5 !text-tinta no-underline"><Marca /></a>
@@ -53,7 +57,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
           <p class="mt-3">Formación en alfabetización en IA para pymes. Lo lleva {TITULAR.nombre}, {TITULAR.cargo.charAt(0).toLowerCase() + TITULAR.cargo.slice(1)}.</p>
           <p class="mt-3 text-[length:var(--t-xs)]">Las ilustraciones de esta web están generadas con IA.</p>
           <p class="mt-3"><a class="inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`mailto:${CORREO}`}>{CORREO}</a>{TITULAR.telefono && <a class="ml-5 inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`tel:${TITULAR.telefono.replace(/\s/g, '')}`}>{TITULAR.telefono}</a>}</p></div>
-        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}</ul>)}
+        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}{medible && col[0][0] === '/transparencia-ia' && <li><button type="button" data-cookies-abrir class="inline-flex min-h-[44px] items-center py-1.5 text-left leading-snug underline underline-offset-[3px]">Cambiar cookies</button></li>}</ul>)}
       </div>
     </footer>
     <script>

@@ -1,0 +1,19 @@
+---
+/** Aviso de cookies y Google Tag Manager con Consent Mode v2, en su modo básico: todo nace denegado y Google
+ *  no recibe nada hasta que el visitante acepta. Solo se pide permiso para analítica; las tres señales de
+ *  publicidad se quedan siempre en «denied». Rechazar y aceptar pesan lo mismo (guía de la AEPD).
+ *  Se reabre con cualquier [data-cookies-abrir]. La respuesta se guarda 12 meses. */
+import { GTM } from '../consts';
+---
+<section class="cookies" data-aviso-cookies data-gtm={GTM} aria-labelledby="cookies-titulo" tabindex="-1" hidden>
+  <p id="cookies-titulo" class="text-[length:var(--t-base)] font-bold">¿Aceptas cookies de analítica?</p>
+  <p class="mt-1">Con ellas, Google Analytics nos dice qué páginas se leen. Sin publicidad. Si rechazas, la web funciona igual. <a href="/cookies">Más detalles</a></p>
+  <div class="mt-3 grid grid-cols-2 gap-3">
+    <button type="button" class="boton boton--secundario" data-cookies="no">Rechazar</button>
+    <button type="button" class="boton boton--secundario" data-cookies="si">Aceptar</button>
+  </div>
+</section>
+<script>
+  import { iniciarCookies } from '../lib/cliente/cookies';
+  iniciarCookies(document.querySelector<HTMLElement>('[data-aviso-cookies]')!);
+</script>

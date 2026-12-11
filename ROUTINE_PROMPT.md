@@ -53,9 +53,10 @@ Guarda en `src/content/blog/[slug].mdx`.
 1. Si existe `public/blog/[slug].jpg`, úsala y no generes nada.
 2. Si no, genera UNA imagen con el conector de **Magnific** y la receta de
    `scripts/ilustraciones.json`: `mode`, `seed`, `resolution` y `references` tal cual,
-   `aspectRatio` 16:9 y el prompt `estilo` + ` Subject: ` + la escena del artículo en
-   inglés. La escena: una o dos personas corrientes de una pyme española haciendo algo
-   concreto del tema, con la carpeta amarilla a la vista. Si la referencia no está
+   `aspectRatio` 16:9 y el prompt `estilo` + ` Background: solid ` + uno de los `fondos`
+   (distinto del de la última portada) + `. Subject: ` + la escena del artículo en inglés.
+   La escena: una mano haciendo una sola cosa concreta del tema con un objeto corriente,
+   muy de cerca. Nunca caras ni personas enteras. Si la referencia no está
    disponible, genera sin ella y anótalo. Mírala antes de usarla: si hay letras, logos o
    manos mal resueltas, repite una vez; si sigue mal, publica sin portada.
 
