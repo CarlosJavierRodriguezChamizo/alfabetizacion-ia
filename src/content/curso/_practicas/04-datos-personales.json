@@ -1,0 +1,108 @@
+{
+ "general": [
+  {
+   "id": "sin-rastro",
+   "titulo": "Deja este correo sin rastro",
+   "minutos": 8,
+   "intro": "Ha llegado a una clínica. Es inventado. Quieres ayuda para contestarlo, así que antes hay que limpiarlo.",
+   "material": "Hola, soy Andrés Molina, del 3.º B de la calle Olmo 14. Mi hijo Leo, de 6 años, tiene alergia al látex y el martes le atendisteis con guantes de látex. He llamado tres veces al 612 000 111. Quiero hablar con la doctora Sanz.",
+   "pasos": [
+    {
+     "tipo": "casillas",
+     "id": "quitar",
+     "pregunta": "¿Qué identifica a alguien? Marca todo lo que veas",
+     "opciones": [
+      "Andrés Molina",
+      "3.º B de la calle Olmo 14",
+      "Leo, de 6 años",
+      "El teléfono",
+      "La doctora Sanz",
+      "Que ha llamado tres veces"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "salud",
+     "pregunta": "¿Qué haces con la alergia al látex?",
+     "opciones": [
+      "La dejo: hace falta para contestar",
+      "La cambio por «no se siguió una indicación de la ficha»",
+      "Dejo la alergia y quito el nombre del niño"
+     ],
+     "correcta": 1,
+     "porque": "Es un dato de salud, y de un menor. Para redactar la disculpa no hace falta."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "martes",
+     "pregunta": "¿Y con «el martes»?",
+     "opciones": [
+      "Lo cambio por «hace unos días»",
+      "Lo dejo, es solo un día"
+     ],
+     "correcta": 0,
+     "porque": "Junto con lo demás ayuda a saber quién es. Y para la respuesta da igual el día."
+    },
+    {
+     "tipo": "texto",
+     "id": "peticion",
+     "pregunta": "Escribe la petición, en tres líneas",
+     "ayuda": "Dónde trabajas, qué ha pasado y qué quieres decir. Sin nada de lo que has marcado."
+    }
+   ],
+   "solucion": "**Los datos de personas.** El nombre, la dirección, el nombre y la edad del niño, el teléfono y la doctora. Que ha llamado tres veces no identifica a nadie, y ayuda a acertar con el tono.\n\n**Una petición limpia:** «Trabajo en una clínica. Una familia se queja de que no seguimos una indicación que constaba en la ficha, y ha llamado varias veces sin respuesta. Escribe un correo breve: pide disculpas, di que una persona del equipo médico llamará hoy y no des explicaciones clínicas.»\n\nEl nombre y los detalles los pones tú al final, en tu correo. Y si después de limpiarlo todavía dudas, contéstalo sin IA."
+  },
+  {
+   "id": "historial",
+   "titulo": "Revisa tu historial",
+   "minutos": 7,
+   "intro": "Abre el historial de la herramienta que uses y repasa las últimas diez conversaciones. No copies aquí nada de lo que encuentres.",
+   "pasos": [
+    {
+     "tipo": "casillas",
+     "id": "encontrado",
+     "pregunta": "¿Qué has encontrado?",
+     "opciones": [
+      "Nombres, teléfonos o direcciones",
+      "Datos de salud o de otro tipo protegido",
+      "Contraseñas o números de cuenta",
+      "Documentos de un cliente",
+      "Nada de esto",
+      "No uso ningún asistente"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "ajustes",
+     "pregunta": "Busca en los ajustes: ¿se usan tus conversaciones para entrenar el sistema?",
+     "opciones": [
+      "Sí, y lo he desactivado",
+      "Sí, y no sé si puedo cambiarlo",
+      "No",
+      "No lo encuentro",
+      "No uso ningún asistente"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "primero",
+     "pregunta": "Encuentras el informe de un cliente que pegaste hace dos meses. ¿Qué haces primero?",
+     "opciones": [
+      "Borrarlo y no decir nada",
+      "Avisar hoy a la persona responsable",
+      "Pedirle al chat que lo olvide"
+     ],
+     "correcta": 1,
+     "porque": "Hay que avisar el mismo día. Quien responde de los datos tiene que saber qué eran y de quién antes de decidir nada."
+    },
+    {
+     "tipo": "texto",
+     "id": "avisar",
+     "pregunta": "¿A quién avisarías en tu empresa?",
+     "ayuda": "Escribe su puesto, no su nombre. Si no lo sabes, apúntalo como pregunta para mañana."
+    }
+   ],
+   "solucion": "**El orden importa.** Avisa, apunta qué datos eran, de quién, en qué herramienta y a qué hora, y después borra la conversación. Revisa también la memoria de la herramienta, si tiene: pedirle al chat que lo olvide no es borrarlo.\n\n- **Si has encontrado algo,** avisa hoy aunque haya pasado tiempo. Le pasa a gente cuidadosa.\n- **Si no encuentras el ajuste de entrenamiento,** pregunta a quien lleva las herramientas en tu empresa.\n- **Si no había nada,** repite el repaso dentro de unos meses. Son cinco minutos."
+  }
+ ]
+}

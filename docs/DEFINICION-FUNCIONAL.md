@@ -82,9 +82,8 @@ Cada página marca su tarea principal con `data-tarea-principal` (lo revisa
 Módulos en orden. Cada uno tiene tres partes: **Mira** (3-4 vídeos cortos: idea,
 demostración, error típico y un caso del puesto), **Lee** (el texto, para consultar) y
 **Practica** (2 prácticas por pasos que se guardan solas; la solución comentada llega al
-enviarlas). El módulo se termina con las prácticas enviadas. Hoy solo el módulo 2 sigue
-este molde; el resto conserva lectura y práctica dentro del texto hasta que se rehaga
-(`docs/PLAN-CURSO.md`). Su empresa ve el avance, nunca lo que escribe. `/aula/biblioteca`:
+enviarlas). El módulo se termina con las prácticas enviadas. Los ocho módulos siguen este
+molde; solo el 2 cambia según el puesto. Su empresa ve el avance, nunca lo que escribe. `/aula/biblioteca`:
 peticiones listas para copiar, por puesto. Progreso guardado por módulo. Al terminar, evaluación. Aprobado → certificado.
 
 ### 2.4 Certificado

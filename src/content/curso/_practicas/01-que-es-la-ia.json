@@ -1,0 +1,97 @@
+{
+ "general": [
+  {
+   "id": "pillarla",
+   "titulo": "Pillarla en un error",
+   "minutos": 8,
+   "intro": "Primero, con una respuesta que hemos escrito nosotros y que lleva un fallo puesto a propósito. Después, con las de tu asistente.",
+   "material": "Una factura con fecha 15 de enero de 2027 y pago a 60 días vence el 15 de marzo de 2027. Enero tiene 31 días y febrero, 28.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "fallo",
+     "pregunta": "La respuesta del recuadro tiene un fallo. ¿Dónde está?",
+     "ayuda": "Cuenta los días con un calendario.",
+     "opciones": [
+      "En los días de febrero: en 2027 tiene 29",
+      "En el vencimiento: 60 días no son dos meses",
+      "No tiene ningún fallo"
+     ],
+     "correcta": 1,
+     "porque": "Del 15 al 31 de enero van 16 días. Con los 28 de febrero, 44. Faltan 16: vence el 16 de marzo."
+    },
+    {
+     "tipo": "texto",
+     "id": "preguntas",
+     "pregunta": "Escribe tres preguntas de tu oficio que sepas contestar de memoria",
+     "ayuda": "Que una lleve una cifra o una fecha. Sin nombres de clientes ni de compañeros."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "resultado",
+     "pregunta": "Házselas a tu asistente. ¿Cómo ha salido?",
+     "opciones": [
+      "Las tres están bien",
+      "Alguna tiene un error",
+      "Alguna suena bien, pero no sabría confirmarla",
+      "No lo he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "dudoso",
+     "pregunta": "¿Qué dato no firmarías sin comprobarlo, y dónde lo mirarías?",
+     "ayuda": "Si no tienes asistente, contesta con el ejemplo del recuadro."
+    }
+   ],
+   "solucion": "**Lo que conviene mirar.** El error de la factura está en la parte más segura de la respuesta: una fecha exacta. Los días de enero y de febrero son correctos, y eso da confianza en el resto.\n\n- **Si te ha fallado alguna,** ya sabes en qué tipo de dato fijarte en tu oficio.\n- **Si las tres están bien,** no significa que la cuarta lo esté. Pídele de dónde saca el dato y abre la fuente.\n- **Si no sabrías confirmarla,** es el caso más delicado. Con algo que conoces, el error se ve. Con lo que no conoces, hay que ir a mirarlo."
+  },
+  {
+   "id": "mi-mesa",
+   "titulo": "La IA que ya tienes en la mesa",
+   "minutos": 7,
+   "intro": "Haz la lista de los programas que abriste ayer. Se queda guardada aquí: la volverás a usar en el módulo 6.",
+   "pasos": [
+    {
+     "tipo": "texto",
+     "id": "programas",
+     "pregunta": "Tus programas, y qué hace solo cada uno",
+     "ayuda": "Uno por línea. Por ejemplo: «Correo: aparta los mensajes basura». Si no hace nada solo, ponlo también."
+    },
+    {
+     "tipo": "casillas",
+     "id": "solo",
+     "pregunta": "¿Qué cosas hace alguno sin que se lo pidas?",
+     "opciones": [
+      "Sugerir",
+      "Ordenar",
+      "Rellenar",
+      "Puntuar",
+      "Avisar",
+      "Ninguna, que yo sepa"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "personas",
+     "pregunta": "¿Alguno afecta a una persona, como un cliente o alguien que busca trabajo?",
+     "ayuda": "Di cuál y cómo. Si no hay ninguno, escribe «ninguno»."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "vigilar",
+     "pregunta": "De estos cuatro, ¿cuál mirarías con más cuidado?",
+     "opciones": [
+      "El que aparta el correo basura",
+      "El que ordena los productos de la web",
+      "El que ordena los currículos",
+      "El que rellena los campos de una factura"
+     ],
+     "correcta": 2,
+     "porque": "Los demás cuestan tiempo o dinero si fallan. Este puede dejar fuera a una persona, y nadie se entera."
+    }
+   ],
+   "solucion": "**Una lista parecida a la tuya,** de una tienda inventada:\n\n| Programa | Qué hace solo | ¿Afecta a alguien? |\n|---|---|---|\n| Correo | Aparta la basura | Poco |\n| Facturas | Lee el papel y rellena | A un proveedor, si paga mal |\n| Portal de empleo | Ordena currículos | Sí, mucho |\n\nQue un programa haga algo solo no demuestra que lleve IA. Para esta lista da igual: lo que importa es saber dónde se decide algo sin que nadie lo mire. Si dudas con alguno, pregunta a quien lleva los programas en tu empresa."
+  }
+ ]
+}

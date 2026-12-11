@@ -3,7 +3,7 @@
 Decidido por el propietario el 11-12-2026. Manda sobre el temario de `DEFINICION-FUNCIONAL.md` (sección 5)
 en lo que se contradigan.
 
-## Punto de partida (medido el 11-12-2026)
+## Punto de partida (medido el 11-12-2026, antes de rehacerlo)
 - Cada módulo dice 25 minutos (el 5, 20): unos 4 son lectura y entre 14 y 18, ejercicios que nadie guía ni corrige.
 - Leído entero, el curso son unos 30 minutos. Con los ejercicios hechos y el examen, unas 3 horas.
 - Con un clic en «marcar como hecho» se pasa de módulo sin haber practicado.
@@ -67,7 +67,7 @@ industria, clínicas y servicios.
 - Los precios no cambian (190, 490 y 990 €). Se revisan con las 10 primeras ventas.
 
 ## Orden de trabajo
-1. **Módulo 2 completo** (vídeos, prácticas guiadas y peticiones del puesto), para que el propietario lo apruebe.
-2. Los otros siete módulos con ese molde.
+1. ✔ Módulo 2 completo (vídeos, prácticas guiadas y peticiones del puesto). Vídeos aprobados por el propietario el 11-12-2026.
+2. ✔ Los otros siete módulos con ese molde (11-12-2026): 28 vídeos y 14 prácticas.
 3. Biblioteca entera y kit de gerencia.
 4. Comprobar los minutos reales y ponerlo en `/curso`, `/precios` y el certificado.

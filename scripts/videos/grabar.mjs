@@ -7,22 +7,30 @@ import { execFileSync, spawn } from 'node:child_process';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { micromark } from 'micromark';
+import { gfmTable, gfmTableHtml } from 'micromark-extension-gfm-table';
 import { alinear } from './alinear.mjs';
 const nombre = process.argv[2], raiz = new URL('../../', import.meta.url).pathname, base = 'http://localhost:4417';
-const { tramos, locucion, portada, despedida } = await import(`./${nombre}.mjs`);
+// Los módulos 1 y 3-8 tienen sus cuatro vídeos en un archivo: modulo-3.mjs exporta { idea, demo, error, caso }
+const [, num, parte] = nombre.match(/^modulo-(\d)-([a-z-]+)$/), ENSAYO = process.argv.includes('--ensayo');
+const { tramos, locucion = `largos/${nombre}.mp3`, portada, despedida, leido = [] } = num === '2' ? await import(`./${nombre}.mjs`) : (await import(`./modulo-${num}.mjs`)).default[parte];
 const respuestas = JSON.parse(await readFile(new URL('./respuestas.json', import.meta.url), 'utf8'));
-if (locucion) {
+if (ENSAYO) {
+  // Sin voz: ejecuta cada paso y guarda una foto por tramo, para ver las pantallas antes de gastar créditos
+  tramos.forEach((t) => { const trozos = t.texto.match(/[^.?!…]+[.?!…»]+/g).flatMap((f) => f.trim().split(/(?<=[,:;])\s/)); let u = -1;
+    t.frase = (q) => { const n = trozos.findIndex((x) => x.includes(q)); if (n < 0) throw new Error(`«${q}» no está entera en un trozo: ${trozos.join(' | ')}`); if (n < u) throw new Error(`«${q}» suena antes que el paso anterior`); u = n; return 0; }; });
+} else if (!tramos[0].audio) {
   const r = alinear(`${raiz}videos/audio/${locucion}`, tramos.map((t) => t.texto));
   if (r.raros.length) console.warn('⚠ ritmo raro, revisa el corte:', r.raros);
   // Lo que se escribe como suena y se lee de otra forma
-  tramos.forEach((t, i) => Object.assign(t, r.tramos[i], { subs: r.tramos[i].subs.map(([s, x]) => [s, x.replace('columna be', 'columna B').replace('columna ce', 'columna C')]) }));
+  tramos.forEach((t, i) => Object.assign(t, r.tramos[i], { subs: r.tramos[i].subs.map(([s, x]) => [s, x.replace('columna be', 'columna B').replace('columna ce', 'columna C')].map((y, j) => (j ? leido.reduce((z, [a, b]) => z.replace(a, b), y) : y))) }));
 }
-const original = (i) => (locucion ? ['-ss', String(tramos[i].ini), '-t', String(tramos[i].fin - tramos[i].ini), '-i', `${raiz}videos/audio/${locucion}`] : ['-i', `${raiz}videos/audio/${tramos[i].audio}`]);
+const original = (i) => (!tramos[0].audio ? ['-ss', String(tramos[i].ini), '-t', String(tramos[i].fin - tramos[i].ini), '-i', `${raiz}videos/audio/${locucion}`] : ['-i', `${raiz}videos/audio/${tramos[i].audio}`]);
 const tmp = `${raiz}videos/.tmp`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
 // Ritmo: la voz va algo más lenta que la original y entre frases hay siempre una pausa completa
 const VELOCIDAD = 0.92, PAUSA = 0.8, ENTRE_TRAMOS = 1, HZ = 48000;
 const audio = (i) => `${tmp}/voz-${i}.wav`;
 const ritmos = tramos.map(({ pausas = [] }, i) => {
+  if (ENSAYO) return { d: 0, ruido: 0, a: () => 0 };
   const crudo = execFileSync('ffmpeg', ['-v', 'error', ...original(i), '-af', `atempo=${VELOCIDAD}`, '-ac', '1', '-ar', String(HZ), '-f', 's16le', '-'], { maxBuffer: 1e9 });
   const x = new Int16Array(crudo.buffer, crudo.byteOffset, crudo.length >> 1), v = HZ / 100, trozos = [], cortes = []; let desde = 0;
   for (const [a, b] of pausas) {
@@ -43,19 +51,19 @@ let nav;
 try {
   nav = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
   const ctx = await nav.newContext({ viewport: { width: 1920, height: 1080 }, locale: 'es-ES' });
-  await ctx.route('**/_hoja/**', async (r) => r.fulfill(r.request().url().endsWith('.css') ? { contentType: 'text/css', path: `${raiz}src/styles/tokens.css` } : { contentType: 'text/html', path: `${raiz}scripts/videos/hoja.html` }));
+  await ctx.route('**/_hoja/**', async (r) => r.fulfill(r.request().url().endsWith('.jpg') ? { contentType: 'image/jpeg', path: `${raiz}scripts/videos/imagenes/${r.request().url().split('/').pop()}` } : r.request().url().endsWith('.css') ? { contentType: 'text/css', path: `${raiz}src/styles/tokens.css` } : { contentType: 'text/html', path: `${raiz}scripts/videos/hoja.html` }));
   const a = await ctx.newPage(), h = await ctx.newPage();
   const enlace = (await (await fetch(`${base}/_correos`)).text()).match(/http:\/\/localhost:4417\/aula\/entrar#\S+/)[0];
   await a.goto(enlace); await a.getByRole('button', { name: 'Entrar en el aula' }).click(); await a.waitForURL(`${base}/aula`);
   // Letra más grande y un puntero visible: el navegador sin ventana no pinta el suyo
   await a.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = 1.6; const p = document.createElement('div'); p.id = 'puntero'; p.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#14213A" stroke="#fff" stroke-width="1.6"/></svg>'; p.style.cssText = 'position:fixed;left:0;top:0;z-index:99;pointer-events:none;transform:translate(600px,420px);transition:transform .9s cubic-bezier(.3,.1,.2,1)'; document.documentElement.append(p); }));
-  await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); await h.goto(`${base}/_hoja/`); await h.evaluate(() => document.fonts.ready);
+  await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); await h.goto(`${base}/_hoja/`); await h.evaluate((n) => window.modulo(n), num); await h.evaluate(() => document.fonts.ready);
   await Promise.all([a, h].map((p) => p.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })))));
 
   const fotos = []; let n = 0, activa, parar = false;
   const bucle = (async () => { while (!parar) { if (!activa) { await pausa(5); continue; } const t = Date.now(), b = await activa.screenshot({ type: 'jpeg', quality: 95, timeout: 800 }).catch(() => null); if (b) { const f = `${tmp}/${String(n++).padStart(5, '0')}.jpg`; await writeFile(f, b); fotos.push([t, f]); } await pausa(1); } })();
   const enHoja = (f) => (...x) => { activa = h; return h.evaluate(([f, x]) => window[f](...x), [f, x]); };
-  const hoja = Object.fromEntries(['ver', 'escribir', 'limpiar', 'responder', 'marcar', 'partes', 'textos', 'senalar', 'bajar', 'subrayar', 'cambiar', 'clase', 'filas', 'fila', 'celda', 'regla'].map((f) => [f, enHoja(f)]));
+  const hoja = Object.fromEntries(['ver', 'escribir', 'limpiar', 'responder', 'marcar', 'partes', 'textos', 'senalar', 'bajar', 'subrayar', 'cambiar', 'clase', 'filas', 'fila', 'celda', 'regla', 'tabla', 'todas', 'docu', 'anade', 'marca', 'cambia', 'rellena', 'lista', 'paso', 'pie'].map((f) => [f, enHoja(f)]));
   const aula = {
     abrir: async () => { await a.bringToFront(); activa = a; },
     pulsar: async (t) => { const e = a.getByRole('link', { name: t }); await e.evaluate((x) => { const r = x.getBoundingClientRect(), z = 1.6; document.querySelector('#puntero').style.transform = `translate(${(r.left + 260) / z}px,${(r.top + r.height / 2) / z}px)`; }); await pausa(950); activa = null; await e.click(); await a.locator('.prosa h2').first().waitFor(); activa = a; },
@@ -66,10 +74,12 @@ try {
   for (const [i, t] of tramos.entries()) {
     const { d, a: alRitmo, ruido } = ritmos[i], ini = Date.now(); marcas.push({ ini, d });
     const hasta = (s) => pausa(Math.max(0, ini + s * 1000 - Date.now()));
-    await t.hacer({ hoja: { ...hoja, escribir: (x, ms, nueva) => hoja.escribir(x, ms / VELOCIDAD, nueva), contestar: (id, tipo) => hoja.responder(micromark(respuestas[id]), tipo), ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: (s) => hasta(alRitmo(s)), frase: (x, mas = 0) => hasta(alRitmo(t.frase(x) + mas)) }); await hasta(d + (i === tramos.length - 1 ? 2 : ENTRE_TRAMOS));
+    await t.hacer({ hoja: { ...hoja, escribir: (x, ms, nueva) => hoja.escribir(x, ENSAYO ? 1 : (ms ?? x.length * 42) / VELOCIDAD, nueva), imagen: (f) => hoja.responder(`<img src="/_hoja/${f}" alt="">`, 'si'), contestar: (id, tipo) => hoja.responder(micromark(respuestas[id], { extensions: [gfmTable()], htmlExtensions: [gfmTableHtml()] }), tipo), ver: async (x) => { await h.bringToFront(); await hoja.ver(x); } }, aula, espera: (s) => hasta(alRitmo(s)), frase: (x, mas = 0) => hasta(alRitmo(t.frase(x) + mas)) }); if (ENSAYO) { await pausa(1500); await mkdir(`${raiz}videos/ensayo`, { recursive: true }); await h.screenshot({ path: `${raiz}videos/ensayo/${nombre}-${String(i + 1).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); continue; }
+    await hasta(d + (i === tramos.length - 1 ? 2 : ENTRE_TRAMOS));
     console.log(`tramo ${i + 1}: ${d.toFixed(1)} s (nivel en los cortes: ${ruido.toFixed(0)} de 32768)`);
   }
   const fin = Date.now(); parar = true; await bucle;
+  if (ENSAYO) { console.log(`✓ ${nombre}: ${tramos.length} tramos, ${tramos.reduce((n, t) => n + t.texto.length, 0)} letras`); process.exitCode = 0; throw null; }
   const t0 = marcas[0].ini; while (fotos.length > 1 && fotos[1][0] <= t0) fotos.shift();
   await writeFile(`${tmp}/lista.txt`, fotos.map(([t, f], i) => `file '${f}'\nduration ${(((fotos[i + 1]?.[0] ?? fin) - (i ? t : t0)) / 1000).toFixed(3)}`).join('\n') + `\nfile '${fotos.at(-1)[1]}'\n`);
   // Una captura colgada deja la imagen congelada mientras la voz sigue: mejor no dar el vídeo por bueno
@@ -82,4 +92,4 @@ try {
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', `${tmp}/lista.txt`, '-i', vtt, ...audios, '-filter_complex', `${mezcla};${marcas.map((_, i) => `[a${i}]`).join('')}amix=inputs=${marcas.length}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5,aresample=48000,apad[a];[0:v]fps=30,format=yuv420p[v]`,
     '-map', '[v]', '-map', '[a]', '-map', '1:s', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '128k', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=spa', '-t', String((fin - t0) / 1000), '-movflags', '+faststart', `${raiz}videos/${nombre}.mp4`]);
   console.log(`${fotos.length} fotogramas (${(fotos.length / ((fin - t0) / 1000)).toFixed(1)} por segundo) → videos/${nombre}.mp4`);
-} finally { await nav?.close(); srv.kill(); await rm(tmp, { recursive: true, force: true }); }
+} catch (e) { if (e) throw e; } finally { await nav?.close(); srv.kill(); await rm(tmp, { recursive: true, force: true }); }

@@ -1,0 +1,109 @@
+{
+ "general": [
+  {
+   "id": "mensaje",
+   "titulo": "Lee este mensaje",
+   "minutos": 8,
+   "intro": "Es inventado, pero se parece mucho a los de verdad. Léelo despacio, como si te hubiera llegado a ti.",
+   "material": "Buenos días, soy Javier. Estoy entrando en una reunión con los abogados y no puedo hablar. Necesito que hagas antes de las 12:00 una transferencia de 8.450 € a este proveedor, te paso la cuenta. Es por la compra de la nave, todavía no lo sabe nadie del equipo, así que discreción. Confírmame por aquí cuando esté. Gracias, te debo una.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "secreto",
+     "pregunta": "¿Qué frase pide secreto?",
+     "opciones": [
+      "«Estoy entrando en una reunión con los abogados»",
+      "«Todavía no lo sabe nadie del equipo, así que discreción»",
+      "«Gracias, te debo una»"
+     ],
+     "correcta": 1,
+     "porque": "Te deja a solas con la decisión. Las otras dos dan autoridad y buen trato."
+    },
+    {
+     "tipo": "casillas",
+     "id": "frenos",
+     "pregunta": "Hay dos frases puestas para que no compruebes. Márcalas",
+     "opciones": [
+      "«No puedo hablar»",
+      "«Es por la compra de la nave»",
+      "«Confírmame por aquí cuando esté»",
+      "«Te paso la cuenta»"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "hacer",
+     "pregunta": "¿Qué haces primero?",
+     "opciones": [
+      "Contestar al mensaje para preguntar si es verdad",
+      "Llamar a Javier, al número que ya tenía guardado",
+      "Hacer la transferencia y avisar después"
+     ],
+     "correcta": 1,
+     "porque": "Si contestas al mensaje, te responde quien lo ha escrito. Hay que salir por otro camino."
+    },
+    {
+     "tipo": "texto",
+     "id": "plan",
+     "pregunta": "¿Y si no te coge el teléfono? Escribe qué harías hasta las 12:00"
+    }
+   ],
+   "solucion": "**Los tres ingredientes.** Autoridad: «soy Javier» y «los abogados». Prisa: «antes de las 12:00». Secreto: «discreción».\n\n**Las dos frases que frenan** son «no puedo hablar», para que no llames, y «confírmame por aquí», para que no salgas del mensaje.\n\n**Si no contesta, no se paga.** Insistes en su número de siempre, se lo cuentas a otra persona de la empresa aunque el mensaje pida discreción, y esperas. Si a las 12:00 no has podido comprobarlo, tampoco se paga: un pago que no puede esperar casi siempre es un engaño."
+  },
+  {
+   "id": "ficha",
+   "titulo": "Tu ficha de emergencia",
+   "minutos": 7,
+   "intro": "Prepárala hoy, con calma. Escríbela en un papel y déjala a mano: si un día la necesitas, puede que no tengas el ordenador.",
+   "pasos": [
+    {
+     "tipo": "texto",
+     "id": "banco",
+     "pregunta": "¿De dónde sacas el teléfono del banco?",
+     "ayuda": "De su contrato o de su web oficial, nunca de un mensaje. Apunta el número en el papel."
+    },
+    {
+     "tipo": "texto",
+     "id": "responsable",
+     "pregunta": "¿A quién avisas en tu empresa?",
+     "ayuda": "Aquí, su puesto. El nombre y el teléfono, en el papel."
+    },
+    {
+     "tipo": "casillas",
+     "id": "papel",
+     "pregunta": "Marca lo que ya está en el papel",
+     "opciones": [
+      "El teléfono del banco",
+      "La persona responsable y su teléfono",
+      "El 017, la línea de ayuda en ciberseguridad",
+      "La frase «compruebo por otro canal»"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "dos-pasos",
+     "pregunta": "Mira tu correo del trabajo: ¿tiene activada la verificación en dos pasos?",
+     "opciones": [
+      "Sí",
+      "La acabo de activar",
+      "No, y la voy a pedir",
+      "No sé mirarlo, y lo voy a preguntar"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "orden",
+     "pregunta": "Has hecho una transferencia y era un engaño. ¿A quién llamas primero?",
+     "opciones": [
+      "A la policía",
+      "Al banco",
+      "Al 017"
+     ],
+     "correcta": 1,
+     "porque": "A veces se puede parar la transferencia, y cada minuto cuenta. Después, todo lo demás."
+    }
+   ],
+   "solucion": "**Tu papel debería llevar cinco líneas:**\n\n1. Banco: el número del contrato o de su web.\n2. Persona responsable: nombre y teléfono.\n3. Contraseña: cambiarla y mirar las reglas de reenvío del correo.\n4. Pruebas: no borrar nada.\n5. Policía para la denuncia, y 017 para pedir ayuda.\n\nSi te falta alguna, complétala ahora. Y si en tu empresa no existe la regla de llamar antes de aceptar un cambio de cuenta, propónla."
+  }
+ ]
+}

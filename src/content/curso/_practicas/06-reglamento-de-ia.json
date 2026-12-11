@@ -1,0 +1,121 @@
+{
+ "general": [
+  {
+   "id": "cajones",
+   "titulo": "¿En qué cajón va?",
+   "minutos": 8,
+   "intro": "Coloca cada uso en su cajón. Recuerda que cuenta para qué se usa, no qué herramienta es.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Una clínica redacta con IA los recordatorios de cita.",
+     "opciones": [
+      "Prohibido",
+      "Alto riesgo",
+      "Avisar",
+      "Sin obligaciones especiales"
+     ],
+     "correcta": 3,
+     "porque": "Es redactar. Pero si hay datos de pacientes, la protección de datos se aplica igual."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Un supermercado quiere medir con cámaras si el personal de caja sonríe.",
+     "opciones": [
+      "Prohibido",
+      "Alto riesgo",
+      "Avisar",
+      "Sin obligaciones especiales"
+     ],
+     "correcta": 0,
+     "porque": "Deduce emociones en el trabajo, y no es por motivos médicos ni de seguridad."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Una empresa filtra candidaturas con un programa que las puntúa.",
+     "opciones": [
+      "Prohibido",
+      "Alto riesgo",
+      "Avisar",
+      "Sin obligaciones especiales"
+     ],
+     "correcta": 1,
+     "porque": "Es el ejemplo de la Comisión Europea. Se puede, con muchas condiciones."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Una inmobiliaria publica un vídeo generado en el que parece que una persona real recomienda un piso.",
+     "opciones": [
+      "Prohibido",
+      "Alto riesgo",
+      "Avisar",
+      "Sin obligaciones especiales"
+     ],
+     "correcta": 2,
+     "porque": "Puede pasar por auténtico. Y antes hace falta el permiso de esa persona."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Un taller resume con IA los manuales de sus máquinas.",
+     "opciones": [
+      "Prohibido",
+      "Alto riesgo",
+      "Avisar",
+      "Sin obligaciones especiales"
+     ],
+     "correcta": 3,
+     "porque": "No afecta a nadie. Solo hay que comprobar el resumen con el manual, y mirar si la licencia permite subirlo."
+    }
+   ],
+   "solucion": "**Cómo se decide.** Pregúntate a quién afecta el resultado. Si afecta a un trabajo, piensa en alto riesgo. Si deduce emociones del equipo, párate. Si alguien puede creer que es real o que habla con una persona, avisa.\n\nY si dudas entre dos cajones, piensa en el más serio y pregunta. «Sin obligaciones especiales» se refiere solo a esta ley: los datos personales y los derechos de autor siguen contando."
+  },
+  {
+   "id": "mi-lista",
+   "titulo": "Repasa tu lista",
+   "minutos": 7,
+   "intro": "Recupera la lista de programas que hiciste en el módulo 1. Sigue guardada en su práctica.",
+   "pasos": [
+    {
+     "tipo": "texto",
+     "id": "cajones",
+     "pregunta": "Al lado de cada programa con IA, escribe el cajón que le toca",
+     "ayuda": "Uno por línea. Por ejemplo: «Correo, filtro de basura: sin obligaciones especiales»."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "personas",
+     "pregunta": "¿Alguno sirve para contratar, evaluar o repartir el trabajo?",
+     "opciones": [
+      "Sí",
+      "No",
+      "No lo sé"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "animo",
+     "pregunta": "Tu programa de videollamadas estrena una función que mide el ánimo del equipo. ¿Qué haces?",
+     "opciones": [
+      "La pruebo, a ver qué sale",
+      "No la uso y aviso",
+      "La uso solo con quien esté de acuerdo"
+     ],
+     "correcta": 1,
+     "porque": "Deducir emociones en el trabajo está prohibido, salvo por motivos médicos o de seguridad. Que alguien acepte no lo cambia."
+    },
+    {
+     "tipo": "texto",
+     "id": "contar",
+     "pregunta": "¿Qué le contarías a quien lleva este tema en tu empresa?",
+     "ayuda": "Una o dos líneas. Si no hay nada que contar, escribe «nada»."
+    }
+   ],
+   "solucion": "**Lo normal en una empresa pequeña** es que casi todo caiga en «sin obligaciones especiales», y que haya uno o dos programas para mirar despacio: el portal de empleo, el que reparte turnos o el chat de la web.\n\nSi has contestado «no lo sé», ya tienes algo útil que preguntar. Comparte tu lista con quien lleva este tema: sirve para completar el inventario de herramientas del dossier de tu empresa."
+  }
+ ]
+}

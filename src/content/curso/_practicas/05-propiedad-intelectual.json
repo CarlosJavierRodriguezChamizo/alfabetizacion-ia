@@ -1,0 +1,131 @@
+{
+ "general": [
+  {
+   "id": "se-puede",
+   "titulo": "¿Se puede o no?",
+   "minutos": 6,
+   "intro": "Cinco casos de una semana cualquiera. Al enviar verás qué diríamos nosotros en cada uno.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "Subir el manual de un proveedor para que te lo resuma.",
+     "opciones": [
+      "Sí",
+      "No",
+      "Depende"
+     ],
+     "correcta": 2,
+     "porque": "De su licencia y de si es confidencial. Que lo tengas no significa que puedas subirlo a otro servicio."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Usar en tu web una imagen generada de un bodegón.",
+     "opciones": [
+      "Sí",
+      "No",
+      "Depende"
+     ],
+     "correcta": 0,
+     "porque": "Siempre que las condiciones de la herramienta permitan el uso comercial."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Publicar un vídeo con la voz imitada de un locutor conocido, sin preguntarle.",
+     "opciones": [
+      "Sí",
+      "No",
+      "Depende"
+     ],
+     "correcta": 1,
+     "porque": "Hace falta su permiso. Y con permiso, también hay que avisar de que es artificial."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Entregar a un cliente un texto hecho con IA cuando el contrato dice «original».",
+     "opciones": [
+      "Sí",
+      "No",
+      "Depende"
+     ],
+     "correcta": 2,
+     "porque": "De lo que entienda el cliente por original. Háblalo con él antes de entregarlo, no después."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Generar la foto de tu local «un poco más grande» para el anuncio.",
+     "opciones": [
+      "Sí",
+      "No",
+      "Depende"
+     ],
+     "correcta": 1,
+     "porque": "Es engañar a quien lo ve. Haz una foto del local que tienes."
+    }
+   ],
+   "solucion": "**Las tres preguntas que los resuelven.** ¿Es mío, o tengo permiso? ¿Engaña a quien lo ve? ¿Puede pasar por real?\n\nEl caso 1 y el 4 no se deciden con una norma general. Se deciden leyendo la licencia o el contrato. Cuando la respuesta sea «depende», apunta de qué, y pregúntalo antes de usarlo."
+  },
+  {
+   "id": "describir",
+   "titulo": "Describir sin copiar",
+   "minutos": 5,
+   "intro": "Piensa en un cartel o una publicación que te guste. Descríbelo sin nombrar a quien lo hizo. Esa descripción es tu petición.",
+   "pasos": [
+    {
+     "tipo": "peticion",
+     "id": "peticion",
+     "pregunta": "Describe lo que quieres ver",
+     "ayuda": "Escribe cada parte y cópiala entera al final.",
+     "partes": [
+      {
+       "id": "que",
+       "titulo": "Qué es",
+       "ayuda": "El encargo, en una línea.",
+       "ejemplo": "Cartel para una floristería de barrio"
+      },
+      {
+       "id": "colores",
+       "titulo": "Colores",
+       "ayuda": "Dos o tres.",
+       "ejemplo": "Verde oscuro y crema"
+      },
+      {
+       "id": "formas",
+       "titulo": "Formas",
+       "ayuda": "Cómo están hechas.",
+       "ejemplo": "Planas, con los bordes algo irregulares"
+      },
+      {
+       "id": "composicion",
+       "titulo": "Composición y ambiente",
+       "ayuda": "Qué va dónde y qué sensación da.",
+       "ejemplo": "Un solo tallo a la derecha y mucho espacio vacío para el horario. Tranquilo"
+      },
+      {
+       "id": "sin",
+       "titulo": "Lo que no quieres",
+       "ayuda": "Así evitas parecidos.",
+       "ejemplo": "Sin letras, sin personajes y sin marcas"
+      }
+     ]
+    },
+    {
+     "tipo": "casillas",
+     "id": "repaso",
+     "pregunta": "Antes de usarla, repasa",
+     "opciones": [
+      "No nombra a ningún autor",
+      "No nombra ninguna marca",
+      "No nombra ningún personaje",
+      "Otra persona la entendería sin ver el original"
+     ]
+    }
+   ],
+   "solucion": "**Una petición completa, para comparar.** «Cartel para una floristería de barrio. Verde oscuro y crema. Formas planas, con los bordes algo irregulares. Un solo tallo a la derecha y mucho espacio vacío para el horario. Tranquilo. Sin letras, sin personajes y sin marcas.»\n\nSi en la tuya aparece un nombre propio, cámbialo por lo que te gusta de ese trabajo. Y si vas a usar mucho la imagen que salga, búscala antes en un buscador de imágenes y lee las condiciones de la herramienta."
+  }
+ ]
+}

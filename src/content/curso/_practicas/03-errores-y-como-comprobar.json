@@ -1,0 +1,94 @@
+{
+ "general": [
+  {
+   "id": "gestoria",
+   "titulo": "Corrige este texto",
+   "minutos": 8,
+   "intro": "A un asistente le pidieron solo esto: «Escribe un párrafo para la web de una gestoría que lleva trimestrales». Lo del recuadro es un ejemplo escrito por nosotros, con invenciones como las que verás.",
+   "material": "Somos una gestoría con más de 30 años de experiencia. Presentamos tu declaración trimestral antes del día 20 y, según la Ley 14/2021 de Simplificación Administrativa, puedes delegarnos todos los trámites sin firmar nada. El 98 % de nuestros clientes nos recomienda.",
+   "pasos": [
+    {
+     "tipo": "casillas",
+     "id": "comprobar",
+     "pregunta": "Marca todo lo que habría que comprobar antes de publicarlo",
+     "opciones": [
+      "Los 30 años de experiencia",
+      "Que es una gestoría",
+      "El día 20",
+      "La Ley 14/2021 y su nombre",
+      "Que se delega sin firmar nada",
+      "El 98 % que la recomienda"
+     ]
+    },
+    {
+     "tipo": "eleccion",
+     "id": "origen",
+     "pregunta": "¿De dónde han salido los años, la ley y el porcentaje?",
+     "opciones": [
+      "De la petición",
+      "De la web de la gestoría",
+      "De ninguna parte: se los ha inventado"
+     ],
+     "correcta": 2,
+     "porque": "La petición solo decía que es una gestoría y que lleva trimestrales. Todo lo demás lo ha puesto para que suene completo."
+    },
+    {
+     "tipo": "texto",
+     "id": "donde",
+     "pregunta": "¿Dónde comprobarías el plazo y la ley?"
+    },
+    {
+     "tipo": "texto",
+     "id": "limpio",
+     "pregunta": "Reescribe el párrafo sin lo que no se puede sostener",
+     "ayuda": "Con dos o tres frases basta."
+    }
+   ],
+   "solucion": "**Cinco cosas por comprobar.** Todas menos que es una gestoría, que sí venía en la petición.\n\n- **Los 30 años y el 98 %:** los sabe la propia gestoría. Si no hay de dónde sacarlos, fuera.\n- **El día 20:** en el calendario de la Agencia Tributaria, para cada modelo y cada trimestre.\n- **La ley:** en el BOE, por número y por título. Si no coinciden los dos, fuera.\n- **«Sin firmar nada»:** es una promesa, y además delicada. La revisa quien responde del servicio.\n\n**Una versión que sí se puede firmar:** «Somos una gestoría y llevamos tus declaraciones trimestrales. Te avisamos de qué papeles necesitamos y de cuándo hay que presentarlas.» Es menos brillante, y solo promete lo que hacéis. Comprueba también que de verdad avisáis."
+  },
+  {
+   "id": "lo-que-falta",
+   "titulo": "Lo que falta",
+   "minutos": 7,
+   "intro": "El error más difícil de ver es el que no está escrito. Lee el contrato del recuadro y compáralo con este resumen: «Limpieza tres tardes por semana, 420 euros al mes, productos incluidos».",
+   "material": "Servicio de limpieza del local, lunes, miércoles y viernes de 18:00 a 20:00. Precio: 420 euros al mes, productos incluidos. Duración: un año. Se renueva por otro año si ninguna de las partes avisa con 60 días de antelación.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "hueco",
+     "pregunta": "¿Qué es lo más importante que se ha dejado el resumen?",
+     "opciones": [
+      "El horario exacto",
+      "La renovación y los 60 días de aviso",
+      "Que los productos van incluidos"
+     ],
+     "correcta": 1,
+     "porque": "Si nadie lo apunta, el contrato se renueva solo un año más. El resumen no miente: se calla justo lo que cuesta dinero."
+    },
+    {
+     "tipo": "texto",
+     "id": "tres",
+     "pregunta": "Elige un documento tuyo de una o dos páginas que conozcas bien. ¿Qué tres cosas no podrían faltar en su resumen?",
+     "ayuda": "Que no sea confidencial ni lleve datos de nadie. Escríbelas antes de pedir el resumen."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "estaban",
+     "pregunta": "Pide el resumen en cinco líneas. ¿Estaban las tres?",
+     "opciones": [
+      "Sí, las tres",
+      "Faltaba alguna",
+      "Estaban, pero una estaba mal",
+      "No lo he probado: mi empresa aún no tiene asistente"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "pedir",
+     "pregunta": "¿Cómo lo pedirías la próxima vez para que no falten?"
+    }
+   ],
+   "solucion": "**La forma de pedirlo cambia mucho.** En lugar de «resúmelo», prueba: «Resúmelo en cinco líneas. Incluye plazos, penalizaciones, renovaciones y la forma de darse de baja. Si algo no aparece en el texto, dilo».\n\nAun así, mira el original. Lo que falta no se ve leyendo el resumen, por muy despacio que lo leas. Se ve leyendo el documento con una pregunta en la cabeza: ¿qué me dolería que se hubiera dejado?"
+  }
+ ]
+}

@@ -47,8 +47,9 @@ try {
     const seg = await p.locator('video').evaluate(async (v) => { v.muted = true; await v.play(); await new Promise((r) => v.addEventListener('timeupdate', () => v.currentTime > 0.3 && r())); v.pause(); return [v.duration, v.videoWidth, v.textTracks[0].cues?.length ?? 0]; });
     assert(seg[0] > 40 && seg[1] >= 1280 && seg[2] > 5, `vídeo: ${seg}`);
     const pr = p.locator('section.ficha');
-    await pr.first().locator('textarea').first().fill('Trabajo en un taller de coches'); await p.getByText('Guardado.').waitFor(); await p.reload(); await pr.first().waitFor();
-    assert.equal(await pr.first().locator('textarea').first().inputValue(), 'Trabajo en un taller de coches');
+    const hueco = pr.locator('textarea').first();
+    await hueco.fill('Trabajo en un taller de coches'); await p.getByText('Guardado.').waitFor(); await p.reload(); await hueco.waitFor();
+    assert.equal(await hueco.inputValue(), 'Trabajo en un taller de coches');
     for (const s of await pr.all()) {
       for (const t of await s.locator('textarea').all()) if (!await t.inputValue()) await t.fill('Una respuesta de prueba, sin datos de nadie');
       for (const f of await s.locator('fieldset').all()) await f.locator('input').first().check();
@@ -61,10 +62,10 @@ try {
   await a.getByRole('link', { name: 'Empezar por el módulo 1' }).or(a.getByRole('link', { name: 'Empezar por el módulo 01' })).click();
   for (let n = 1; n <= 8; n++) {
     await a.getByText(new RegExp(`Módulo 0?${n} de 8`)).waitFor(); const boton = a.getByRole('button', { name: /marcar como hecho|Terminar el módulo/ }); await a.locator('article h1').waitFor();
-    if (await a.getByRole('heading', { name: 'Practica' }).count()) await practicar(a, n);
+    await a.getByRole('heading', { name: 'Practica', exact: true }).waitFor(); await practicar(a, n);
     await boton.waitFor();
     const ancho = await a.evaluate(() => document.documentElement.scrollWidth); assert(ancho <= 390, `el módulo ${n} desborda: ${ancho} px`);
-    if (n === 2 || n === 4) await foto(a, `r-modulo${n}-390`);
+    if (n < 5) await foto(a, `r-modulo${n}-390`);
     const antes = a.url(); await boton.click(); await a.waitForURL((u) => String(u) !== antes);
   }
   const b = await nueva(390); await b.context().addInitScript((x) => { for (const k in x) localStorage.setItem(k, x[k]); }, await a.evaluate(() => ({ ...localStorage })));

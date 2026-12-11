@@ -1,0 +1,116 @@
+{
+ "general": [
+  {
+   "id": "cinco-casos",
+   "titulo": "Cinco situaciones para decidir",
+   "minutos": 8,
+   "intro": "Tienes las ocho reglas en el recuadro. Elige qué harías en cada situación.",
+   "material": "1. Herramientas: solo las de la lista. 2. Cuentas: las de la empresa. 3. Datos personales: los justos, y solo donde se ha aprobado. 4. Confidencial: nunca. 5. Revisión: una persona lee y comprueba. 6. Personas: la IA no decide por sí sola. 7. Transparencia: lo que puede pasar por real se avisa. 8. Errores: se cuentan el mismo día.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "caso-1",
+     "pregunta": "La cuenta del asistente de un compañero no funciona, y te pide tu contraseña.",
+     "opciones": [
+      "Se la doy solo por hoy",
+      "No la comparto y pedimos que arreglen la suya",
+      "Escribo yo con mi cuenta lo que me vaya dictando"
+     ],
+     "correcta": 1,
+     "porque": "Reglas 2 y 4. Con tu contraseña, todo lo que haga queda a tu nombre."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-2",
+     "pregunta": "Un cliente te manda un contrato «confidencial» y quieres entenderlo rápido.",
+     "opciones": [
+      "No lo pego: lo leo o pregunto",
+      "Lo pego sin el nombre del cliente",
+      "Lo pego y luego borro la conversación"
+     ],
+     "correcta": 0,
+     "porque": "Regla 4. Te lo han dado en confianza. Quitar el nombre no lo cambia, y borrar después tampoco."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-3",
+     "pregunta": "Has enviado un presupuesto con una cifra que se inventó la IA.",
+     "opciones": [
+      "Espero a ver si el cliente se da cuenta",
+      "Lo corrijo en la factura",
+      "Aviso hoy y mando el presupuesto corregido"
+     ],
+     "correcta": 2,
+     "porque": "Reglas 5 y 8. Hoy es una corrección. Dentro de un mes es un problema."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-4",
+     "pregunta": "Te piden que la IA ordene a quienes reparten, de mejor a peor.",
+     "opciones": [
+      "Lo hago y lo reviso",
+      "No lo hago así: lo hablo antes",
+      "Lo hago sin nombres, con números"
+     ],
+     "correcta": 1,
+     "porque": "Regla 6. Ordenar a personas es evaluarlas, con nombre o con número."
+    },
+    {
+     "tipo": "eleccion",
+     "id": "caso-5",
+     "pregunta": "Encuentras una aplicación gratuita que transcribe reuniones muy bien.",
+     "opciones": [
+      "La pruebo con una reunión interna",
+      "La uso con mi cuenta personal",
+      "La pido antes de usarla"
+     ],
+     "correcta": 2,
+     "porque": "Reglas 1 y 3. En una reunión hay voces y nombres. Se pide con los cuatro datos del vídeo."
+    }
+   ],
+   "solucion": "**Lo que tienen en común.** En los cinco casos hay una salida rápida que parece razonable, y una forma sencilla de hacerlo bien: pedir, avisar o hablarlo.\n\nSi en alguno has elegido otra cosa, mira primero la política de tu empresa. Puede que en la tuya esté resuelto de otra manera. Y si no lo dice, hazte las tres preguntas: ¿me importaría que el cliente lo viera?, ¿sabría explicar cómo lo he comprobado?, ¿a quién perjudica si sale mal?"
+  },
+  {
+   "id": "tu-regla",
+   "titulo": "Tu versión de una regla",
+   "minutos": 7,
+   "intro": "Una regla se entiende cuando lleva un ejemplo de tu trabajo. Elige una y escríbela a tu manera.",
+   "pasos": [
+    {
+     "tipo": "eleccion",
+     "id": "regla",
+     "pregunta": "¿Qué regla te afecta más en tu puesto?",
+     "opciones": [
+      "1. Herramientas",
+      "2. Cuentas",
+      "3. Datos personales",
+      "4. Confidencial",
+      "5. Revisión",
+      "6. Personas",
+      "7. Transparencia",
+      "8. Errores"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "id": "si",
+     "pregunta": "Qué sí: un ejemplo de tu trabajo",
+     "ayuda": "Por ejemplo: «Pedir una plantilla para reclamar un pago, con huecos»."
+    },
+    {
+     "tipo": "texto",
+     "id": "no",
+     "pregunta": "Qué no: otro ejemplo de tu trabajo",
+     "ayuda": "Por ejemplo: «Pegar la ficha del cliente que nos debe»."
+    },
+    {
+     "tipo": "texto",
+     "id": "quien",
+     "pregunta": "Si dudas, ¿a quién preguntas?",
+     "ayuda": "Su puesto, no su nombre."
+    }
+   ],
+   "solucion": "**Un ejemplo, de una tienda de muebles.** Regla 3, datos personales. Sí: «Pedir el texto de un aviso de entrega, con huecos para el nombre y la hora». No: «Pegar la hoja de reparto, con direcciones y teléfonos». Pregunto a: «la encargada de tienda».\n\nSi trabajas con más gente, comparad las vuestras en la próxima reunión. Donde no coincidáis, hay algo que aclarar, y puede que haya que cambiar la política."
+  }
+ ]
+}

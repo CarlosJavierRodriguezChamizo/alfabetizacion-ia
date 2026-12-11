@@ -5,7 +5,7 @@ import { Copiar } from './Copiar';
 
 type Valor = string | number | number[];
 interface Paso { tipo: 'peticion' | 'texto' | 'casillas' | 'eleccion'; id: string; pregunta: string; ayuda?: string; partes?: { id: string; titulo: string; ayuda: string; ejemplo: string }[]; opciones?: string[]; correcta?: number; porque?: string }
-export interface DatosPractica { id: string; titulo: string; minutos: number; intro: string; pasos: Paso[]; solucion?: string; respuestas: Record<string, Valor>; enviada: boolean }
+export interface DatosPractica { id: string; titulo: string; minutos: number; intro: string; material?: string; pasos: Paso[]; solucion?: string; respuestas: Record<string, Valor>; enviada: boolean }
 
 const unir = (partes: string[]) => partes.map((t) => t.trim()).filter(Boolean).map((t) => (/[.!?:»]$/.test(t) ? t : `${t}.`)).join(' ');
 
@@ -30,6 +30,7 @@ export function Practica({ modulo, numero, datos, alEnviar }: { modulo: string; 
       <p className="etiqueta flex flex-wrap items-center gap-x-3">Práctica {numero} · {datos.minutos} min {datos.enviada && <span className="inline-flex items-center gap-2 font-bold text-visto"><Visto /> Enviada</span>}</p>
       <h3 id={k('t')} className="mt-1">{datos.titulo}</h3>
       <p className="mt-2">{datos.intro}</p>
+      {datos.material && <blockquote className="mt-4 border-l-4 border-azul bg-niebla px-4 py-3">{datos.material}</blockquote>}
       <ol className="mt-6 grid gap-8">{datos.pasos.map((s, i) => {
         const ayuda = s.ayuda && <p id={k(`${s.id}-a`)} className="etiqueta mt-1">{s.ayuda}</p>;
         if (s.tipo === 'peticion') {
@@ -45,7 +46,7 @@ export function Practica({ modulo, numero, datos, alEnviar }: { modulo: string; 
         const varias = s.tipo === 'casillas', marcadas = (r[s.id] as number[] | undefined) ?? [];
         return <li key={s.id} className="max-w-none"><fieldset aria-describedby={s.ayuda && k(`${s.id}-a`)}><legend className="font-bold">{i + 1}. {s.pregunta}</legend>{ayuda}
           <div className={`opciones mt-3 ${s.opciones!.length === 3 ? 'sm:grid-cols-3' : ''}`}>{s.opciones!.map((o, n) => <label key={o} className="opcion"><input type={varias ? 'checkbox' : 'radio'} name={k(s.id)} checked={varias ? marcadas.includes(n) : r[s.id] === n} onChange={(e) => poner(s.id, varias ? (e.currentTarget.checked ? [...marcadas, n] : marcadas.filter((x) => x !== n)) : n)} />{o}</label>)}</div></fieldset>
-          {s.correcta !== undefined && <p className={`aviso mt-3 ${r[s.id] === s.correcta ? 'aviso--ok' : 'aviso--atencion'}`}><strong>{r[s.id] === s.correcta ? 'Coincidimos.' : `Nosotros diríamos: «${s.opciones![s.correcta]}».`}</strong> {s.porque}</p>}</li>;
+          {s.correcta !== undefined && <p className={`aviso mt-3 ${r[s.id] === s.correcta ? 'aviso--ok' : 'aviso--atencion'}`}><strong>{r[s.id] === s.correcta ? 'Coincidimos.' : `Nosotros diríamos: «${s.opciones![s.correcta].replace(/«/g, '“').replace(/»/g, '”')}».`}</strong> {s.porque}</p>}</li>;
       })}</ol>
       <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
         {!datos.enviada && <Accion hacer={async () => {

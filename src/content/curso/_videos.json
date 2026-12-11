@@ -1,4 +1,24 @@
 {
+ "01-que-es-la-ia": {
+  "comunes": [
+   {
+    "archivo": "modulo-1-idea",
+    "titulo": "Escribe lo probable, no lo cierto"
+   },
+   {
+    "archivo": "modulo-1-demo",
+    "titulo": "La misma duda, con el documento delante"
+   },
+   {
+    "archivo": "modulo-1-error",
+    "titulo": "Preguntar por tu convenio a secas"
+   },
+   {
+    "archivo": "modulo-1-caso",
+    "titulo": "Un caso: la IA que ya hay en una tienda"
+   }
+  ]
+ },
  "02-para-que-sirve-en-tu-puesto": {
   "comunes": [
    {
@@ -36,5 +56,125 @@
     "titulo": "Un caso: la lavadora con un golpe"
    }
   }
+ },
+ "03-errores-y-como-comprobar": {
+  "comunes": [
+   {
+    "archivo": "modulo-3-idea",
+    "titulo": "Los cinco errores"
+   },
+   {
+    "archivo": "modulo-3-demo",
+    "titulo": "Comprobar en tres pasos"
+   },
+   {
+    "archivo": "modulo-3-error",
+    "titulo": "Pedirle que te dé la razón"
+   },
+   {
+    "archivo": "modulo-3-caso",
+    "titulo": "Un caso: un presupuesto con cuatro fallos"
+   }
+  ]
+ },
+ "04-datos-personales": {
+  "comunes": [
+   {
+    "archivo": "modulo-4-idea",
+    "titulo": "Qué señala a una persona"
+   },
+   {
+    "archivo": "modulo-4-demo",
+    "titulo": "Dejar un correo sin rastro"
+   },
+   {
+    "archivo": "modulo-4-error",
+    "titulo": "Quitar solo el nombre"
+   },
+   {
+    "archivo": "modulo-4-caso",
+    "titulo": "Un caso: una clínica y sus citas"
+   }
+  ]
+ },
+ "05-propiedad-intelectual": {
+  "comunes": [
+   {
+    "archivo": "modulo-5-idea",
+    "titulo": "Lo que metes, lo que sale y lo que avisas"
+   },
+   {
+    "archivo": "modulo-5-demo",
+    "titulo": "Un cartel sin copiar a nadie"
+   },
+   {
+    "archivo": "modulo-5-error",
+    "titulo": "«Que no se note que es suya»"
+   },
+   {
+    "archivo": "modulo-5-caso",
+    "titulo": "Un caso: el cartel de un restaurante"
+   }
+  ]
+ },
+ "06-reglamento-de-ia": {
+  "comunes": [
+   {
+    "archivo": "modulo-6-idea",
+    "titulo": "Qué pide el artículo 4 y qué no"
+   },
+   {
+    "archivo": "modulo-6-demo",
+    "titulo": "Seis usos, cuatro cajones"
+   },
+   {
+    "archivo": "modulo-6-error",
+    "titulo": "«Tenemos el certificado oficial»"
+   },
+   {
+    "archivo": "modulo-6-caso",
+    "titulo": "Un caso: un despacho que criba currículos"
+   }
+  ]
+ },
+ "07-politica-de-uso": {
+  "comunes": [
+   {
+    "archivo": "modulo-7-idea",
+    "titulo": "Las ocho reglas"
+   },
+   {
+    "archivo": "modulo-7-demo",
+    "titulo": "Rellenar la de tu empresa"
+   },
+   {
+    "archivo": "modulo-7-error",
+    "titulo": "«Como no lo dice, vale»"
+   },
+   {
+    "archivo": "modulo-7-caso",
+    "titulo": "Un caso: pedir una herramienta nueva"
+   }
+  ]
+ },
+ "08-seguridad-y-fraude": {
+  "comunes": [
+   {
+    "archivo": "modulo-8-idea",
+    "titulo": "Voces y correos que no son"
+   },
+   {
+    "archivo": "modulo-8-demo",
+    "titulo": "Leer un mensaje trampa"
+   },
+   {
+    "archivo": "modulo-8-error",
+    "titulo": "Fiarse de la voz con prisa"
+   },
+   {
+    "archivo": "modulo-8-caso",
+    "titulo": "Un caso: la primera hora, paso a paso"
+   }
+  ]
  }
 }
