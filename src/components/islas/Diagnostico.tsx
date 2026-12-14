@@ -80,6 +80,7 @@ function Resultado({ r, precios, titulo, repetir }: { r: Respuestas; precios: Re
         <div className="ficha mt-8 !border-2 !border-azul">
           <p className="etiqueta">Para vuestro tamaño</p>
           <p className="mt-1 text-[length:var(--t-lg)] font-bold leading-tight">{plan.nombre}, {euros(precios[plan.lookupKey])} al año más IVA</p>
+          <p className="mt-1">Si sois {plan.plazas}, <strong>{euros(Math.round(precios[plan.lookupKey] / plan.plazas))} por persona y año</strong>.</p>
           <p className="mt-2">{d.motivoPlan} Incluye:</p>
           <ul className="mt-2 list-disc pl-5">{plan.puntos.map((x) => <li key={x}>{x}</li>)}</ul>
           <div className="mt-5 flex flex-wrap gap-3">

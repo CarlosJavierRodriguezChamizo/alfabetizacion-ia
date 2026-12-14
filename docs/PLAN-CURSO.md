@@ -1,4 +1,4 @@
-# Plan del curso — que 190 € parezcan pocos
+# Plan del curso — que 199 € parezcan pocos
 
 Decidido por el propietario el 11-12-2026. Manda sobre el temario de `DEFINICION-FUNCIONAL.md` (sección 5)
 en lo que se contradigan.
@@ -60,11 +60,11 @@ industria, clínicas y servicios.
 ### Directo mensual
 - Propuesta: último jueves de mes a las 13:00, desde el 28-01-2027. **Falta que el propietario confirme día y hora.**
 - Solo se publica la parte de novedades: las dudas pueden llevar datos de una empresa.
-- No sustituye a la sesión de 450 €, que es privada, de 2 horas y con los casos de esa empresa.
+- No sustituye a la sesión de 449 €, que es privada, de 2 horas y con los casos de esa empresa.
 
 ## Reglas
 - La web no promete nada de esta página hasta que esté en el aula. El directo, cuando haya fecha confirmada.
-- Los precios no cambian (190, 490 y 990 €). Se revisan con las 10 primeras ventas.
+- Los precios no cambian (199, 499 y 999 €; decididos por el propietario el 14-12-2026). Se revisan con las 10 primeras ventas.
 
 ## Orden de trabajo
 1. ✔ Módulo 2 completo (vídeos, prácticas guiadas y peticiones del puesto). Vídeos aprobados por el propietario el 11-12-2026.

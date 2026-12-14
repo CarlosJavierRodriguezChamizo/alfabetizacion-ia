@@ -49,7 +49,7 @@ describe('compra', () => {
     for (const t of ['pedidos', 'empresas', 'licencias', 'usuarios']) assert.equal(await cuantos(t), 1, t);
     assert.equal(s.correos.length, 1);
     const p = (await s.db.query<{ importe_cent: number; iva_cent: number }>('select * from pedidos')).rows[0];
-    assert.deepEqual([p.importe_cent, p.iva_cent], [19000, 3990]);
+    assert.deepEqual([p.importe_cent, p.iva_cent], [19900, 4179]);
   });
 });
 
@@ -159,7 +159,7 @@ describe('casos de compra', () => {
   test('comisión de un partner activo', async () => {
     await s.db.exec("insert into partners (nombre, email, codigo, estado) values ('Asesoría', 'a@a.test', 'ASE-1', 'activo')");
     await webhook(eventoPago({ sesion: 'cs_ref', evento: 'evt_ref', email: 'nueva@empresa.test', ref: 'ASE-1' }));
-    assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 3800);
+    assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 3980);
   });
 });
 

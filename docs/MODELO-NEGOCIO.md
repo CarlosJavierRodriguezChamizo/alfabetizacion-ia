@@ -46,11 +46,11 @@ profesional con nombre detrás (docente de ESIC y EIG).
 
 | Producto | Precio | Incluye |
 |---|---|---|
-| **Plan Equipo** (hasta 10 personas) | 190 €/año | Curso online por roles (3,5 h), evaluación, certificados verificables, dossier de cumplimiento, plantilla de política de uso de IA, actualizaciones 12 meses. En preparación: vídeos, prácticas guiadas, biblioteca de peticiones por puesto, kit de gerencia y directo mensual en grupo |
-| **Plan Empresa** (11-50) | 490 €/año | Lo anterior + panel de seguimiento + soporte por correo |
-| **Plan Grande** (51-250) | 990 €/año | Lo anterior + itinerario de dirección + revisión de la política por el propietario |
-| Extra: **Sesión en directo** (2 h, online, para el equipo) | 450 € | Taller práctico con sus herramientas y sus casos |
-| Extra: **Diagnóstico de implantación de IA** | 750 € | Entrevista + informe: qué automatizar, con qué herramienta, en qué orden. Puerta a consultoría a medida |
+| **Plan Equipo** (hasta 10 personas) | 199 €/año | Curso online por roles (3,5 h), evaluación, certificados verificables, dossier de cumplimiento, plantilla de política de uso de IA, actualizaciones 12 meses. En preparación: vídeos, prácticas guiadas, biblioteca de peticiones por puesto, kit de gerencia y directo mensual en grupo |
+| **Plan Empresa** (11-50) | 499 €/año | Lo anterior + panel de seguimiento + soporte por correo |
+| **Plan Grande** (51-250) | 999 €/año | Lo anterior + itinerario de dirección + revisión de la política por el propietario |
+| Extra: **Sesión en directo** (2 h, online, para el equipo) | 449 € | Taller práctico con sus herramientas y sus casos |
+| Extra: **Diagnóstico de implantación de IA** | 749 € | Entrevista + informe: qué automatizar, con qué herramienta, en qué orden. Puerta a consultoría a medida |
 | **Partners** | 20 % de comisión el primer año | Enlace de referido, kit de difusión, panel de comisiones |
 
 Decidido por el propietario el 11-12-2026: los tres planes llevan todo lo «en preparación» (`docs/PLAN-CURSO.md`) y los

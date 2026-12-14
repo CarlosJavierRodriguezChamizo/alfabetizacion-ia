@@ -67,8 +67,8 @@ entero en el SQL Editor.
 
 ## PASO 6 — Stripe (tú)
 1. Cuenta en modo test primero. Activa Stripe Tax o configura el IVA (21 %) y Invoicing.
-2. Productos y precios con `lookup_key`: `equipo_anual` (190 €), `empresa_anual`
-   (490 €), `grande_anual` (990 €), `sesion_directo` (450 €), `diagnostico` (750 €).
+2. Productos y precios con `lookup_key`: `equipo_anual` (199 €), `empresa_anual`
+   (499 €), `grande_anual` (999 €), `sesion_directo` (449 €), `diagnostico` (749 €).
 3. Webhook → `https://alfabetizacionenia.com/api/stripe-webhook` con
    `checkout.session.completed` y `checkout.session.async_payment_succeeded`; copia el secreto a `STRIPE_WEBHOOK_SECRET`.
 4. Una **clave restringida de solo lectura** (Charges, Checkout Sessions, Invoices: read)

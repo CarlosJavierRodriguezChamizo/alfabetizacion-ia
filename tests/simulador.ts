@@ -83,7 +83,7 @@ export async function crearSimulador(SUPA = 'http://supabase.test') {
     }
     if (u.host === 'api.stripe.com') {
       const datos = new URLSearchParams(await req.text()); stripeRecibido.push({ ruta: u.pathname, datos });
-      if (u.pathname === '/v1/prices') return j({ object: 'list', data: [{ id: `price_${u.searchParams.get('lookup_keys[0]')}`, object: 'price', unit_amount: 19000, currency: 'eur' }], has_more: false });
+      if (u.pathname === '/v1/prices') return j({ object: 'list', data: [{ id: `price_${u.searchParams.get('lookup_keys[0]')}`, object: 'price', unit_amount: 19900, currency: 'eur' }], has_more: false });
       if (u.pathname === '/v1/checkout/sessions') return j({ id: 'cs_test_1', object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/cs_test_1' });
       if (u.pathname === '/v1/billing_portal/sessions') return j({ id: 'bps_1', url: 'https://billing.stripe.com/p/session/1' });
       return j({ error: { message: 'no simulado' } }, 404);
@@ -97,7 +97,7 @@ export type Simulador = Awaited<ReturnType<typeof crearSimulador>>;
 
 export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string } = {}) {
   return JSON.stringify({ id: o.evento ?? 'evt_1', object: 'event', type: o.tipo ?? 'checkout.session.completed', data: { object: {
-    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', amount_total: 22990, total_details: { amount_tax: 3990 },
+    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', amount_total: 24079, total_details: { amount_tax: 4179 },
     customer_details: { email: o.email ?? 'Gerencia@Taller.test', name: o.empresa ?? 'Taller Prueba, S. L.', tax_ids: [{ type: 'es_cif', value: 'B00000000' }] },
     metadata: { plan: o.plan ?? 'equipo', origen: 'precios', ...(o.ref && { ref: o.ref }) } } } });
 }
