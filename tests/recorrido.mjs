@@ -69,7 +69,7 @@ try {
     const antes = a.url(); await boton.click(); await a.waitForURL((u) => String(u) !== antes);
   }
   const b = await nueva(390); await b.context().addInitScript((x) => { for (const k in x) localStorage.setItem(k, x[k]); }, await a.evaluate(() => ({ ...localStorage })));
-  await b.goto(`${base}/aula/biblioteca`); await b.getByText('5 peticiones').waitFor(); await b.locator('details').first().locator('summary').click(); await b.getByRole('button', { name: 'Copiar la petición' }).first().waitFor();
+  await b.goto(`${base}/aula/biblioteca`); await b.getByText('16 peticiones').waitFor(); await b.locator('details').first().locator('summary').click(); await b.getByRole('button', { name: 'Copiar la petición' }).first().waitFor();
   assert(await b.evaluate(() => document.documentElement.scrollWidth) <= 390, 'la biblioteca desborda'); await foto(b, 'r-biblioteca-390');
   await b.setViewportSize({ width: 1280, height: 800 }); await foto(b, 'r-biblioteca-1280');
   await b.goto(`${base}/aula/curso/02-para-que-sirve-en-tu-puesto`); await b.locator('video').waitFor(); await foto(b, 'r-modulo2-1280');
@@ -85,7 +85,7 @@ try {
   // Cualquiera comprueba el código, y la gerencia baja el dossier
   const x = await nueva(1280); await x.goto(`${base}/certificado/${codigo}`); await x.getByText('Ana Núñez Íñigo').waitFor(); await foto(x, 'r-verificado-1280');
   await x.goto(`${base}/certificado/ALF-AAAAA-AAAAA`); await x.waitForLoadState('networkidle'); assert(!(await x.content()).includes('Ana Núñez')); await foto(x, 'r-no-existe-1280');
-  await g.reload(); await g.getByText('Ana Núñez Íñigo').first().waitFor(); await bajar(g, 'Descargar el dossier');
-  ok('verificación pública y dossier');
+  await g.reload(); await g.getByText('Ana Núñez Íñigo').first().waitFor(); await bajar(g, 'Descargar el dossier'); await bajar(g, 'Descargar el kit');
+  ok('verificación pública, dossier y kit de gerencia');
   const raros = errores.filter((e) => !/certificado\/ALF-AAAAA.*404/.test(e)); assert.deepEqual(raros, [], 'errores en la consola');
 } finally { await nav?.close(); srv.kill(); }

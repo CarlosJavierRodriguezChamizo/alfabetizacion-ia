@@ -31,6 +31,9 @@ function Panel() {
       <section className="ficha mt-14 !border-2 !border-azul" aria-labelledby="dos"><h2 id="dos">Dossier de cumplimiento</h2>
         <p className="mt-3">{listo ? `Sale con lo que hay hoy: ${certificados} de ${d.equipo.length} personas con certificado. Vuelve a descargarlo cuando terminen los demás.` : 'Rellena antes los datos de arriba.'}</p>
         {listo && <div className="mt-5"><Accion hacer={() => descargar('dossier', 'dossier-alfabetizacion-ia.pdf')}>Descargar el dossier</Accion></div>}</section>
+      <section className="mt-14" aria-labelledby="kit"><h2 id="kit">Kit de gerencia</h2>
+        <p className="mt-3">Un guion para presentar el curso en 10 minutos, un plan de 30 días, el cartel con las normas para colgar y una hoja para aprobar herramientas nuevas. {listo ? 'Sale con vuestros datos.' : 'Si rellenas antes los datos de arriba, sale con vuestro responsable y vuestras herramientas.'}</p>
+        <div className="mt-5"><Accion secundario hacer={() => descargar('dossier?pieza=kit', 'kit-gerencia-alfabetizacion-ia.pdf')}>Descargar el kit</Accion></div></section>
       <section className="mt-14" aria-labelledby="fac"><h2 id="fac">Facturas</h2><div className="mt-4"><Accion secundario hacer={async () => { location.href = (await enviar<{ url: string }>('portal')).url; }}>Ver mis facturas en Stripe</Accion></div></section>
     </div>
   );

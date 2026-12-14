@@ -99,6 +99,10 @@ horas, contenidos, resultado), (2) política de uso de IA de la empresa rellenad
 onboarding, (3) inventario de herramientas de IA declaradas, (4) fecha de revisión
 anual. Se regenera cuando cambia algo.
 
+**Kit de gerencia** (`api/dossier?pieza=kit`, misma función): PDF de cuatro páginas con los datos de la
+empresa: guion para presentar el curso en 10 minutos, plan de 30 días, cartel con las ocho normas y la lista
+de herramientas aprobadas, y hoja para aprobar herramientas nuevas. Sale aunque falten los datos del dossier.
+
 ### 2.6 Diagnóstico gratuito (lead)
 8-10 preguntas (tamaño, sector, herramientas de IA en uso, datos personales, formación
 previa, si hay política escrita). Resultado inmediato en pantalla, sin email. Email

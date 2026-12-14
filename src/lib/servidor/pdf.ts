@@ -116,6 +116,15 @@ async function documento(titulo: string, pie: string) {
     negrita: (s: string) => { hueco(44); escribir(s, { fuente: f.negrita, despues: 2 }); },
     punto: (s: string) => { hueco(16); p.drawText('–', { x: X, y, font: f.texto, size: 11, color: C.azul }); escribir(s, { x: X + 14, despues: 4 }); },
     regla: () => { hueco(14); p.drawLine({ start: { x: X, y: y + 4 }, end: { x: X + ANCHO, y: y + 4 }, thickness: 0.75, color: C.linea }); y -= 12; },
+    salto: () => pagina(),
+    /** Una casilla para marcar a mano, con su texto. */
+    casilla: (s: string) => { hueco(18); p.drawRectangle({ x: X, y: y - 2, width: 10, height: 10, borderColor: C.grafito, borderWidth: 0.9 }); escribir(s, { x: X + 18, despues: 4 }); },
+    /** Un campo para rellenar a mano: la etiqueta y tantas líneas en blanco como haga falta. */
+    campo: (s: string, lineasEnBlanco = 1) => {
+      hueco(30 + lineasEnBlanco * 24); escribir(s, { fuente: f.negrita, tam: 10, despues: 0 });
+      for (let i = 0; i < lineasEnBlanco; i++) { y -= 18; p.drawLine({ start: { x: X, y }, end: { x: X + ANCHO, y }, thickness: 0.75, color: C.linea }); }
+      y -= 10;
+    },
     cerrar: () => {
       const pags = doc.getPages();
       pags.forEach((q, i) => q.drawText(limpio(`${pie} · ${i + 1} de ${pags.length}`, f.negrita), { x: X, y: 40, font: f.negrita, size: 8, color: C.grafito }));
@@ -178,5 +187,93 @@ export async function pdfDossier(e: DatosDossier): Promise<Uint8Array> {
   d.h2('4. Revisión');
   d.escribir(`La empresa revisará estas medidas, como tarde, el ${fechaLarga(revision)}, y antes si incorpora una herramienta nueva o cambia la norma.`);
   d.escribir(`Firma de ${o.responsable}: ______________________________`);
+  return d.cerrar();
+}
+
+/** Kit de gerencia: cuatro piezas para poner el curso en marcha. Cada una empieza en su página. */
+export async function pdfKit(e: { razon_social: string; onboarding: Record<string, any> }): Promise<Uint8Array> {
+  const o = e.onboarding, quien = o.responsable ? String(o.responsable) : 'la persona responsable';
+  const herramientas = ((o.herramientas ?? []) as { nombre: string; datos: boolean }[]);
+  const d = await documento('Kit de gerencia', `${e.razon_social} · Kit de gerencia · ${fechaLarga(new Date())}`);
+
+  d.nota('Kit de gerencia · Para quien pone el curso en marcha');
+  d.h1('Cómo presentar el curso y que se haga');
+  d.escribir(`Cuatro piezas: un guion, un plan de 30 días, un cartel y una hoja para aprobar herramientas. Salen con los datos de ${e.razon_social} que hay en el panel del aula: si los cambias, vuelve a descargar el kit.`);
+
+  d.h2('1. Guion para presentarlo: una reunión de 10 minutos');
+  d.negrita('Antes de la reunión');
+  [
+    'Invita a cada persona desde el panel del aula y elige su puesto: el módulo 2 cambia según el puesto.',
+    'Decide cuándo se hace el curso. Lo mejor es en horario de trabajo, con un hueco fijo a la semana.',
+    'Imprime el cartel de la pieza 3.',
+  ].forEach(d.punto);
+  d.negrita('En la reunión');
+  [
+    'Por qué (2 minutos). «Ya usamos la IA, o la vamos a usar. Queremos que todos sepamos lo básico para sacarle partido sin meter la pata. La norma europea pide a las empresas que formen a quien la usa, y así lo dejamos hecho.»',
+    'Qué es (2 minutos). Ocho módulos de unos 25 minutos, con vídeos cortos y prácticas con vuestro propio trabajo. Al final, diez preguntas, con los intentos que hagan falta, y un certificado a nombre de cada persona.',
+    'Cómo (2 minutos). Llega un correo con el enlace. Cuándo se hace y el plazo: 30 días desde hoy.',
+    '«Qué veo yo» (1 minuto). «Veo quién ha terminado cada módulo y quién tiene el certificado. No veo lo que escribís en las prácticas.»',
+    `Las normas (2 minutos). Reparte el cartel y para en tres: nada de datos de personas, todo se revisa antes de enviarlo y, si alguien mete la pata, se avisa el mismo día sin castigo.`,
+    `Dudas (1 minuto). Las resuelve ${quien}.`,
+  ].forEach(d.punto);
+  d.negrita('Frases que mejor no decir');
+  [
+    '«Es obligatorio y nos pueden multar.» Asusta y no ayuda a aprender.',
+    '«Con esto tenemos el certificado oficial.» No existe ningún certificado oficial de esto.',
+    '«La IA lo hace todo» u «os va a quitar el trabajo». No es verdad y cierra la conversación.',
+  ].forEach(d.punto);
+
+  d.salto();
+  d.h2('2. Plan de 30 días');
+  d.escribir('Dos módulos por semana: unos 50 minutos de cada persona. Lo de gerencia son unos 15 minutos a la semana.');
+  const semanas: [string, string[]][] = [
+    ['Semana 1 · Arrancar', ['Reunión de presentación con el guion.', 'Cada persona entra y hace los módulos 1 y 2.', 'Cartel colgado donde se vea.', 'Gerencia: rellenar en el panel la persona responsable y las herramientas que ya usáis.']],
+    ['Semana 2 · Errores y datos', ['Módulos 3 y 4.', 'Cada persona prueba una petición de la biblioteca de su puesto con un trabajo real, sin datos de nadie.', 'Gerencia: mirar el panel y escribir a quien no ha empezado. Sin reproches: pregunta qué le falta.']],
+    ['Semana 3 · Normas y propiedad', ['Módulos 5, 6 y 7.', 'Quince minutos en equipo: una petición que haya funcionado y otra que no. Qué se ha comprobado en cada una.', 'Gerencia: decidir sobre las herramientas que hayan pedido, con la hoja de la pieza 4.']],
+    ['Semana 4 · Cerrar', ['Módulo 8 y evaluación final.', 'Gerencia: descargar el dossier con los certificados, firmarlo y guardarlo.', 'Reunión de cierre de 15 minutos: qué tarea hacemos con IA desde ahora, quién la revisa y qué no hacemos.', 'Apuntar en el calendario la revisión anual de la política.']],
+  ];
+  for (const [t, xs] of semanas) { d.regla(); d.negrita(t); xs.forEach(d.casilla); }
+  d.regla(); d.negrita('Después del día 30');
+  ['Quien entre nuevo hace el curso en su primera semana y lee el cartel el primer día.', 'Si alguien pide una herramienta nueva, se usa la hoja de la pieza 4 antes de empezar.', 'Una vez al año, o antes si cambia algo, se revisan la política y el inventario.'].forEach(d.punto);
+
+  d.salto();
+  d.nota(`3. Cartel para imprimir y colgar · ${e.razon_social}`);
+  d.h1('Así usamos la IA aquí');
+  const datos = o.datos_personales === true;
+  const normas = [
+    `Solo herramientas aprobadas${herramientas.length ? `: ${herramientas.map((h) => h.nombre).join(', ')}` : ''}. ¿Necesitas otra? Pídela antes de usarla.`,
+    'Con la cuenta de la empresa, nunca con la personal.',
+    datos ? 'Datos de personas, solo en las herramientas aprobadas para ello y los mínimos. En las demás, nunca.' : 'Nada de datos de personas: ni clientes, ni compañeros, ni proveedores.',
+    'Nunca contraseñas, datos del banco ni documentos confidenciales.',
+    'Lo que sale, se lee y se comprueba antes de enviarlo. Quien lo envía responde.',
+    'La IA no decide sobre personas: ni contratar, ni evaluar, ni despedir.',
+    'Si una imagen, una voz o un vídeo parecen reales, se dice que son de IA.',
+    '¿Has metido algo que no debías o ha salido un error? Avísalo hoy. Avisar pronto no se castiga.',
+  ];
+  normas.forEach((n, i) => { d.regla(); d.escribir(`${i + 1}. ${n}`, { fuente: d.f.negrita, tam: 14, despues: 8 }); });
+  d.regla(); d.escribir(`Dudas: ${quien}.`, { fuente: d.f.titular, tam: 16 });
+
+  d.salto();
+  d.h2('4. Hoja para aprobar una herramienta nueva');
+  d.escribir('Se rellena antes de usarla. La parte de arriba, quien la pide; la de abajo, gerencia. Si se aprueba, añádela en el panel del aula para que salga en el inventario del dossier.', { color: C.grafito });
+  d.negrita('La pide');
+  d.campo('Quién la pide (puesto) y fecha');
+  d.campo('Nombre de la herramienta y su web');
+  d.campo('Para qué tarea, en una frase');
+  d.campo('¿Gratis o de pago? ¿Cuánto cuesta?');
+  d.negrita('¿Qué se meterá en ella?');
+  ['Nada de personas ni de clientes', 'Datos de personas (cuáles):', 'Documentos internos o confidenciales'].forEach(d.casilla);
+  d.negrita('Lo comprueba gerencia');
+  [
+    '¿Hay cuenta de empresa, y no solo personal?',
+    '¿Usa lo que escribimos para entrenarse? ¿Se puede desactivar?',
+    '¿Dónde guarda los datos y se pueden borrar?',
+    'Si van datos de personas: ¿firma un contrato de encargo del tratamiento?',
+    '¿Sirve para decidir sobre personas (contratar, evaluar, despedir)? Si es así, no se aprueba sin consultarlo antes con vuestra asesoría.',
+  ].forEach(d.casilla);
+  d.negrita('Decisión');
+  ['Aprobada', 'Aprobada con condiciones', 'No aprobada'].forEach(d.casilla);
+  d.campo('Condiciones o motivo');
+  d.campo(o.responsable ? `Firma y fecha (${quien})` : 'Firma de la persona responsable y fecha');
   return d.cerrar();
 }

@@ -69,5 +69,5 @@ industria, clínicas y servicios.
 ## Orden de trabajo
 1. ✔ Módulo 2 completo (vídeos, prácticas guiadas y peticiones del puesto). Vídeos aprobados por el propietario el 11-12-2026.
 2. ✔ Los otros siete módulos con ese molde (11-12-2026): 28 vídeos y 14 prácticas.
-3. Biblioteca entera: ✔ 80 peticiones, 16 por puesto y 20 por tipo de empresa, todas probadas (14-12-2026). Falta el kit de gerencia.
+3. ✔ Biblioteca entera: 80 peticiones, 16 por puesto y 20 por tipo de empresa, todas probadas (14-12-2026). ✔ Kit de gerencia en PDF desde el panel de empresa (14-12-2026).
 4. Comprobar los minutos reales y ponerlo en `/curso`, `/precios` y el certificado.

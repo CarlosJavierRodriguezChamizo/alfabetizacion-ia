@@ -83,6 +83,7 @@ describe('aula', () => {
   });
   test('un alumno no administra', async () => {
     for (const n of ['empresa', 'dossier']) assert.equal((await get(n, '', alumno)).status, 403);
+    assert.equal((await get('dossier', '?pieza=kit', alumno)).status, 403);
     assert.equal((await post('invitar', { emails: ['x@x.test'], itinerario: 'general' }, alumno)).status, 403);
   });
   test('sin todos los módulos o sin nombre no hay examen', async () => {
@@ -130,8 +131,10 @@ describe('aula', () => {
   });
   test('dossier: pide los datos antes y luego sale', async () => {
     assert.equal((await get('dossier', '', admin)).status, 409);
+    assert.equal((await get('dossier', '?pieza=kit', admin)).headers.get('content-type'), 'application/pdf'); // el kit sale también sin datos
     assert.equal((await post('empresa', { sector: 'Taller mecánico', responsable: 'Gerencia', herramientas: [{ nombre: 'ChatGPT 🤖', uso: 'Redactar correos', datos: false }] }, admin)).status, 200);
     assert.equal((await get('dossier', '', admin)).headers.get('content-type'), 'application/pdf');
+    assert.equal((await get('dossier', '?pieza=kit', admin)).headers.get('content-type'), 'application/pdf');
   });
   test('portal de facturas solo para quien administra', async () => { assert.equal((await post('portal', {}, alumno)).status, 403); assert.match((await (await post('portal', {}, admin)).json()).url, /billing/); });
   test('con la licencia caducada se cierra el curso y siguen los certificados', async () => {
