@@ -3,7 +3,7 @@
   {
    "id": "cajones",
    "titulo": "¿En qué cajón va?",
-   "minutos": 8,
+   "minutos": 4,
    "intro": "Coloca cada uso en su cajón. Recuerda que cuenta para qué se usa, no qué herramienta es.",
    "pasos": [
     {
@@ -77,7 +77,7 @@
   {
    "id": "mi-lista",
    "titulo": "Repasa tu lista",
-   "minutos": 7,
+   "minutos": 6,
    "intro": "Recupera la lista de programas que hiciste en el módulo 1. Sigue guardada en su práctica.",
    "pasos": [
     {

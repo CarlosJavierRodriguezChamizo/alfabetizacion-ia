@@ -3,7 +3,7 @@
   {
    "id": "tarea-propia",
    "titulo": "Una tarea tuya, de principio a fin",
-   "minutos": 8,
+   "minutos": 11,
    "intro": "Elige algo que tengas que escribir esta semana: un correo, un resumen o un aviso.",
    "pasos": [
     {
@@ -73,7 +73,7 @@
   {
    "id": "que-delegar",
    "titulo": "Qué delegarías y qué no",
-   "minutos": 6,
+   "minutos": 7,
    "intro": "Seis tareas reales. Decide en cada una si se la darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada de cada caso.",
    "pasos": [
     {
@@ -162,7 +162,7 @@
   {
    "id": "decision-propia",
    "titulo": "Una decisión sobre la mesa",
-   "minutos": 8,
+   "minutos": 11,
    "intro": "Toma una decisión que tengas pendiente. Sin nombres ni cifras confidenciales.",
    "pasos": [
     {
@@ -232,7 +232,7 @@
   {
    "id": "que-autorizar",
    "titulo": "Qué autorizarías en tu empresa",
-   "minutos": 6,
+   "minutos": 7,
    "intro": "Seis cosas que te puede pedir tu equipo. Decide en cada una qué contestas. Al enviar, verás la respuesta comentada.",
    "pasos": [
     {
@@ -321,7 +321,7 @@
   {
    "id": "correo-propio",
    "titulo": "Un correo de ventas que suene a ti",
-   "minutos": 8,
+   "minutos": 11,
    "intro": "Elige a un cliente al que tengas que escribir esta semana. Sin su nombre ni el de su empresa.",
    "pasos": [
     {
@@ -391,7 +391,7 @@
   {
    "id": "cazar-adornos",
    "titulo": "Qué publicarías y qué no",
-   "minutos": 6,
+   "minutos": 7,
    "intro": "Seis encargos de ventas y marketing. Decide en cada uno si se lo darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada.",
    "pasos": [
     {
@@ -480,7 +480,7 @@
   {
    "id": "formula-propia",
    "titulo": "Una fórmula que te quite trabajo",
-   "minutos": 8,
+   "minutos": 12,
    "intro": "Piensa en algo que haces a mano en una hoja de cálculo. Descríbelo: no pegues ni una fila real.",
    "pasos": [
     {
@@ -550,7 +550,7 @@
   {
    "id": "que-no-entra",
    "titulo": "Qué entra y qué se queda en casa",
-   "minutos": 6,
+   "minutos": 7,
    "intro": "Seis tareas reales. Decide en cada una si se la darías a un asistente de IA y cómo. Al enviar, verás la respuesta comentada de cada caso.",
    "pasos": [
     {
@@ -639,7 +639,7 @@
   {
    "id": "queja-propia",
    "titulo": "La queja de la semana",
-   "minutos": 8,
+   "minutos": 11,
    "intro": "Recuerda una queja o una duda reciente. Cuéntala de memoria, sin nada que identifique a la persona.",
    "pasos": [
     {
@@ -709,7 +709,7 @@
   {
    "id": "quien-contesta",
    "titulo": "Quién contesta a esto",
-   "minutos": 6,
+   "minutos": 7,
    "intro": "Seis mensajes de clientes. Decide si usarías un asistente para preparar la respuesta y cómo. Al enviar, verás la respuesta comentada.",
    "pasos": [
     {

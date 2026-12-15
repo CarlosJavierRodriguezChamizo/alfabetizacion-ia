@@ -13,6 +13,8 @@ import type { ClaveFaq } from '../data/faq';
 import { EVALUACION, HORAS_CURSO, horasTexto } from '../consts';
 const claves: ClaveFaq[] = ['tecnico', 'duracion', 'obligatorio', 'chatgpt', 'certificado'];
 const modulos = indice as { slug: string; numero: string; titulo: string; duracion_min: number; objetivos: string[] }[];
+import { BIBLIOTECA as PETICIONES } from '../generado/curso';
+const BIBLIOTECA = PETICIONES.length;
 ---
 <Base titulo="Curso de IA para empresas | Alfabetización en IA" descripcion="Curso de alfabetización en IA para empresas: ocho módulos con casos para dirección, ventas, administración y atención al cliente. Con certificado verificable." jsonld={[cursoLd, faqLd(claves)]} migas={[['Curso de IA para empresas', '/curso']]}>
   <section class="hoja grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-14">
@@ -22,7 +24,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
     <Ilustracion nombre="equipo" prioridad class="rounded-md" />
   </section>
   <div class="border-y border-linea"><div class="hoja py-7"><h2 class="sr-only">En resumen</h2><dl class="grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-3">
-      {[['Módulos', String(modulos.length)], ['Tiempo', `${String(HORAS_CURSO).replace('.', ',')} horas, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
+      {[['Módulos', String(modulos.length)], ['Tiempo', `${horasTexto(HORAS_CURSO)}, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
   </dl></div></div>
   <section class="seccion banda" aria-labelledby="temario"><div class="hoja">
     <h2 id="temario">Temario, módulo a módulo</h2>
@@ -42,7 +44,14 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
           {[['Dirección', 'Resumir informes, preparar decisiones, elegir herramientas y saber qué delegar'], ['Comercial y marketing', 'Propuestas, correos de seguimiento, textos para la web y redes sin inventar datos'], ['Administración y RRHH', 'Hojas de cálculo, reclamar facturas, actas, ofertas de empleo sin filtrar personas con IA'], ['Atención al cliente', 'Respuestas tipo, quejas difíciles, guías internas y cuándo pasar a una persona'], ['General', 'Correo, resúmenes y documentos, para cualquier puesto']].map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}
         </tbody></table>
   </div></section>
-  <section class="seccion banda" aria-labelledby="herramientas"><div class="hoja">
+  <section class="seccion banda" aria-labelledby="despues"><div class="hoja">
+    <h2 id="despues">Y para el día a día, cuando acaba el curso</h2>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <div><h3>Biblioteca de {BIBLIOTECA} peticiones</h3><p class="mt-2">Dieciséis por puesto, listas para copiar: rellenas los huecos y las pegas en la herramienta que uséis. Cada una dice qué comprobar en la respuesta. Todas probadas antes de publicarlas.</p></div>
+      <div><h3>Kit para quien lo pone en marcha</h3><p class="mt-2">Un PDF con los datos de tu empresa: guion para presentarlo al equipo en diez minutos, plan de 30 días, cartel con las normas para colgar y hoja para aprobar herramientas nuevas.</p></div>
+    </div>
+  </div></section>
+  <section class="seccion" aria-labelledby="herramientas"><div class="hoja">
     <h2 id="herramientas">Con las herramientas que ya usáis</h2>
     <p class="mt-4">El curso no vende ningún programa. Lo que se aprende vale para ChatGPT, Copilot, Claude o Gemini.</p>
     <div class="mt-8 grid gap-10 md:grid-cols-2">
@@ -51,7 +60,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
     </div>
     <p class="etiqueta mt-6">Alfabetización en IA no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
   </div></section>
-  <section class="seccion" aria-labelledby="papel"><div class="hoja">
+  <section class="seccion banda" aria-labelledby="papel"><div class="hoja">
     <h2 id="papel">Lo que queda por escrito</h2>
     <div class="mt-8 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
       <Certificado ejemplo nombre="Nombre y apellidos" empresa="Tu empresa, S. L." fecha="día del examen" codigo="ALF-XXXXX-XXXXX" />
@@ -61,7 +70,7 @@ const modulos = indice as { slug: string; numero: string; titulo: string; duraci
         <div class="mt-3"><ListaVisto items={['Registro de formación: persona, itinerario, fecha, horas, contenidos y nota', 'Política de uso de IA rellenada con vuestros datos', 'Inventario de las herramientas de IA que usáis y para qué', 'Fecha de la próxima revisión']} /></div></div>
     </div>
   </div></section>
-  <section class="seccion banda" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><p class="mt-4">Todos los planes llevan el curso completo. <a href="/precios">Precios y condiciones</a>.</p><div class="mt-9"><TablaPlan /></div></div></section>
+  <section class="seccion" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><p class="mt-4">Todos los planes llevan el curso completo. <a href="/precios">Precios y condiciones</a>.</p><div class="mt-9"><TablaPlan /></div></div></section>
   <Faq claves={claves} />
   <BarraAccion href="/diagnostico">Ver qué nos falta, gratis</BarraAccion>
 </Base>

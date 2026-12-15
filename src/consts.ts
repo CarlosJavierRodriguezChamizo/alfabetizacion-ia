@@ -51,7 +51,7 @@ export const GARANTIA_DIAS = 14;
 export const IVA_PCT = 21;
 
 /** Horas declaradas en certificados. generar.mjs falla si no cuadran con los módulos. */
-export const HORAS_CURSO = 3.5;
+export const HORAS_CURSO = 3.25;
 export const VERSION_CURSO = '2026.12';
 
 export const EVALUACION = { preguntas: 10, notaMinima: 70, minutos: 15 };
@@ -73,7 +73,9 @@ export const PAGINAS = { plantilla: false, partners: false };
 
 export const horasTexto = (h: number) => {
   const e = Math.floor(h);
-  return h % 1 ? `${e} horas y media` : `${e} horas`;
+  const resto = ({ 0.25: ' y cuarto', 0.5: ' y media', 0.75: ' y tres cuartos' } as Record<number, string>)[h - e];
+  if (h % 1 && !resto) throw new Error(`horasTexto: ${h} no es un cuarto de hora`);
+  return `${e} horas${resto ?? ''}`;
 };
 export const euros = (cent: number) =>
   new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' as unknown as boolean, minimumFractionDigits: cent % 100 ? 2 : 0 }).format(cent / 100);

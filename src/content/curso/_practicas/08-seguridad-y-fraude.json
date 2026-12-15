@@ -3,7 +3,7 @@
   {
    "id": "mensaje",
    "titulo": "Lee este mensaje",
-   "minutos": 8,
+   "minutos": 5,
    "intro": "Es inventado, pero se parece mucho a los de verdad. Léelo despacio, como si te hubiera llegado a ti.",
    "material": "Buenos días, soy Javier. Estoy entrando en una reunión con los abogados y no puedo hablar. Necesito que hagas antes de las 12:00 una transferencia de 8.450 € a este proveedor, te paso la cuenta. Es por la compra de la nave, todavía no lo sabe nadie del equipo, así que discreción. Confírmame por aquí cuando esté. Gracias, te debo una.",
    "pasos": [

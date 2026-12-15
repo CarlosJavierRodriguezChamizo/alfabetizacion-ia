@@ -7,7 +7,7 @@ en lo que se contradigan.
 - Cada módulo dice 25 minutos (el 5, 20): unos 4 son lectura y entre 14 y 18, ejercicios que nadie guía ni corrige.
 - Leído entero, el curso son unos 30 minutos. Con los ejercicios hechos y el examen, unas 3 horas.
 - Con un clic en «marcar como hecho» se pasa de módulo sin haber practicado.
-- La web y los certificados dicen 3,5 horas. **No se vende hasta que sea verdad.**
+- La web y los certificados decían 3,5 horas. Corregido a 3 horas y cuarto el 15-12-2026 (ver «Orden de trabajo», punto 4).
 
 ## Cómo queda cada módulo: 25 minutos que se pueden comprobar
 
@@ -17,7 +17,7 @@ en lo que se contradigan.
 | Lectura | 4 | El texto de ahora, como apunte para consultar |
 | Práctica guiada | 12 | Dentro del aula, por pasos, con lo escrito guardado y una solución comentada |
 
-Ocho módulos de 25 minutos y 15 de examen: 3,5 horas. La duración de los vídeos se mide del archivo, no se
+Ocho módulos de 20 a 29 minutos y 15 de examen: 3 horas y cuarto (196 minutos medidos el 15-12-2026). La duración de los vídeos se mide del archivo, no se
 escribe a mano. Si un módulo se queda corto, se cambia la cifra publicada, no se redondea.
 
 ### Vídeos
@@ -70,4 +70,4 @@ industria, clínicas y servicios.
 1. ✔ Módulo 2 completo (vídeos, prácticas guiadas y peticiones del puesto). Vídeos aprobados por el propietario el 11-12-2026.
 2. ✔ Los otros siete módulos con ese molde (11-12-2026): 28 vídeos y 14 prácticas.
 3. ✔ Biblioteca entera: 80 peticiones, 16 por puesto y 20 por tipo de empresa, todas probadas (14-12-2026). ✔ Kit de gerencia en PDF desde el panel de empresa (14-12-2026).
-4. Comprobar los minutos reales y ponerlo en `/curso`, `/precios` y el certificado.
+4. ✔ Minutos comprobados (15-12-2026): vídeos 51 min (medidos del archivo), lectura 28 (a 180 palabras por minuto), prácticas 102 (lectura a 200 palabras por minuto, 1 min por parte de una petición, 3 min para probarla en la herramienta, 2 min por respuesta escrita, medio minuto por pregunta de marcar) y examen 15: 196 min. La web y los certificados pasan de 3,5 h a 3 horas y cuarto. Falta cronometrar a dos o tres personas reales y ajustar si hace falta. Biblioteca y kit anunciados en `/curso` y `/precios`; los vídeos y el directo, no, hasta que estén.

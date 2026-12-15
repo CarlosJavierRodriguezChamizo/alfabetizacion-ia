@@ -3,7 +3,7 @@
   {
    "id": "pillarla",
    "titulo": "Pillarla en un error",
-   "minutos": 8,
+   "minutos": 6,
    "intro": "Primero, con una respuesta que hemos escrito nosotros y que lleva un fallo puesto a propósito. Después, con las de tu asistente.",
    "material": "Una factura con fecha 15 de enero de 2027 y pago a 60 días vence el 15 de marzo de 2027. Enero tiene 31 días y febrero, 28.",
    "pasos": [
@@ -49,7 +49,7 @@
   {
    "id": "mi-mesa",
    "titulo": "La IA que ya tienes en la mesa",
-   "minutos": 7,
+   "minutos": 6,
    "intro": "Haz la lista de los programas que abriste ayer. Se queda guardada aquí: la volverás a usar en el módulo 6.",
    "pasos": [
     {

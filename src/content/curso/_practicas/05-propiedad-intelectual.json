@@ -3,7 +3,7 @@
   {
    "id": "se-puede",
    "titulo": "¿Se puede o no?",
-   "minutos": 6,
+   "minutos": 4,
    "intro": "Cinco casos de una semana cualquiera. Al enviar verás qué diríamos nosotros en cada uno.",
    "pasos": [
     {
@@ -72,7 +72,7 @@
   {
    "id": "describir",
    "titulo": "Describir sin copiar",
-   "minutos": 5,
+   "minutos": 10,
    "intro": "Piensa en un cartel o una publicación que te guste. Descríbelo sin nombrar a quien lo hizo. Esa descripción es tu petición.",
    "pasos": [
     {

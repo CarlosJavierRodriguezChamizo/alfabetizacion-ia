@@ -126,7 +126,7 @@ describe('aula', () => {
     for (const t of [alumno, admin]) { const r = await get('certificado', `?codigo=${codigo}`, t); assert.equal(r.headers.get('content-type'), 'application/pdf'); assert.equal(Buffer.from(await r.arrayBuffer()).subarray(0, 5).toString(), '%PDF-'); }
     assert.equal((await get('certificado', `?codigo=${codigo}`)).status, 401);
     const v = await (await get('certificado', `?codigo=${codigo.toLowerCase()}&verificar=1`)).json();
-    assert.equal(v.nombre, 'Ana Núñez Íñigo'); assert.equal(v.horas, 3.5); assert.equal(v.usuario_id, undefined); assert.equal(v.email, undefined);
+    assert.equal(v.nombre, 'Ana Núñez Íñigo'); assert.equal(v.horas, 3.25); assert.equal(v.usuario_id, undefined); assert.equal(v.email, undefined);
     assert.equal((await get('certificado', '?codigo=ALF-AAAAA-AAAAA&verificar=1')).status, 404);
   });
   test('dossier: pide los datos antes y luego sale', async () => {

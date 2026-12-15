@@ -3,7 +3,7 @@
   {
    "id": "sin-rastro",
    "titulo": "Deja este correo sin rastro",
-   "minutos": 8,
+   "minutos": 5,
    "intro": "Ha llegado a una clínica. Es inventado. Quieres ayuda para contestarlo, así que antes hay que limpiarlo.",
    "material": "Hola, soy Andrés Molina, del 3.º B de la calle Olmo 14. Mi hijo Leo, de 6 años, tiene alergia al látex y el martes le atendisteis con guantes de látex. He llamado tres veces al 612 000 111. Quiero hablar con la doctora Sanz.",
    "pasos": [
@@ -55,7 +55,7 @@
   {
    "id": "historial",
    "titulo": "Revisa tu historial",
-   "minutos": 7,
+   "minutos": 5,
    "intro": "Abre el historial de la herramienta que uses y repasa las últimas diez conversaciones. No copies aquí nada de lo que encuentres.",
    "pasos": [
     {
