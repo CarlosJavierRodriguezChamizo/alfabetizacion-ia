@@ -299,6 +299,11 @@ describe('afiliados', () => {
     d = s.stripeRecibido.slice(m).find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
     assert.equal(d.get('allow_promotion_codes'), 'true'); assert.equal(d.get('metadata[ref]'), null);
   });
+  test('la web comprueba el cupón antes de pagar para avisar del descuento, sin datos del afiliado', async () => {
+    assert.deepEqual(await (await get('afiliados', '?cupon=perez')).json(), { valido: true, codigo: 'PEREZ', pct: 10 });
+    assert.deepEqual(await (await get('afiliados', '?cupon=NOEXISTE')).json(), { valido: false });
+    assert.deepEqual(await (await get('afiliados', '?cupon=<x>')).json(), { valido: false });
+  });
   test('la venta con cupón da al afiliado el 10 % de lo pagado sin IVA, con o sin enlace', async () => {
     await webhook(eventoPago({ sesion: 'cs_af1', evento: 'evt_af1', email: 'jefe@clinica.test', empresa: 'Clínica Sol', cliente: 'cus_af1', ref: 'PEREZ', total: 21671, iva: 3761, descuento: 1990 }));
     s.estado.codigoTecleado = 'PEREZ';

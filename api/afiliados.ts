@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { cuerpo, env, ErrorPublico, json, limitar, manejar } from '../src/lib/servidor/http.js';
 import { enlaceAcceso, rpc, sesion } from '../src/lib/servidor/db.js';
 import { enviar } from '../src/lib/servidor/correo.js';
+import { stripe } from '../src/lib/servidor/stripe.js';
 
 const texto = (min: number, max: number) => z.string().trim().min(min).max(max);
 const CODIGO = /^[A-Z0-9-]{3,24}$/;
@@ -34,8 +35,16 @@ export const POST = manejar('afiliados', async (req) => {
   return json({ ok: true });
 });
 
-/** Panel del afiliado: sus ventas, sin datos de personas. */
+/** Con ?cupon=CODIGO (público): dice si el código está activo, para avisar del descuento antes de pagar.
+ *  Sin él: el panel del afiliado, con sus ventas y sin datos de personas. */
 export const GET = manejar('afiliados', async (req) => {
+  const cupon = new URL(req.url).searchParams.get('cupon')?.trim().toUpperCase();
+  if (cupon !== undefined) {
+    if (!CODIGO.test(cupon)) return json({ valido: false });
+    await limitar(req, 'cupon', 60, 3600);
+    const [p] = (await stripe().promotionCodes.list({ code: cupon, active: true, limit: 1 })).data;
+    return json(p ? { valido: true, codigo: p.code, pct: 10 } : { valido: false });
+  }
   const token = req.headers.get('authorization')?.replace(/^Bearer /, '');
   const id = token ? await sesion(token) : null;
   if (!id) throw new ErrorPublico(401, 'Tu sesión ha caducado. Vuelve a entrar con tu correo.');

@@ -56,6 +56,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
         </div>
       </div>
     </header>
+    {!aula && <div class="hoja pt-4" data-aviso-cupon hidden><p class="aviso aviso--ok" role="status" data-texto></p></div>}
     <main id="contenido"><slot /></main>
     <footer class="bg-azul-noche py-12 text-blanco">
       <div class="hoja grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[5fr_4fr_3fr]">
@@ -67,8 +68,8 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
       </div>
     </footer>
     <script>
-      import { guardarCupon } from '../lib/cliente/cupon';
-      guardarCupon();
+      import { avisarCupon, guardarCupon } from '../lib/cliente/cupon';
+      guardarCupon(); avisarCupon();
       // Lo que llega desde abajo al hacer scroll recibe `en-vista` una vez; lo que ya se ve al cargar no se mueve.
       let primera = true;
       const o = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { if (!primera) e.target.classList.add('en-vista'); o.unobserve(e.target); } }); primera = false; });
