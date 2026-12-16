@@ -8,7 +8,7 @@ const CTAS = {
   diagnostico: DIAG,
   precios: { texto: 'Formad a todo el equipo y guardad el dossier que lo demuestra. Un precio por empresa.', boton: 'Ver planes y precios', href: '/precios' },
   plantilla: PAGINAS.plantilla ? { texto: 'Descarga la plantilla de política de uso de IA y adáptala a tu empresa.', boton: 'Descargar la plantilla', href: '/recursos/politica-de-uso-de-ia' } : DIAG,
-  partners: PAGINAS.partners ? { texto: '¿Llevas una asesoría? Ofrece esta formación a tus clientes.', boton: 'Ver el programa para asesorías', href: '/para-asesorias' } : DIAG,
+  partners: PAGINAS.partners ? { texto: '¿Asesoras a pymes? Recomienda el curso con tu código: tu cliente paga un 10 % menos y tú cobras un 10 %.', boton: 'Ver el programa de afiliados', href: '/afiliados' } : DIAG,
 };
 const c = CTAS[Astro.props.tipo] ?? DIAG;
 ---

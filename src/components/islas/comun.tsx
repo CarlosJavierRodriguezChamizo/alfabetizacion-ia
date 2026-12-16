@@ -15,16 +15,16 @@ export function ConPerfil({ children }: { children: (p: MiPerfil, recargar: () =
   return <>{children(p, cargar)}</>;
 }
 
-export function PedirEnlace({ titulo = 'Entra con tu correo' }: { titulo?: string }) {
+export function PedirEnlace({ titulo = 'Entra con tu correo', afiliado }: { titulo?: string; afiliado?: boolean }) {
   const [estado, setEstado] = useState<'libre' | 'enviando' | 'hecho'>('libre');
   const [error, setError] = useState('');
-  if (estado === 'hecho') return <div role="status"><h1>Mira tu correo</h1><p className="mt-5">Si ese correo tiene una plaza, en un minuto te llega un botón para entrar. Sirve una sola vez. Si no llega, revisa el correo no deseado o comprueba con tu empresa con qué dirección te apuntaron.</p></div>;
+  if (estado === 'hecho') return <div role="status"><h1>Mira tu correo</h1><p className="mt-5">{afiliado ? 'Si ese correo es de un afiliado activo, en un minuto te llega un botón para abrir tu panel. Sirve una sola vez. Si no llega, revisa el correo no deseado.' : <>Si ese correo tiene una plaza, en un minuto te llega un botón para entrar. Sirve una sola vez. Si no llega, revisa el correo no deseado o comprueba con tu empresa con qué dirección te apuntaron.</>}</p></div>;
   return (
     <form data-tarea-principal onSubmit={async (e) => {
       e.preventDefault(); setEstado('enviando'); setError('');
       const f = new FormData(e.currentTarget);
       try {
-        const r = await fetch('/api/acceso', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: f.get('email'), web: f.get('web') }) });
+        const r = await fetch(afiliado ? '/api/afiliados' : '/api/acceso', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...(afiliado && { accion: 'acceso' }), email: f.get('email'), web: f.get('web') }) });
         if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
         setEstado('hecho');
       } catch (x) { setError(mensaje(x)); setEstado('libre'); }

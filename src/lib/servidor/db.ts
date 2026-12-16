@@ -29,11 +29,11 @@ export async function enlacesVideo(archivos: string[]): Promise<(string | null)[
 /** Crea el usuario si no existe y devuelve un enlace de un solo uso.
  *  El enlace lleva a una página con un botón: así los antivirus de correo que abren
  *  enlaces por su cuenta no lo gastan. El código va tras la almohadilla y no llega a logs. */
-export async function enlaceAcceso(email: string): Promise<{ id: string; url: string }> {
+export async function enlaceAcceso(email: string, destino?: '/afiliados/panel'): Promise<{ id: string; url: string }> {
   const { data, error } = await supabase().auth.admin.generateLink({ type: 'magiclink', email });
   if (error || !data.user || !data.properties) throw new Error(`enlace de acceso: ${error?.code ?? 'sin datos'}`);
   const { hashed_token, verification_type } = data.properties;
-  return { id: data.user.id, url: `${sitio()}/aula/entrar#c=${hashed_token}&t=${verification_type}` };
+  return { id: data.user.id, url: `${sitio()}/aula/entrar#c=${hashed_token}&t=${verification_type}${destino ? `&d=${destino}` : ''}` };
 }
 
 export const sitio = () => process.env.SITE_ORIGIN ?? 'https://alfabetizacionenia.com';

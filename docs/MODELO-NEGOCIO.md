@@ -51,7 +51,7 @@ profesional con nombre detrás (docente de ESIC y EIG).
 | **Plan Grande** (51-250) | 999 €/año | Lo anterior + itinerario de dirección + revisión de la política por el propietario |
 | Extra: **Sesión en directo** (2 h, online, para el equipo) | 449 € | Taller práctico con sus herramientas y sus casos |
 | Extra: **Diagnóstico de implantación de IA** | 749 € | Entrevista + informe: qué automatizar, con qué herramienta, en qué orden. Puerta a consultoría a medida |
-| **Partners** | 20 % de comisión el primer año | Enlace de referido, kit de difusión, panel de comisiones |
+| **Afiliados** | 10 % de comisión sobre la primera compra (sin IVA); su cliente paga un 10 % menos el primer año | Código y enlace propios, panel de ventas y comisiones. Decidido por el propietario el 16-12-2026 |
 
 Decidido por el propietario el 11-12-2026: los tres planes llevan todo lo «en preparación» (`docs/PLAN-CURSO.md`) y los
 precios se mantienen hasta las 10 primeras ventas. La web no lo anuncia hasta que exista.
@@ -85,7 +85,7 @@ cualificadas/mes, o su equivalente en ventas por partners.
 
 ## 6. Canales, por orden de prioridad
 
-1. **Partners (asesorías y gestorías).** Es el canal con más dinero por hora: una
+1. **Afiliados (asesorías, gestorías y consultores).** Es el canal con más dinero por hora: una
    asesoría con 80 clientes vale más que 10.000 visitas. Primer encargo del CEO.
 2. **LinkedIn (página de empresa)** — 3 publicaciones por semana con aprobación del
    propietario (`ROUTINE_LINKEDIN.md`). Formato estrella: "así no / así sí".

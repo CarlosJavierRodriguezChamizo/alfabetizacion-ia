@@ -63,10 +63,12 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
           <p class="mt-3">Formación en alfabetización en IA para pymes. Lo lleva {TITULAR.nombre}, {TITULAR.cargo.charAt(0).toLowerCase() + TITULAR.cargo.slice(1)}.</p>
           <p class="mt-3 text-[length:var(--t-xs)]">Las ilustraciones de esta web están generadas con IA.</p>
           <p class="mt-3"><a class="inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`mailto:${CORREO}`}>{CORREO}</a>{TITULAR.telefono && <a class="ml-5 inline-flex min-h-[44px] items-center font-bold !text-blanco" href={`tel:${TITULAR.telefono.replace(/\s/g, '')}`}>{TITULAR.telefono}</a>}</p></div>
-        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/diagnostico', 'Diagnóstico gratis'], ['/blog', 'Blog'], ['/certificado', 'Comprobar un certificado'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}{medible && col[0][0] === '/transparencia-ia' && <li><button type="button" data-cookies-abrir class="inline-flex min-h-[44px] items-center py-1.5 text-left leading-snug underline underline-offset-[3px]">Cambiar cookies</button></li>}</ul>)}
+        {[[['/curso', 'El curso'], ['/precios', 'Precios'], ['/diagnostico', 'Diagnóstico gratis'], ['/blog', 'Blog'], ['/certificado', 'Comprobar un certificado'], ['/afiliados', 'Programa de afiliados'], ['/sobre', 'Quién está detrás']], [['/transparencia-ia', 'Cómo usamos la IA'], ['/condiciones', 'Condiciones'], ['/privacidad', 'Privacidad'], ['/cookies', 'Cookies'], ['/aviso-legal', 'Aviso legal']]].map((col) => <ul>{col.map(([h, t]) => <li><a href={h} class="inline-flex min-h-[44px] items-center py-1.5 leading-snug !text-blanco">{t}</a></li>)}{medible && col[0][0] === '/transparencia-ia' && <li><button type="button" data-cookies-abrir class="inline-flex min-h-[44px] items-center py-1.5 text-left leading-snug underline underline-offset-[3px]">Cambiar cookies</button></li>}</ul>)}
       </div>
     </footer>
     <script>
+      import { guardarCupon } from '../lib/cliente/cupon';
+      guardarCupon();
       // Lo que llega desde abajo al hacer scroll recibe `en-vista` una vez; lo que ya se ve al cargar no se mueve.
       let primera = true;
       const o = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { if (!primera) e.target.classList.add('en-vista'); o.unobserve(e.target); } }); primera = false; });

@@ -35,7 +35,9 @@ Cada página marca su tarea principal con `data-tarea-principal` (lo revisa
 | `/diagnostico` | Completar el diagnóstico | Isla interactiva, una pregunta por pantalla en móvil. Resultado: nivel de riesgo, qué le falta, plan recomendado y botón de compra. Pide email solo al final y es opcional (para recibir el informe en PDF) |
 | `/curso` | Comprar el plan adecuado | Temario por módulos y por rol, duración, qué incluye el dossier, certificado de ejemplo, FAQ, garantía |
 | `/precios` | Comprar | `TablaPlan` con los 3 planes + extras. Precio sin IVA y con IVA |
-| `/para-asesorias` | Darse de alta como partner | Programa de prescriptores (ver modelo de negocio) |
+| `/afiliados` | Solicitar el alta como afiliado | Programa, condiciones y formulario |
+| `/afiliados/panel` | Ver ventas y comisiones | Solo el afiliado activo; entra con enlace mágico |
+| `/aula/afiliados` | Aprobar, pagar y dar de baja afiliados | Solo el propietario (rol `owner`) |
 | `/sesion-en-directo` | Reservar sesión | Extra de pago; reserva tras pago (enlace a agenda) |
 | `/implantacion` | Pedir diagnóstico de implantación | Servicio de consultoría; formulario cualificador |
 | `/blog`, `/blog/[slug]` | Leer y pasar al diagnóstico | Listado con título, resumen y tiempo de lectura, sin miniaturas |
@@ -53,8 +55,8 @@ Cada página marca su tarea principal con `data-tarea-principal` (lo revisa
 
 ### 2.1 Compra (empresa)
 1. `/precios` o resultado del diagnóstico → botón del plan → `POST /api/checkout`
-   con `plan` (y `ref` de partner si llegó por un enlace con `?ref=`; se guarda en
-   cookie técnica de 60 días).
+   con `plan` (y `cupon` de afiliado si llegó por un enlace con `?cupon=`; se guarda en
+   el almacenamiento local 60 días). Si el código existe en Stripe, se aplica solo.
 2. `api/checkout` crea una Stripe Checkout Session (`mode: payment` para el pago anual;
    se deja preparada la variante `subscription` tras un flag en `src/consts.ts`),
    pide NIF/CIF y razón social (`tax_id_collection`), dirección de facturación y
@@ -109,11 +111,16 @@ previa, si hay política escrita). Resultado inmediato en pantalla, sin email. E
 opcional para recibir el informe en PDF y la plantilla de política. Guarda `lead`
 (con consentimiento explícito y separado para comunicaciones comerciales).
 
-### 2.7 Partners (asesorías, gestorías, consultoras)
-Alta en `/para-asesorias` → `partner` pendiente → el propietario lo aprueba en
-`/admin` → recibe su enlace `?ref=CODIGO` y un kit (texto para su newsletter,
-LinkedIn y correo a clientes). El webhook atribuye ventas; `/admin` muestra comisiones
-del mes.
+### 2.7 Afiliados (decisión del propietario, 16-12-2026)
+Solicitud en `/afiliados` (propone su código) → `partners` pendiente y aviso al propietario →
+el propietario lo aprueba en `/aula/afiliados` (puede cambiar el código) → se crea en Stripe un
+código promocional del cupón `afiliados-10` (10 %, solo el primer pago, solo los tres planes) y
+el afiliado recibe por correo su código, su enlace `/?cupon=CODIGO` y el acceso a `/afiliados/panel`.
+El webhook atribuye la venta por `metadata.ref` (enlace) o por el código tecleado en la pasarela, y
+crea un `referido` con el 10 % de lo pagado sin IVA. Renovaciones: sin descuento ni comisión.
+Comisión pendiente 14 días (garantía); una devolución completa (`charge.refunded`) la anula;
+después queda «a pagar». Pago mensual por transferencia contra factura del afiliado; el
+propietario la marca pagada. La baja desactiva el código; lo ganado se sigue debiendo.
 
 ### 2.8 Renovación (suscripción anual, decidido por el propietario el 16-12-2026)
 Los planes se cobran con una suscripción anual de Stripe (`COBRO_SUSCRIPCION = true`, precios recurrentes).
@@ -140,7 +147,8 @@ Los planes se cobran con una suscripción anual de Stripe (`COBRO_SUSCRIPCION = 
 | `evaluacion` | POST | Corrige el test en servidor (las respuestas nunca viajan al cliente) |
 | `certificado` | GET | PDF del certificado (alumno dueño o admin de su empresa) |
 | `dossier` | GET | PDF del dossier (admin de la empresa) |
-| `partner-alta` | POST | Solicitud de partner |
+| `afiliados` | GET/POST | Solicitud, enlace de acceso y panel del afiliado |
+| `admin-afiliados` | GET/POST | Solo propietario: listar, aprobar, rechazar, pagar, dar de baja |
 | `contacto` | POST | Formulario de implantación (cualificador) |
 | `acceso` | POST | Enlace de acceso para quien ya tiene plaza (misma respuesta si no la tiene) |
 | `perfil` | GET/POST | Datos del aula de la persona; guarda su nombre |

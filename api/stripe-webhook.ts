@@ -20,6 +20,12 @@ export async function POST(req: Request): Promise<Response> {
         return await alta(evento, evento.data.object as Stripe.Checkout.Session);
       case 'invoice.paid': return await renovacion(evento, evento.data.object as Stripe.Invoice);
       case 'invoice.payment_failed': return await impago(evento.data.object as Stripe.Invoice);
+      case 'charge.refunded': {
+        // Devolución completa (garantía): la comisión del afiliado, si la había y no se ha pagado, se anula.
+        const c = evento.data.object as Stripe.Charge;
+        if (c.refunded && c.customer) await rpc('anular_comision', { p: { customer_id: idDe(c.customer) } });
+        return json({ ok: true });
+      }
       case 'customer.subscription.updated': case 'customer.subscription.deleted': {
         const sub = evento.data.object as Stripe.Subscription;
         const cancelada = evento.type === 'customer.subscription.deleted' || sub.cancel_at_period_end || !!sub.cancel_at;
@@ -48,12 +54,19 @@ async function alta(evento: Stripe.Event, s: Stripe.Checkout.Session): Promise<R
   if (!plan || !email) return json({ ok: true }); // cobro de Stripe ajeno a los planes
 
   const c = s.customer_details!;
+  // El cupón llega en metadata si vino por el enlace del afiliado; si lo tecleó en la pasarela, se busca en la sesión.
+  let ref = s.metadata?.ref ?? null;
+  if (!ref && (s.total_details?.amount_discount ?? 0) > 0) {
+    const completa = await stripe().checkout.sessions.retrieve(s.id, { expand: ['discounts.promotion_code'] });
+    const pc = completa.discounts?.find((d) => d.promotion_code)?.promotion_code;
+    ref = (pc && typeof pc === 'object' ? pc.code : null) ?? null;
+  }
   const r = await rpc<{ nuevo: boolean; pedido_id: string; empresa_id: string; bienvenida_enviada: boolean }>('registrar_pago', { p: {
     session_id: s.id, event_id: evento.id, email, plan: plan.id, plazas: plan.plazas, meses: VIGENCIA_MESES,
     razon_social: (c as { business_name?: string | null }).business_name || c.name || email, cif: c.tax_ids?.[0]?.value ?? null,
     customer_id: typeof s.customer === 'string' ? s.customer : s.customer?.id ?? null,
     importe_cent: (s.amount_total ?? 0) - (s.total_details?.amount_tax ?? 0), iva_cent: s.total_details?.amount_tax ?? 0,
-    ref: s.metadata?.ref ?? null, origen: s.metadata?.origen ?? null,
+    ref, origen: s.metadata?.origen ?? null,
   } });
   if (s.subscription) await rpc('estado_suscripcion', { p: { customer_id: idDe(s.customer), subscription_id: idDe(s.subscription), renovacion: 'automatica' } });
   if (r.bienvenida_enviada) return json({ ok: true, repetido: true });

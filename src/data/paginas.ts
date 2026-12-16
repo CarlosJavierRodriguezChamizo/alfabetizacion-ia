@@ -10,6 +10,7 @@ export const PAGINAS_FIJAS: Pagina[] = [
   { ruta: '/transparencia-ia', fecha: '2026-12-11' },
   { ruta: '/condiciones', fecha: '2026-12-11' },
   { ruta: '/privacidad', fecha: '2026-12-11' },
-  { ruta: '/cookies', fecha: '2026-12-11' },
+  { ruta: '/cookies', fecha: '2026-12-16' },
+  { ruta: '/afiliados', fecha: '2026-12-16' },
   { ruta: '/aviso-legal', fecha: '2026-12-11' },
 ];

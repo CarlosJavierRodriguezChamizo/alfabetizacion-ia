@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Solicitud from '../components/islas/AfiliadoSolicitud';
+import { PLANES } from '../consts';
+import precios from '../generado/precios.json';
+const euros = (c: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 }).format(c / 100);
+const ejemplo = PLANES.map((p) => ({ nombre: p.nombre, base: (precios as Record<string, number>)[p.lookupKey] })).filter((p) => p.base);
+---
+<Base titulo="Programa de afiliados | Alfabetización en IA" descripcion="Recomienda el curso de IA para empresas con tu código: tu cliente paga un 10 % menos el primer año y tú cobras un 10 % de cada venta." migas={[['Programa de afiliados', '/afiliados']]}>
+  <div class="hoja"><section class="max-w-[820px] pb-12 pt-5 lg:pt-14">
+    <h1>Programa de afiliados</h1>
+    <p class="mt-5">Si asesoras a pymes, das formación o tienes una audiencia de empresas, puedes recomendar el curso con tu propio código. <strong>Tu cliente paga un 10 % menos el primer año y tú cobras un 10 % de lo que pague</strong>, sin IVA.</p>
+    <p class="mt-4">Tienes un panel donde ves cada empresa que ha comprado con tu código, su plan y tu comisión. <a href="/afiliados/panel">Entrar en mi panel</a>.</p>
+  </section></div>
+  <section class="seccion banda" aria-labelledby="cuanto"><div class="hoja max-w-[820px]">
+    <h2 id="cuanto">Cuánto se gana</h2>
+    {ejemplo.length > 0 && <table class="tabla mt-5"><thead><tr><th scope="col">Plan</th><th scope="col">Tu cliente paga (sin IVA)</th><th scope="col">Tu comisión</th></tr></thead><tbody>
+      {ejemplo.map((p) => <tr><th scope="row" class="font-normal">{p.nombre}</th><td data-col="Tu cliente paga (sin IVA)">{euros(p.base! * 0.9)}</td><td data-col="Tu comisión">{euros(Math.round(p.base! * 0.9 * 0.1))}</td></tr>)}
+    </tbody></table>}
+    <p class="mt-4">La comisión es por la primera compra de cada empresa. Las renovaciones de los años siguientes van a precio normal y sin comisión.</p>
+  </div></section>
+  <div class="hoja"><section class="seccion max-w-[820px]" aria-labelledby="condiciones">
+    <h2 id="condiciones">Condiciones del programa</h2>
+    <ul class="mt-5 list-disc space-y-2 pl-5">
+      <li><strong>Alta.</strong> Envías la solicitud y la revisamos a mano. Si la aprobamos, te llega por correo tu código y el acceso a tu panel.</li>
+      <li><strong>Qué cubre.</strong> Los tres planes del curso (Equipo, Empresa y Grande), en su primera compra. No cubre la sesión en directo ni el diagnóstico con consultor.</li>
+      <li><strong>Descuento.</strong> Un 10 % en el primer pago anual. Tu cliente lo obtiene con tu enlace, que lo aplica solo durante 60 días en ese navegador, o escribiendo tu código en la página de pago.</li>
+      <li><strong>Comisión.</strong> Un 10 % de lo que pague la empresa sin IVA, ya con el descuento.</li>
+      <li><strong>Cuándo se confirma.</strong> A los 14 días de la compra, cuando termina la garantía. Si la empresa pide la devolución dentro de ese plazo, la comisión se anula.</li>
+      <li><strong>Cómo se paga.</strong> Una vez al mes, por transferencia, contra tu factura por el importe que tu panel marque como listo para facturar.</li>
+      <li><strong>Cómo se difunde.</strong> Como quieras con tus clientes, en tu web, tu boletín o tus redes. No vale publicar el código en webs de cupones ni anunciarse en buscadores con la marca Alfabetización en IA. Tampoco presentarte como parte del equipo, ni prometer lo que el curso no da (por ejemplo, una certificación oficial o librarse de sanciones).</li>
+      <li><strong>Baja.</strong> Cualquiera de las dos partes puede terminarlo cuando quiera. Tu código deja de funcionar, y las comisiones ya generadas se pagan igualmente.</li>
+    </ul>
+  </section></div>
+  <div class="hoja"><section class="max-w-[820px] pb-20" aria-labelledby="solicitud">
+    <h2 id="solicitud">Solicitar el alta</h2>
+    <div class="mt-5" data-tarea-principal><Solicitud client:visible /></div>
+    <noscript><p class="aviso mt-6">El formulario necesita JavaScript. Si no puedes activarlo, escríbenos a hola@alfabetizacionenia.com.</p></noscript>
+  </section></div>
+</Base>

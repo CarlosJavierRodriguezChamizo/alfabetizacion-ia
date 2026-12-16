@@ -16,6 +16,7 @@ export default function Aula() {
           {p.certificado ? <Accion hacer={() => descargar(`certificado?codigo=${p.certificado!.codigo}`, `certificado-${p.certificado!.codigo}.pdf`)}>Descargar mi certificado</Accion>
             : p.licencia && (siguiente ? <a className="boton w-full sm:w-auto" href={`/aula/curso/${siguiente.slug}`}>{hechos ? 'Seguir con' : 'Empezar por'} el módulo {Number(siguiente.numero)}</a> : <a className="boton w-full sm:w-auto" href="/aula/evaluacion">Hacer la evaluación</a>)}
           {p.rol !== 'alumno' && <a className="boton boton--secundario w-full sm:w-auto" href="/aula/empresa">Gestionar mi empresa</a>}
+          {p.rol === 'owner' && <a className="boton boton--secundario w-full sm:w-auto" href="/aula/afiliados">Afiliados</a>}
         </div>
         {p.certificado && <p className="mt-4">Emitido el {fecha(p.certificado.fecha)}. Cualquiera puede comprobarlo en <a href={`/certificado/${p.certificado.codigo}`}>alfabetizacionenia.com/certificado/{p.certificado.codigo}</a>.</p>}
         <p className="etiqueta mt-10">{hechos} de {p.modulos.length} módulos</p>

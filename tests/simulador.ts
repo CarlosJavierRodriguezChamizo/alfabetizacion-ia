@@ -25,7 +25,9 @@ export async function crearSimulador(SUPA = 'http://supabase.test') {
   const stripeRecibido: { ruta: string; datos: URLSearchParams }[] = [];
   const enlaces = new Map<string, string>();
   const claves = new Map<string, string>();
-  const estado = { correoFalla: false };
+  const estado = { correoFalla: false, codigoTecleado: '' };
+  const cupones = new Map<string, URLSearchParams>();
+  const promos = new Map<string, { id: string; object: string; code: string; active: boolean }>();
   const j = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { 'Content-Type': 'application/json' } });
   const usuario = (id: string, email: string) => ({ id, email, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: new Date().toISOString() });
   const porId = async (id: string) => (await db.query<{ id: string; email: string }>('select * from auth.users where id = $1', [id])).rows[0];
@@ -83,7 +85,29 @@ export async function crearSimulador(SUPA = 'http://supabase.test') {
     }
     if (u.host === 'api.stripe.com') {
       const datos = new URLSearchParams(await req.text()); stripeRecibido.push({ ruta: u.pathname, datos });
-      if (u.pathname === '/v1/prices') return j({ object: 'list', data: [{ id: `price_${u.searchParams.get('lookup_keys[0]')}`, object: 'price', unit_amount: 19900, currency: 'eur' }], has_more: false });
+      if (u.pathname === '/v1/prices') return j({ object: 'list', data: [{ id: `price_${u.searchParams.get('lookup_keys[0]')}`, object: 'price', unit_amount: 19900, currency: 'eur', product: 'prod_planes' }], has_more: false });
+      // Cupón de afiliados y sus códigos promocionales.
+      if (u.pathname.startsWith('/v1/coupons')) {
+        if (req.method === 'POST') { cupones.set(datos.get('id')!, datos); return j({ id: datos.get('id'), object: 'coupon' }); }
+        const id = decodeURIComponent(u.pathname.split('/')[3]);
+        return cupones.has(id) ? j({ id, object: 'coupon' }) : j({ error: { type: 'invalid_request_error', message: 'No such coupon' } }, 404);
+      }
+      if (u.pathname === '/v1/promotion_codes') {
+        if (req.method === 'POST') {
+          const code = datos.get('code')!;
+          if ([...promos.values()].some((p) => p.code === code)) return j({ error: { type: 'invalid_request_error', message: 'exists' } }, 400);
+          const p = { id: `promo_${promos.size + 1}`, object: 'promotion_code', code, active: true }; promos.set(p.id, p); return j(p);
+        }
+        const code = u.searchParams.get('code');
+        return j({ object: 'list', data: [...promos.values()].filter((p) => p.code === code && p.active), has_more: false });
+      }
+      const promo = u.pathname.match(/^\/v1\/promotion_codes\/(\w+)$/)?.[1];
+      if (promo && promos.has(promo)) { const p = promos.get(promo)!; if (datos.get('active') === 'false') p.active = false; return j(p); }
+      const sesion = u.pathname.match(/^\/v1\/checkout\/sessions\/(\w+)$/)?.[1];
+      if (sesion) {
+        const code = estado.codigoTecleado; const p = [...promos.values()].find((x) => x.code === code);
+        return j({ id: sesion, object: 'checkout.session', discounts: p ? [{ coupon: 'afiliados-10', promotion_code: p }] : [] });
+      }
       if (u.pathname === '/v1/checkout/sessions') return j({ id: 'cs_test_1', object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/cs_test_1' });
       if (u.pathname === '/v1/billing_portal/sessions') return j({ id: 'bps_1', url: 'https://billing.stripe.com/p/session/1' });
       return j({ error: { message: 'no simulado' } }, 404);
@@ -91,7 +115,7 @@ export async function crearSimulador(SUPA = 'http://supabase.test') {
     return original(entrada, init);
   }) as typeof fetch;
 
-  return { db, correos, stripeRecibido, estado, auth, cerrar: async () => { globalThis.fetch = original; await db.close(); } };
+  return { db, correos, stripeRecibido, estado, auth, promos, cerrar: async () => { globalThis.fetch = original; await db.close(); } };
 }
 export type Simulador = Awaited<ReturnType<typeof crearSimulador>>;
 
@@ -108,9 +132,9 @@ export function eventoSuscripcion(o: { evento: string; tipo?: string; cancelar?:
     ended_at: o.terminada ?? null, items: { data: [{ current_period_end: o.finPeriodo ?? Math.floor(Date.now() / 1000) + 365 * 86400 }] } } } });
 }
 
-export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string } = {}) {
+export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string; cliente?: string; total?: number; iva?: number; descuento?: number } = {}) {
   return JSON.stringify({ id: o.evento ?? 'evt_1', object: 'event', type: o.tipo ?? 'checkout.session.completed', data: { object: {
-    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', subscription: 'sub_1', amount_total: 24079, total_details: { amount_tax: 4179 },
+    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: o.cliente ?? 'cus_1', subscription: 'sub_1', amount_total: o.total ?? 24079, total_details: { amount_tax: o.iva ?? 4179, amount_discount: o.descuento ?? 0 },
     customer_details: { email: o.email ?? 'Gerencia@Taller.test', name: o.empresa ?? 'Taller Prueba, S. L.', tax_ids: [{ type: 'es_cif', value: 'B00000000' }] },
     metadata: { plan: o.plan ?? 'equipo', origen: 'precios', ...(o.ref && { ref: o.ref }) } } } });
 }

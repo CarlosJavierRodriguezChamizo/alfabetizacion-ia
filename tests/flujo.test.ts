@@ -160,10 +160,10 @@ describe('casos de compra', () => {
     const u = (await s.db.query<{ rol: string }>("select rol from usuarios where email = 'ana@taller.test'")).rows[0];
     assert.equal(u.rol, 'alumno'); assert.deepEqual([s.correos[n].to].flat(), ['dueno@aeia.test']);
   });
-  test('comisión de un partner activo', async () => {
+  test('comisión del 10 % para un partner activo', async () => {
     await s.db.exec("insert into partners (nombre, email, codigo, estado) values ('Asesoría', 'a@a.test', 'ASE-1', 'activo')");
     await webhook(eventoPago({ sesion: 'cs_ref', evento: 'evt_ref', email: 'nueva@empresa.test', ref: 'ASE-1' }));
-    assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 3980);
+    assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 1990, '10 % de lo pagado sin IVA');
   });
 });
 
@@ -257,6 +257,87 @@ describe('seguridad de la base de datos', () => {
     assert.ok((await como('authenticated', ana, 'select * from practicas')).length >= 2); assert.equal((await como('authenticated', jefa, 'select * from practicas')).length, 0, 'quien administra no lee lo que escribe su equipo');
     await assert.rejects(como('authenticated', ana, "update usuarios set rol = 'owner'"));
     await assert.rejects(como('authenticated', ana, `select perfil('${jefa}')`));
+  });
+});
+
+describe('afiliados', () => {
+  const solicitud = { accion: 'solicitud', nombre: 'Asesoría Pérez', email: 'Perez@asesoria.test', actividad: 'Asesoría laboral', codigo: 'perez', acepto: true };
+  const referidos = async () => (await s.db.query<{ comision_cent: number; anulado: string | null; pagado: string | null }>("select r.* from referidos r join partners p on p.id = r.partner_id where p.codigo = 'PEREZ' order by r.creado")).rows;
+  let propietario: string, afiliado: string, idAfiliado: string;
+  test('la solicitud queda pendiente, avisa al propietario y no se repite', async () => {
+    assert.equal((await post('afiliados', solicitud)).status, 200);
+    assert.deepEqual([s.correos.at(-1)!.to].flat(), ['dueno@aeia.test']);
+    assert.equal((await post('afiliados', solicitud)).status, 409);
+    assert.equal((await post('afiliados', { ...solicitud, acepto: false, email: 'otro@x.test' })).status, 400);
+    const n = await cuantos('partners'); await post('afiliados', { ...solicitud, email: 'bot@x.test', trampa: 'spam' }); assert.equal(await cuantos('partners'), n);
+  });
+  test('el panel del propietario es solo para el propietario', async () => {
+    await post('acceso', { email: 'ana@taller.test' });
+    assert.equal((await get('admin-afiliados', '', await entrar('ana@taller.test'))).status, 403);
+    await s.db.exec("insert into auth.users values ('00000000-0000-0000-0000-0000000000aa', 'dueno@aeia.test'); insert into usuarios (id, email, rol) values ('00000000-0000-0000-0000-0000000000aa', 'dueno@aeia.test', 'owner')");
+    await post('acceso', { email: 'dueno@aeia.test' }); propietario = await entrar('dueno@aeia.test');
+    const d = await (await get('admin-afiliados', '', propietario)).json();
+    assert.equal(d.solicitudes.length, 1); idAfiliado = d.solicitudes[0].id; assert.equal(d.solicitudes[0].codigo_propuesto, 'PEREZ');
+  });
+  test('aprobar crea el cupón del 10 % (una vez, solo planes) y el código, y manda el acceso', async () => {
+    const r = await post('admin-afiliados', { accion: 'aprobar', id: idAfiliado, codigo: 'perez' }, propietario);
+    assert.equal(r.status, 200);
+    const cupon = s.stripeRecibido.find((x) => x.ruta === '/v1/coupons' )!.datos;
+    assert.deepEqual([cupon.get('percent_off'), cupon.get('duration'), cupon.get('applies_to[products][0]')], ['10', 'once', 'prod_planes']);
+    const promo = s.stripeRecibido.filter((x) => x.ruta === '/v1/promotion_codes').at(-1)!.datos;
+    assert.deepEqual([promo.get('code'), promo.get('promotion[coupon]')], ['PEREZ', 'afiliados-10']);
+    const c = s.correos.at(-1)!; assert.deepEqual([c.to].flat(), ['perez@asesoria.test']); assert.match(c.text, /PEREZ/); assert.match(c.text, /\?cupon=PEREZ/); assert.match(c.text, /&d=\/afiliados\/panel/);
+    assert.equal((await post('admin-afiliados', { accion: 'aprobar', id: idAfiliado, codigo: 'PEREZ' }, propietario)).status, 409);
+  });
+  test('el enlace del afiliado aplica su cupón en el pago; uno inexistente se ignora', async () => {
+    const n = s.stripeRecibido.length;
+    await post('checkout', { plan: 'empresa', cupon: 'perez' });
+    let d = s.stripeRecibido.slice(n).find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
+    assert.equal(d.get('discounts[0][promotion_code]'), 'promo_1'); assert.equal(d.get('allow_promotion_codes'), null); assert.equal(d.get('metadata[ref]'), 'PEREZ');
+    const m = s.stripeRecibido.length;
+    await post('checkout', { plan: 'empresa', cupon: 'NOEXISTE' });
+    d = s.stripeRecibido.slice(m).find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
+    assert.equal(d.get('allow_promotion_codes'), 'true'); assert.equal(d.get('metadata[ref]'), null);
+  });
+  test('la venta con cupón da al afiliado el 10 % de lo pagado sin IVA, con o sin enlace', async () => {
+    await webhook(eventoPago({ sesion: 'cs_af1', evento: 'evt_af1', email: 'jefe@clinica.test', empresa: 'Clínica Sol', cliente: 'cus_af1', ref: 'PEREZ', total: 21671, iva: 3761, descuento: 1990 }));
+    s.estado.codigoTecleado = 'PEREZ';
+    await webhook(eventoPago({ sesion: 'cs_af2', evento: 'evt_af2', email: 'jefe@tienda.test', empresa: 'Tienda Luna', cliente: 'cus_af2', total: 21671, iva: 3761, descuento: 1990 }));
+    await webhook(eventoPago({ sesion: 'cs_af3', evento: 'evt_af3', email: 'jefe@bar.test', empresa: 'Bar Sin Cupón', cliente: 'cus_af3' }));
+    assert.deepEqual((await referidos()).map((r) => r.comision_cent), [1791, 1791]);
+  });
+  test('el afiliado ve sus ventas con el nombre de la empresa, sin correos', async () => {
+    afiliado = await entrar('perez@asesoria.test');
+    const t = await (await get('afiliados', '', afiliado)).text(); const d = JSON.parse(t);
+    assert.equal(d.codigo, 'PEREZ'); assert.equal(d.ventas.length, 2); assert.deepEqual(d.ventas.map((v: { estado: string }) => v.estado), ['pendiente', 'pendiente']);
+    assert.ok(t.includes('Clínica Sol')); assert.doesNotMatch(t, /@/);
+    assert.equal((await get('afiliados', '', await entrar('jefe@bar.test').catch(() => propietario))).status, 403);
+    assert.equal((await get('afiliados')).status, 401);
+  });
+  test('pedir el enlace del panel responde igual sea o no afiliado', async () => {
+    const n = s.correos.length;
+    const a = await post('afiliados', { accion: 'acceso', email: 'nadie@x.test' }); assert.equal(s.correos.length, n);
+    const b = await post('afiliados', { accion: 'acceso', email: 'perez@asesoria.test' }); assert.equal(s.correos.length, n + 1);
+    assert.deepEqual([a.status, await a.text()], [b.status, await b.text()]);
+  });
+  test('una devolución completa anula su comisión', async () => {
+    await webhook(JSON.stringify({ id: 'evt_reembolso', object: 'event', type: 'charge.refunded', data: { object: { id: 'ch_1', object: 'charge', customer: 'cus_af2', refunded: true } } }));
+    assert.deepEqual((await referidos()).map((r) => !!r.anulado), [false, true]);
+  });
+  test('pasados 14 días la comisión queda a pagar y el propietario la marca pagada', async () => {
+    let a = (await (await get('admin-afiliados', '', propietario)).json()).afiliados.find((x: { codigo: string }) => x.codigo === 'PEREZ');
+    assert.deepEqual([a.pendiente_cent, a.a_pagar_cent], [1791, 0]);
+    await s.db.exec("update referidos set creado = now() - interval '15 days' where partner_id = (select id from partners where codigo = 'PEREZ')");
+    a = (await (await get('admin-afiliados', '', propietario)).json()).afiliados.find((x: { codigo: string }) => x.codigo === 'PEREZ');
+    assert.deepEqual([a.pendiente_cent, a.a_pagar_cent], [0, 1791]);
+    assert.deepEqual(await (await post('admin-afiliados', { accion: 'pagado', id: idAfiliado }, propietario)).json(), { comisiones: 1, importe_cent: 1791 });
+    const d = await (await get('afiliados', '', afiliado)).json();
+    assert.deepEqual(d.ventas.map((v: { estado: string }) => v.estado).sort(), ['anulada', 'pagada']);
+  });
+  test('la baja desactiva el código en Stripe y cierra el panel', async () => {
+    assert.equal((await post('admin-afiliados', { accion: 'baja', id: idAfiliado }, propietario)).status, 200);
+    assert.equal(s.promos.get('promo_1')!.active, false);
+    assert.equal((await get('afiliados', '', afiliado)).status, 403);
   });
 });
 

@@ -70,7 +70,7 @@ export const TEXTO_CERTIFICADO =
   'Formación en alfabetización en IA conforme al artículo 4 del Reglamento (UE) 2024/1689. Acreditación emitida por Alfabetización en IA (alfabetizacionenia.com); no es una certificación oficial.';
 
 /** Páginas de fases posteriores. Mientras sean false nada enlaza a ellas. */
-export const PAGINAS = { plantilla: false, partners: false };
+export const PAGINAS = { plantilla: false, partners: true };
 
 export const horasTexto = (h: number) => {
   const e = Math.floor(h);
