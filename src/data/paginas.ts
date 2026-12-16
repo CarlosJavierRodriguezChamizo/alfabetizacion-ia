@@ -6,7 +6,7 @@ export const PAGINAS_FIJAS: Pagina[] = [
   { ruta: '/curso', fecha: '2026-12-11', imagenes: ['equipo', ...Array.from({ length: 8 }, (_, i) => `modulo-${i + 1}`)] },
   { ruta: '/precios', fecha: '2026-12-11' },
   { ruta: '/diagnostico', fecha: '2026-12-11' },
-  { ruta: '/sobre', fecha: '2026-12-11' },
+  { ruta: '/sobre', fecha: '2026-12-16' },
   { ruta: '/transparencia-ia', fecha: '2026-12-11' },
   { ruta: '/condiciones', fecha: '2026-12-11' },
   { ruta: '/privacidad', fecha: '2026-12-11' },

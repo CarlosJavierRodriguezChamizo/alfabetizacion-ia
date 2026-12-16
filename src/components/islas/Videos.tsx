@@ -18,7 +18,7 @@ export function Videos({ videos, cartel }: { videos: Video[]; cartel: string }) 
       {v.url && !falla ? <video key={n} ref={ref} className="block aspect-video h-auto w-full rounded-md bg-tinta" controls playsInline preload="metadata" poster={cartel} aria-label={v.titulo} src={v.url} onEnded={() => setAcabado(true)} onError={() => setFalla(true)}>
           <track kind="captions" srcLang="es" label="Español" src={pista} default /></video>
         : <p className="aviso aviso--atencion" role="alert">El vídeo no se abre ahora mismo. Recarga la página o lee el texto del vídeo, que está debajo.</p>}
-      <p className="etiqueta mt-2">Narrado con la voz de Carlos Javier, generada con IA.</p>
+      <p className="etiqueta mt-2">Narración con voz generada con IA.</p>
       {acabado && videos[n + 1] && <button type="button" className="boton mt-4 w-full sm:w-auto" onClick={() => ir(n + 1, true)}>Ver el siguiente: {videos[n + 1].titulo}</button>}
       <ol className="mt-4 border-t border-linea">{videos.map((x, i) => <li key={x.titulo} className="max-w-none border-b border-linea">
         <button type="button" aria-current={i === n || undefined} onClick={() => ir(i, true)} className={`flex min-h-[52px] w-full items-center gap-3 px-2 py-2 text-left hover:bg-niebla ${i === n ? 'bg-azul-claro font-bold' : ''}`}><span className="flex-1">{i + 1}. {x.titulo}</span><span className="etiqueta tabular-nums">{tiempo(x.segundos)}</span></button></li>)}</ol>

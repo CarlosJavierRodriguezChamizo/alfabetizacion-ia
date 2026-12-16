@@ -9,10 +9,9 @@ export const CORREO = 'hola@alfabetizacionenia.com';
 /** Datos legales del titular (LSSI, art. 10). Vacío = pendiente: se ve en las páginas
  *  legales y `npm run verificar` avisa. Rellenar antes de cobrar en real. */
 export const TITULAR = {
+  /** Solo en las páginas legales y en los datos de factura del panel de afiliados: en el resto de la web no sale. */
   nombre: 'Carlos Javier Rodríguez Chamizo',
-  cargo: 'Profesor de marketing digital e IA (ESIC, EIG)',
-  /** Opcionales. Si están vacíos no se enseñan. Foto real, cuadrada, en public/ (p. ej. '/carlos.jpg'). */
-  foto: '',
+  /** Opcional. Si está vacío no se enseña. */
   telefono: '',
   nif: '25348949M',
   domicilio: 'Calle Jorge Manrique, 20, Marbella (Málaga)',

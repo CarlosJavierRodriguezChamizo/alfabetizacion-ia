@@ -35,7 +35,7 @@ Orden: **la idea** → **hecho en pantalla** → **el error típico** → **un c
 | 8. Fraude | Voces y correos que no son | Leer un correo trampa | Fiarse de la voz con prisa | La primera hora, paso a paso |
 
 - Voz clonada del propietario, con su permiso. Nada sobre la voz dentro del vídeo.
-- Debajo de cada vídeo, en el aula: «Narrado con la voz de Carlos Javier, generada con IA».
+- Debajo de cada vídeo, en el aula: «Narración con voz generada con IA».
 - Las respuestas de IA que salgan son reales y sin retocar. Subtítulos siempre.
 - Solo los ve quien tiene licencia: almacenamiento privado y enlaces que caducan. Nunca en `public/` ni en el repo.
 

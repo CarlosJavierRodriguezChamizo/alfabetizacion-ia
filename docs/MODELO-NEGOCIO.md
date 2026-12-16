@@ -40,7 +40,7 @@ en cada cambio normativo.)
 Diferencias frente a la competencia (cursos de 20 h a ~130 € por persona, academias
 grandes con FUNDAE): precio **por empresa**, itinerarios **por rol** con ejemplos de
 oficina reales, **dossier de cumplimiento** incluido, certificado verificable, y un
-profesional con nombre detrás (docente de ESIC y EIG).
+profesional con personas reales detrás.
 
 ## 4. Oferta y precios (hipótesis de lanzamiento, sin IVA)
 

@@ -14,7 +14,7 @@ const { Content } = await render(a);
 const d = a.data, url = `${SITE}/blog/${a.id}`;
 const fecha = (f: Date) => new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }).format(f);
 const ld = [
-  { '@type': 'BlogPosting', '@id': `${url}#articulo`, headline: d.title, description: d.description, datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(), inLanguage: 'es-ES', mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, editor: { '@id': `${SITE}/#titular` }, citation: d.fuentes, ...(d.heroImage && { image: new URL(d.heroImage, SITE).href }) },
+  { '@type': 'BlogPosting', '@id': `${url}#articulo`, headline: d.title, description: d.description, datePublished: d.pubDate.toISOString(), dateModified: (d.updatedDate ?? d.pubDate).toISOString(), inLanguage: 'es-ES', mainEntityOfPage: url, author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, citation: d.fuentes, ...(d.heroImage && { image: new URL(d.heroImage, SITE).href }) },
   { '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
