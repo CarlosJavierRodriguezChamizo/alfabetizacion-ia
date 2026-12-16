@@ -95,9 +95,21 @@ export async function crearSimulador(SUPA = 'http://supabase.test') {
 }
 export type Simulador = Awaited<ReturnType<typeof crearSimulador>>;
 
+/** Eventos de la suscripción: factura de un año más, fallo de cobro y cambios (cancelar o reactivar). */
+export function eventoFactura(o: { factura: string; evento: string; motivo?: string; tipo?: string; plan?: string; cliente?: string; intento?: number }) {
+  return JSON.stringify({ id: o.evento, object: 'event', type: o.tipo ?? 'invoice.paid', data: { object: {
+    id: o.factura, object: 'invoice', billing_reason: o.motivo ?? 'subscription_cycle', customer: o.cliente ?? 'cus_1', customer_email: 'gerencia@taller.test',
+    total: 24079, total_excluding_tax: 19900, attempt_count: o.intento ?? 1,
+    parent: { type: 'subscription_details', subscription_details: { subscription: 'sub_1', metadata: { plan: o.plan ?? 'equipo', origen: 'precios' } } } } } });
+}
+export function eventoSuscripcion(o: { evento: string; tipo?: string; cancelar?: boolean; cliente?: string }) {
+  return JSON.stringify({ id: o.evento, object: 'event', type: o.tipo ?? 'customer.subscription.updated', data: { object: {
+    id: 'sub_1', object: 'subscription', customer: o.cliente ?? 'cus_1', cancel_at_period_end: !!o.cancelar, cancel_at: null, status: 'active' } } });
+}
+
 export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string } = {}) {
   return JSON.stringify({ id: o.evento ?? 'evt_1', object: 'event', type: o.tipo ?? 'checkout.session.completed', data: { object: {
-    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', amount_total: 24079, total_details: { amount_tax: 4179 },
+    id: o.sesion ?? 'cs_1', object: 'checkout.session', payment_status: o.pagado === false ? 'unpaid' : 'paid', customer: 'cus_1', subscription: 'sub_1', amount_total: 24079, total_details: { amount_tax: 4179 },
     customer_details: { email: o.email ?? 'Gerencia@Taller.test', name: o.empresa ?? 'Taller Prueba, S. L.', tax_ids: [{ type: 'es_cif', value: 'B00000000' }] },
     metadata: { plan: o.plan ?? 'equipo', origen: 'precios', ...(o.ref && { ref: o.ref }) } } } });
 }

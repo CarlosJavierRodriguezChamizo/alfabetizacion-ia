@@ -27,7 +27,9 @@ export const POST = manejar('checkout', async (req) => {
     tax_id_collection: { enabled: true, required: 'if_supported' },
     billing_address_collection: 'required',
     allow_promotion_codes: true,
-    ...(!COBRO_SUSCRIPCION && { customer_creation: 'always' as const, invoice_creation: { enabled: true, invoice_data: { metadata } } }),
+    ...(COBRO_SUSCRIPCION
+      ? { subscription_data: { metadata } }
+      : { customer_creation: 'always' as const, invoice_creation: { enabled: true, invoice_data: { metadata } } }),
     metadata,
     success_url: `${sitio()}/gracias?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${sitio()}/precios`,

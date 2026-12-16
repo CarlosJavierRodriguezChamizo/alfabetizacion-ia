@@ -1,7 +1,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
-import { crearSimulador, eventoPago, type Simulador } from './simulador.js';
+import { crearSimulador, eventoFactura, eventoPago, eventoSuscripcion, type Simulador } from './simulador.js';
 import { BANCO, MODULOS, type Practica } from '../src/generado/curso.js';
 import { corregir, elegirPreguntas, practicasPara } from '../src/lib/servidor/curso.js';
 import { calcular } from '../src/lib/diagnostico.js';
@@ -30,12 +30,13 @@ before(async () => { s = await crearSimulador(); });
 after(async () => { await s.cerrar(); });
 
 describe('compra', () => {
-  test('checkout usa el lookup_key, pide CIF y emite factura', async () => {
+  test('checkout usa el lookup_key, pide CIF y cobra por suscripción anual', async () => {
     const r = await post('checkout', { plan: 'equipo', origen: 'precios' });
     assert.equal(r.status, 200); assert.match((await r.json()).url, /^https:\/\/checkout\.stripe\.com/);
     const d = s.stripeRecibido.find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
     assert.equal(d.get('line_items[0][price]'), 'price_equipo_anual');
-    assert.equal(d.get('tax_id_collection[enabled]'), 'true'); assert.equal(d.get('invoice_creation[enabled]'), 'true'); assert.equal(d.get('metadata[plan]'), 'equipo');
+    assert.equal(d.get('tax_id_collection[enabled]'), 'true'); assert.equal(d.get('mode'), 'subscription'); assert.equal(d.get('metadata[plan]'), 'equipo');
+    assert.equal(d.get('subscription_data[metadata][plan]'), 'equipo'); assert.equal(d.get('invoice_creation[enabled]'), null);
   });
   test('un plan inventado no pasa', async () => assert.equal((await post('checkout', { plan: 'gratis' })).status, 400));
   test('firma falsa: no crea nada', async () => { assert.equal((await webhook(eventoPago(), 't=1,v1=falsa')).status, 400); assert.equal(await cuantos('pedidos'), 0); });
@@ -163,6 +164,43 @@ describe('casos de compra', () => {
     await s.db.exec("insert into partners (nombre, email, codigo, estado) values ('Asesoría', 'a@a.test', 'ASE-1', 'activo')");
     await webhook(eventoPago({ sesion: 'cs_ref', evento: 'evt_ref', email: 'nueva@empresa.test', ref: 'ASE-1' }));
     assert.equal((await s.db.query<{ comision_cent: number }>('select comision_cent from referidos')).rows[0].comision_cent, 3980);
+  });
+});
+
+describe('suscripción', () => {
+  const fin = async () => (await s.db.query<{ fin: string }>("select max(l.fin)::text fin from licencias l join empresas e on e.id = l.empresa_id where e.stripe_customer_id = 'cus_1'")).rows[0].fin;
+  const renovacion = async () => (await s.db.query<{ renovacion: string }>("select renovacion from empresas where stripe_customer_id = 'cus_1' order by creada limit 1")).rows[0].renovacion;
+  test('la primera compra deja la suscripción en renovación automática', async () => assert.equal(await renovacion(), 'automatica'));
+  test('la primera factura no duplica la licencia: ya la dio de alta el checkout', async () => {
+    const n = await cuantos('licencias');
+    assert.equal((await webhook(eventoFactura({ factura: 'in_0', evento: 'evt_in0', motivo: 'subscription_create' }))).status, 200);
+    assert.equal(await cuantos('licencias'), n);
+  });
+  test('cada año pagado alarga la licencia 12 meses, una sola vez aunque Stripe repita', async () => {
+    const antes = await fin(), n = s.correos.length;
+    await webhook(eventoFactura({ factura: 'in_1', evento: 'evt_in1' })); await webhook(eventoFactura({ factura: 'in_1', evento: 'evt_in1' }));
+    const despues = await fin();
+    assert.equal(new Date(despues).getTime() - new Date(antes).getTime() > 360 * 864e5, true);
+    assert.equal(s.correos.length, n + 1); assert.match(s.correos.at(-1)!.subject, /se ha renovado/);
+    const p = (await s.db.query<{ origen: string; importe_cent: number }>("select origen, importe_cent from pedidos where stripe_session_id = 'in_1'")).rows[0];
+    assert.deepEqual(p, { origen: 'renovacion', importe_cent: 19900 });
+  });
+  test('la renovación no paga comisión de partner', async () => {
+    const n = await cuantos('referidos'); await webhook(eventoFactura({ factura: 'in_2', evento: 'evt_in2' })); assert.equal(await cuantos('referidos'), n);
+  });
+  test('cancelar desde Stripe se ve en el panel y el acceso sigue', async () => {
+    await webhook(eventoSuscripcion({ evento: 'evt_c', cancelar: true })); assert.equal(await renovacion(), 'cancelada');
+    await webhook(eventoSuscripcion({ evento: 'evt_c2' })); assert.equal(await renovacion(), 'automatica');
+    await webhook(eventoSuscripcion({ evento: 'evt_d', tipo: 'customer.subscription.deleted' })); assert.equal(await renovacion(), 'cancelada');
+  });
+  test('un cobro fallido avisa al propietario, sin tocar la licencia', async () => {
+    const n = await cuantos('licencias');
+    await webhook(eventoFactura({ factura: 'in_f', evento: 'evt_f', tipo: 'invoice.payment_failed' }));
+    assert.equal(await cuantos('licencias'), n); assert.deepEqual([s.correos.at(-1)!.to].flat(), ['dueno@aeia.test']);
+  });
+  test('una renovación de un cliente desconocido avisa al propietario', async () => {
+    await webhook(eventoFactura({ factura: 'in_x', evento: 'evt_x', cliente: 'cus_otro' }));
+    assert.match(s.correos.at(-1)!.subject, /sin empresa/);
   });
 });
 

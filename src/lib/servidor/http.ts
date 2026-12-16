@@ -50,7 +50,7 @@ export async function limitar(req: Request, accion: string, max: number, ventana
 
 export interface Perfil {
   id: string; email: string; nombre: string | null; rol: 'owner' | 'admin_empresa' | 'alumno'; itinerario: string;
-  empresa: { id: string | null; razon_social: string; cif: string | null; sector: string | null; onboarding: Record<string, any>; stripe_customer_id: string | null };
+  empresa: { id: string | null; razon_social: string; cif: string | null; sector: string | null; onboarding: Record<string, any>; stripe_customer_id: string | null; renovacion?: 'automatica' | 'cancelada' | null };
   licencia: { plan: string; plazas: number; fin: string } | null;
   completados: string[];
   certificado: { codigo: string; fecha: string; version: string } | null;

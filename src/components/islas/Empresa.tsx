@@ -5,7 +5,7 @@ import { ITINERARIOS, planPorId, type Itinerario } from '../../consts';
 
 interface Herramienta { nombre: string; uso: string; datos: boolean }
 interface Persona { id: string; email: string; nombre: string | null; itinerario: string; completados: number; certificado: { codigo: string } | null }
-interface Datos { razon_social: string; sector: string | null; onboarding: { responsable?: string; herramientas?: Herramienta[] }; licencia: { plan: string; plazas: number; fin: string } | null; total_modulos: number; equipo: Persona[] }
+interface Datos { razon_social: string; sector: string | null; onboarding: { responsable?: string; herramientas?: Herramienta[] }; licencia: { plan: string; plazas: number; fin: string } | null; renovacion: 'automatica' | 'cancelada' | null; total_modulos: number; equipo: Persona[] }
 const ESTADOS: Record<string, string> = { invitada: 'Invitación enviada', reenviada: 'Ya estaba: le hemos mandado otro enlace', sin_plazas: 'No quedan plazas', otra_empresa: 'No podemos invitar a este correo. Escríbenos', sin_licencia: 'La licencia no está activa', error: 'No se ha podido enviar. Prueba otra vez' };
 
 function Panel() {
@@ -20,7 +20,7 @@ function Panel() {
     <div>
       <p className="etiqueta"><a href="/aula">Aula</a> · {d.razon_social}</p>
       <h1 className="mt-2">Tu empresa</h1>
-      {d.licencia && <p className="mt-3">{planPorId(d.licencia.plan)?.nombre}: {d.equipo.length} de {d.licencia.plazas} plazas usadas, contando la tuya. Válido hasta el {fecha(d.licencia.fin)}.</p>}
+      {d.licencia && <p className="mt-3">{planPorId(d.licencia.plan)?.nombre}: {d.equipo.length} de {d.licencia.plazas} plazas usadas, contando la tuya. {d.renovacion === 'automatica' ? `Se renueva sola el ${fecha(d.licencia.fin)}.` : d.renovacion === 'cancelada' ? `No se renovará: el acceso dura hasta el ${fecha(d.licencia.fin)}.` : `Válido hasta el ${fecha(d.licencia.fin)}.`}</p>}
       <section className="mt-10" aria-labelledby="inv" data-tarea-principal><h2 id="inv">Invita a tu equipo</h2><Invitar alTerminar={cargar} /></section>
       <section className="mt-14" aria-labelledby="eq"><h2 id="eq">Cómo va cada persona</h2>
         <table className="tabla mt-4"><thead><tr><th scope="col">Persona</th><th scope="col">Itinerario</th><th scope="col">Avance</th><th scope="col">Certificado</th></tr></thead><tbody>
@@ -34,7 +34,7 @@ function Panel() {
       <section className="mt-14" aria-labelledby="kit"><h2 id="kit">Kit de gerencia</h2>
         <p className="mt-3">Un guion para presentar el curso en 10 minutos, un plan de 30 días, el cartel con las normas para colgar y una hoja para aprobar herramientas nuevas. {listo ? 'Sale con vuestros datos.' : 'Si rellenas antes los datos de arriba, sale con vuestro responsable y vuestras herramientas.'}</p>
         <div className="mt-5"><Accion secundario hacer={() => descargar('dossier?pieza=kit', 'kit-gerencia-alfabetizacion-ia.pdf')}>Descargar el kit</Accion></div></section>
-      <section className="mt-14" aria-labelledby="fac"><h2 id="fac">Facturas</h2><div className="mt-4"><Accion secundario hacer={async () => { location.href = (await enviar<{ url: string }>('portal')).url; }}>Ver mis facturas en Stripe</Accion></div></section>
+      <section className="mt-14" aria-labelledby="fac"><h2 id="fac">Facturas y renovación</h2><p className="mt-3">En Stripe ves y descargas las facturas, cambias la tarjeta o cancelas la próxima renovación. Si cancelas, el acceso sigue hasta la fecha de arriba y los certificados no caducan.</p><div className="mt-4"><Accion secundario hacer={async () => { location.href = (await enviar<{ url: string }>('portal')).url; }}>Facturas, tarjeta o cancelar</Accion></div></section>
     </div>
   );
 }

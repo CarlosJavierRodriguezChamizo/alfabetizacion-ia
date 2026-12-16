@@ -9,10 +9,10 @@ import { GARANTIA_DIAS, PLANES, VIGENCIA_MESES } from '../consts';
   <h2>Qué compras</h2><p>Una licencia de {VIGENCIA_MESES} meses para tu empresa, con estas plazas:</p>
   <ul>{PLANES.map((p) => <li>{p.nombre}: hasta {p.plazas} personas.</li>)}</ul>
   <p>Incluye el curso, la evaluación, los certificados, el dossier y las actualizaciones que salgan durante la licencia. Cada plaza es de una persona: no se comparte ni se pasa a otra cuando ya la ha usado alguien.</p>
-  <h2>Precio y pago</h2><p>Los precios se publican sin IVA y con IVA. Se paga una vez, por adelantado, con la pasarela de Stripe. La factura se emite con los datos que escribes al pagar.</p>
+  <h2>Precio y pago</h2><p>Los precios se publican sin IVA y con IVA. Se paga por adelantado cada año, con una suscripción en la pasarela de Stripe. La factura se emite con los datos que escribes al pagar.</p>
   <h2>Acceso</h2><p>Al confirmarse el pago enviamos un correo con el enlace al aula. Quien compra administra las plazas, invita a su equipo y se compromete a hacerlo solo con personas de su empresa o que trabajan para ella.</p>
   <h2>Garantía</h2><p>Durante {GARANTIA_DIAS} días desde la compra devolvemos el importe completo si nadie ha completado ningún módulo. Basta un correo a <a href="mailto:hola@alfabetizacionenia.com">hola@alfabetizacionenia.com</a>.</p>
-  <h2>Al terminar el año</h2><p>La licencia caduca. No hay renovación automática. Los certificados emitidos siguen siendo verificables, y conviene que descargues el dossier antes.</p>
+  <h2>Renovación y cancelación</h2><p>La suscripción se renueva sola al terminar cada año, al mismo precio, salvo que la canceles antes. Te avisamos por correo antes de cada renovación. La cancelas cuando quieras desde el panel de tu empresa en el aula, sin pasos extra: el acceso dura hasta el final del año ya pagado y no se renueva más. Si un cobro falla, Stripe lo reintenta; si no se cobra, la licencia caduca en su fecha. Los certificados emitidos siguen siendo verificables, y conviene que descargues el dossier antes de que termine.</p>
   <h2>Qué acredita el certificado</h2><p>Que la persona ha hecho esta formación y ha aprobado la evaluación. No es una certificación oficial. Cumplir el Reglamento depende de lo que haga tu empresa en conjunto: el curso y el dossier ayudan, pero no son una garantía de cumplimiento ni asesoramiento jurídico.</p>
   <h2>Ley aplicable</h2><p>Se aplica la ley española.</p>
 </Legal>

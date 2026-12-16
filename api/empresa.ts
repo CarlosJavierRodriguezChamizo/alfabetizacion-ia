@@ -11,7 +11,7 @@ export const Onboarding = z.object({
 
 export const GET = manejar('empresa', async (req) => {
   const p = await conPerfil(req, { admin: true });
-  return json({ razon_social: p.empresa.razon_social, cif: p.empresa.cif, sector: p.empresa.sector, onboarding: p.empresa.onboarding, licencia: p.licencia,
+  return json({ razon_social: p.empresa.razon_social, cif: p.empresa.cif, sector: p.empresa.sector, onboarding: p.empresa.onboarding, licencia: p.licencia, renovacion: p.empresa.renovacion ?? null,
     total_modulos: TOTAL_MODULOS, equipo: await rpc('equipo', { p_empresa: p.empresa.id }) });
 });
 

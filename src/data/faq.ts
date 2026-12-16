@@ -8,7 +8,7 @@ export const FAQ = {
   empresa: { q: '¿Por qué el precio es por empresa?', a: 'Porque lo que hay que ordenar es la empresa entera. Pagas según el tamaño del equipo y repartes las plazas como quieras.' },
   garantia: { q: '¿Y si no nos convence?', a: `Tienes ${GARANTIA_DIAS} días para pedir la devolución completa, siempre que nadie haya completado un módulo.` },
   factura: { q: '¿Recibo factura?', a: 'Sí. Al pagar se piden la razón social y el CIF, y la factura llega por correo con el IVA desglosado.' },
-  renovacion: { q: '¿Qué pasa al cabo del año?', a: 'La licencia caduca y no te cobramos nada sin preguntar. Los certificados ya emitidos siguen siendo verificables. Si renuevas, mantienes el curso actualizado y las plazas.' },
+  renovacion: { q: '¿Qué pasa al cabo del año?', a: 'Se renueva sola, al mismo precio, para que el equipo no pierda el acceso ni las actualizaciones. Te avisamos por correo antes del cobro y la puedes cancelar cuando quieras desde el panel de tu empresa. Si cancelas, el acceso dura hasta el final del año pagado y los certificados ya emitidos siguen siendo verificables.' },
   tecnico: { q: '¿Hace falta saber de informática?', a: 'No. Si alguien de tu equipo sabe escribir un correo, puede hacer el curso.' },
 };
 export type ClaveFaq = keyof typeof FAQ;

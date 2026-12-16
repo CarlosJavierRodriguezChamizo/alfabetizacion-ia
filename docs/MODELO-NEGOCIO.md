@@ -56,8 +56,8 @@ profesional con nombre detrás (docente de ESIC y EIG).
 Decidido por el propietario el 11-12-2026: los tres planes llevan todo lo «en preparación» (`docs/PLAN-CURSO.md`) y los
 precios se mantienen hasta las 10 primeras ventas. La web no lo anuncia hasta que exista.
 
-Garantía: 14 días si no se ha completado ningún módulo. Renovación anual al mismo
-precio. FUNDAE: fase 3, con una entidad organizadora asociada.
+Garantía: 14 días si no se ha completado ningún módulo. Suscripción anual que se renueva sola al mismo
+precio (decidido por el propietario el 16-12-2026); se cancela con un clic desde el panel. FUNDAE: fase 3, con una entidad organizadora asociada.
 
 ## 5. Embudo y cifras objetivo
 

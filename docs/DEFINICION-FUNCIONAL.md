@@ -115,9 +115,16 @@ Alta en `/para-asesorias` → `partner` pendiente → el propietario lo aprueba 
 LinkedIn y correo a clientes). El webhook atribuye ventas; `/admin` muestra comisiones
 del mes.
 
-### 2.8 Renovación
-A los 11 meses, correo de renovación (borrador para el propietario en v1; automático
-en v2 si él lo aprueba).
+### 2.8 Renovación (suscripción anual, decidido por el propietario el 16-12-2026)
+Los planes se cobran con una suscripción anual de Stripe (`COBRO_SUSCRIPCION = true`, precios recurrentes).
+- Primera compra: `checkout.session.completed` da de alta pedido, licencia y empresa, y guarda la suscripción.
+- Cada año: `invoice.paid` con `billing_reason = subscription_cycle` crea un pedido `origen = renovacion` y alarga
+  la licencia 12 meses, empalmando con la vigente (`renovar_suscripcion`). Sin comisión de partner. Correo de
+  confirmación al cliente.
+- Cancelar: desde «Facturas, tarjeta o cancelar» del panel (portal de Stripe). `customer.subscription.updated` y
+  `.deleted` marcan `empresas.renovacion`; el acceso dura hasta el final del año pagado.
+- Cobro fallido: `invoice.payment_failed` avisa al propietario; Stripe reintenta y avisa al cliente.
+- Aviso antes de cada renovación: lo envía Stripe (ajuste en Stripe → Facturación → Suscripciones y correos).
 
 ## 3. Funciones (`api/`)
 

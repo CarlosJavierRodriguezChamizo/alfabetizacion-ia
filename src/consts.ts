@@ -44,8 +44,9 @@ export const PLANES: Plan[] = [
 ];
 export const planPorId = (id: string) => PLANES.find((p) => p.id === id);
 
-/** false = pago anual único (v1). true = suscripción de Stripe (requiere precios recurrentes). */
-export const COBRO_SUSCRIPCION = false;
+/** true = suscripción anual de Stripe (precios recurrentes; decidido por el propietario el 16-12-2026).
+ *  false = pago anual único. */
+export const COBRO_SUSCRIPCION = true;
 export const VIGENCIA_MESES = 12;
 export const GARANTIA_DIAS = 14;
 export const IVA_PCT = 21;
