@@ -19,12 +19,12 @@ const BIBLIOTECA = PETICIONES.length;
 <Base titulo="Curso de IA para empresas | Alfabetización en IA" descripcion="Curso de alfabetización en IA para empresas: ocho módulos con casos para dirección, ventas, administración y atención al cliente. Con certificado verificable." jsonld={[cursoLd, faqLd(claves)]} migas={[['Curso de IA para empresas', '/curso']]}>
   <section class="hoja grid items-center gap-10 pb-14 pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-14">
     <div><h1>Curso de IA para empresas, con casos de cada puesto</h1>
-      <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
+      <p class="entrada mt-5">Unas {horasTexto(HORAS_CURSO)} por persona, del tirón o a ratos. Cada módulo tiene cuatro vídeos de minuto y medio, una lectura corta, ejemplos corregidos y una práctica con el trabajo que ya tienes encima de la mesa.</p>
       <p class="mt-7" data-tarea-principal><a class="boton w-full sm:w-auto" href="#planes">Elegir plan para mi empresa</a></p></div>
     <Ilustracion nombre="equipo" prioridad class="rounded-md" />
   </section>
   <div class="border-y border-linea"><div class="hoja py-7"><h2 class="sr-only">En resumen</h2><dl class="grid grid-cols-2 gap-x-5 gap-y-4 sm:gap-x-8 sm:gap-y-5 lg:grid-cols-3">
-      {[['Módulos', String(modulos.length)], ['Tiempo', `${horasTexto(HORAS_CURSO)}, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'En línea, desde el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
+      {[['Módulos', String(modulos.length)], ['Tiempo', `${horasTexto(HORAS_CURSO)}, evaluación incluida`], ['Nivel', 'Desde cero, sin informática'], ['Formato', 'Vídeos cortos y práctica, en el móvil o el ordenador'], ['Examen', `${EVALUACION.preguntas} preguntas, intentos ilimitados`], ['Al acabar', 'Certificado y dossier']].map(([a, b]) => <div><dt class="font-bold">{a}</dt><dd>{b}</dd></div>)}
   </dl></div></div>
   <section class="seccion banda" aria-labelledby="temario"><div class="hoja">
     <h2 id="temario">Temario, módulo a módulo</h2>

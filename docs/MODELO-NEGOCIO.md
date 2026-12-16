@@ -46,7 +46,7 @@ profesional con nombre detrás (docente de ESIC y EIG).
 
 | Producto | Precio | Incluye |
 |---|---|---|
-| **Plan Equipo** (hasta 10 personas) | 199 €/año | Curso online por roles (3 h y cuarto), prácticas guiadas, evaluación, certificados verificables, dossier de cumplimiento, plantilla de política de uso de IA, biblioteca de 80 peticiones, kit de gerencia, actualizaciones 12 meses. En preparación: vídeos en el aula (faltan los archivos) y directo mensual en grupo |
+| **Plan Equipo** (hasta 10 personas) | 199 €/año | Curso online por roles (3 h y cuarto) con cuatro vídeos cortos por módulo, prácticas guiadas, evaluación, certificados verificables, dossier de cumplimiento, plantilla de política de uso de IA, biblioteca de 80 peticiones, kit de gerencia, actualizaciones 12 meses. En preparación: directo mensual en grupo |
 | **Plan Empresa** (11-50) | 499 €/año | Lo anterior + panel de seguimiento + soporte por correo |
 | **Plan Grande** (51-250) | 999 €/año | Lo anterior + itinerario de dirección + revisión de la política por el propietario |
 | Extra: **Sesión en directo** (2 h, online, para el equipo) | 449 € | Taller práctico con sus herramientas y sus casos |
