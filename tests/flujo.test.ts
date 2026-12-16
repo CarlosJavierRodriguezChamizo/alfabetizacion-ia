@@ -35,7 +35,7 @@ describe('compra', () => {
     assert.equal(r.status, 200); assert.match((await r.json()).url, /^https:\/\/checkout\.stripe\.com/);
     const d = s.stripeRecibido.find((x) => x.ruta === '/v1/checkout/sessions')!.datos;
     assert.equal(d.get('line_items[0][price]'), 'price_equipo_anual');
-    assert.equal(d.get('tax_id_collection[enabled]'), 'true'); assert.equal(d.get('mode'), 'subscription'); assert.equal(d.get('metadata[plan]'), 'equipo');
+    assert.equal(d.get('tax_id_collection[enabled]'), 'true'); assert.equal(d.get('mode'), 'subscription'); assert.equal(d.get('branding_settings[display_name]'), 'Alfabetización en IA'); assert.equal(d.get('metadata[plan]'), 'equipo');
     assert.equal(d.get('subscription_data[metadata][plan]'), 'equipo'); assert.equal(d.get('invoice_creation[enabled]'), null);
   });
   test('un plan inventado no pasa', async () => assert.equal((await post('checkout', { plan: 'gratis' })).status, 400));

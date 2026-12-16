@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { stripe as clienteStripe } from '../src/lib/servidor/stripe.js';
 import { cuerpo, ErrorPublico, json, limitar, manejar } from '../src/lib/servidor/http.js';
 import { sitio } from '../src/lib/servidor/db.js';
-import { COBRO_SUSCRIPCION, PLANES, planPorId } from '../src/consts.js';
+import { COBRO_SUSCRIPCION, MARCA, PLANES, planPorId } from '../src/consts.js';
 
 const Entrada = z.object({
   plan: z.enum(PLANES.map((p) => p.id) as [string, ...string[]]),
@@ -23,6 +23,8 @@ export const POST = manejar('checkout', async (req) => {
     mode: COBRO_SUSCRIPCION ? 'subscription' : 'payment',
     locale: 'es',
     line_items: [{ price: precio.id, quantity: 1, ...(iva && { tax_rates: [iva] }) }],
+    // La cuenta de Stripe es del propietario como autónomo: el pago se presenta con el nombre del negocio.
+    branding_settings: { display_name: MARCA },
     ...(!iva && { automatic_tax: { enabled: true } }),
     tax_id_collection: { enabled: true, required: 'if_supported' },
     billing_address_collection: 'required',
