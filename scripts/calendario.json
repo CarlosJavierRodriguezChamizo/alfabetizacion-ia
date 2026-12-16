@@ -191,7 +191,7 @@
    "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
    "intencion": "informacional",
    "cta": "diagnostico",
-   "publicado": false,
+   "publicado": true,
    "nota_editorial": "La pregunta literal del comprador. Respuesta en el primer párrafo."
   },
   {
