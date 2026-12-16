@@ -185,6 +185,11 @@ describe('suscripción', () => {
     const p = (await s.db.query<{ origen: string; importe_cent: number }>("select origen, importe_cent from pedidos where stripe_session_id = 'in_1'")).rows[0];
     assert.deepEqual(p, { origen: 'renovacion', importe_cent: 19900 });
   });
+  test('la renovación se reconoce también con la versión de API antigua del endpoint', async () => {
+    const viejo = JSON.parse(eventoFactura({ factura: 'in_v', evento: 'evt_v' }));
+    const f = viejo.data.object; f.subscription_details = f.parent.subscription_details; delete f.parent; f.subscription = 'sub_1';
+    const n = await cuantos('licencias'); await webhook(JSON.stringify(viejo)); assert.equal(await cuantos('licencias'), n + 1);
+  });
   test('la renovación no paga comisión de partner', async () => {
     const n = await cuantos('referidos'); await webhook(eventoFactura({ factura: 'in_2', evento: 'evt_in2' })); assert.equal(await cuantos('referidos'), n);
   });

@@ -76,7 +76,10 @@ async function alta(evento: Stripe.Event, s: Stripe.Checkout.Session): Promise<R
   return json({ ok: true });
 }
 
-const planDeFactura = (f: Stripe.Invoice) => planPorId(f.parent?.subscription_details?.metadata?.plan ?? '');
+// El endpoint de Stripe usa la versión de API 2020-08-27: ahí los datos de la suscripción van en
+// invoice.subscription_details; en las versiones nuevas, en invoice.parent.subscription_details. Se aceptan las dos.
+const planDeFactura = (f: Stripe.Invoice) => planPorId(
+  f.parent?.subscription_details?.metadata?.plan ?? (f as { subscription_details?: { metadata?: Record<string, string> } }).subscription_details?.metadata?.plan ?? '');
 
 /** Cobro de cada año: alarga la licencia. La primera factura de la suscripción ya la ha dado de alta el checkout. */
 async function renovacion(evento: Stripe.Event, f: Stripe.Invoice): Promise<Response> {
