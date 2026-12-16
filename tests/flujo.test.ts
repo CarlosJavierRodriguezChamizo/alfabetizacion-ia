@@ -198,6 +198,15 @@ describe('suscripción', () => {
     await webhook(eventoSuscripcion({ evento: 'evt_c2' })); assert.equal(await renovacion(), 'automatica');
     await webhook(eventoSuscripcion({ evento: 'evt_d', tipo: 'customer.subscription.deleted' })); assert.equal(await renovacion(), 'cancelada');
   });
+  test('al terminar en su fecha no se toca la licencia; cancelada antes (devolución), el acceso se corta', async () => {
+    const vigentes = async () => Number((await s.db.query<{ n: number }>("select count(*) n from licencias l join empresas e on e.id = l.empresa_id where e.stripe_customer_id = 'cus_1' and l.fin > now()")).rows[0].n);
+    const ahora = Math.floor(Date.now() / 1000), antes = await vigentes();
+    await webhook(eventoSuscripcion({ evento: 'evt_fin', tipo: 'customer.subscription.deleted', terminada: ahora, finPeriodo: ahora }));
+    assert.equal(await vigentes(), antes);
+    await webhook(eventoSuscripcion({ evento: 'evt_dev', tipo: 'customer.subscription.deleted', terminada: ahora - 60 }));
+    assert.equal(await vigentes(), 0);
+    await s.db.exec("update licencias set fin = now() + interval '1 year'");
+  });
   test('un cobro fallido avisa al propietario, sin tocar la licencia', async () => {
     const n = await cuantos('licencias');
     await webhook(eventoFactura({ factura: 'in_f', evento: 'evt_f', tipo: 'invoice.payment_failed' }));

@@ -24,6 +24,10 @@ export async function POST(req: Request): Promise<Response> {
         const sub = evento.data.object as Stripe.Subscription;
         const cancelada = evento.type === 'customer.subscription.deleted' || sub.cancel_at_period_end || !!sub.cancel_at;
         await rpc('estado_suscripcion', { p: { customer_id: idDe(sub.customer), subscription_id: sub.id, renovacion: cancelada ? 'cancelada' : 'automatica' } });
+        // Terminada antes de fin de periodo (devolución y cancelación inmediata): el acceso acaba ya.
+        const finPeriodo = (sub as { current_period_end?: number }).current_period_end ?? sub.items?.data?.[0]?.current_period_end;
+        if (evento.type === 'customer.subscription.deleted' && sub.ended_at && finPeriodo && sub.ended_at < finPeriodo - 86400)
+          await rpc('cortar_licencia', { p: { customer_id: idDe(sub.customer), hasta: sub.ended_at } });
         return json({ ok: true });
       }
       default: return json({ ok: true });

@@ -102,9 +102,10 @@ export function eventoFactura(o: { factura: string; evento: string; motivo?: str
     total: 24079, total_excluding_tax: 19900, attempt_count: o.intento ?? 1,
     parent: { type: 'subscription_details', subscription_details: { subscription: 'sub_1', metadata: { plan: o.plan ?? 'equipo', origen: 'precios' } } } } } });
 }
-export function eventoSuscripcion(o: { evento: string; tipo?: string; cancelar?: boolean; cliente?: string }) {
+export function eventoSuscripcion(o: { evento: string; tipo?: string; cancelar?: boolean; cliente?: string; terminada?: number; finPeriodo?: number }) {
   return JSON.stringify({ id: o.evento, object: 'event', type: o.tipo ?? 'customer.subscription.updated', data: { object: {
-    id: 'sub_1', object: 'subscription', customer: o.cliente ?? 'cus_1', cancel_at_period_end: !!o.cancelar, cancel_at: null, status: 'active' } } });
+    id: 'sub_1', object: 'subscription', customer: o.cliente ?? 'cus_1', cancel_at_period_end: !!o.cancelar, cancel_at: null, status: o.terminada ? 'canceled' : 'active',
+    ended_at: o.terminada ?? null, items: { data: [{ current_period_end: o.finPeriodo ?? Math.floor(Date.now() / 1000) + 365 * 86400 }] } } } });
 }
 
 export function eventoPago(o: { sesion?: string; evento?: string; email?: string; plan?: string; tipo?: string; pagado?: boolean; empresa?: string; ref?: string } = {}) {
