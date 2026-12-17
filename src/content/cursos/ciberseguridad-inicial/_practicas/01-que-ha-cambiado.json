@@ -1,0 +1,55 @@
+[
+ {
+  "id": "mapa",
+  "titulo": "Lo que un atacante buscaría en tu empresa",
+  "minutos": 8,
+  "intro": "Vas a mirar tu propia empresa como la miraría alguien de fuera. No escribas contraseñas, nombres ni datos de nadie: basta con describirlo en general.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "tiene",
+    "pregunta": "¿Qué de esto hay en tu empresa?",
+    "opciones": [
+     "Transferencias a proveedores",
+     "Un correo con el que se habla con clientes",
+     "Datos de clientes, pacientes o empleados",
+     "Acceso a la empresa desde fuera (portátiles, VPN, programas en la nube)",
+     "Una web o tienda online",
+     "Proveedores que gestionan datos por nosotros"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "entrada",
+    "pregunta": "Según la AEPD, ¿cuál fue en 2025 la forma más habitual de entrar en las brechas?",
+    "opciones": [
+     "Un fallo desconocido en un programa",
+     "Una contraseña robada",
+     "Un empleado que vende datos",
+     "Un robo físico en la oficina"
+    ],
+    "correcta": 1,
+    "porque": "La vía más habitual fueron las credenciales robadas, usadas en accesos remotos y aplicaciones web. Por eso el módulo 2 va de contraseñas y verificación en dos pasos."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "agente",
+    "pregunta": "En el caso del agente de IA que contó la AEPD en 2026, ¿cómo entró?",
+    "opciones": [
+     "Rompiendo el cifrado",
+     "Con un usuario y una contraseña válidos",
+     "Con un virus en un USB"
+    ],
+    "correcta": 1,
+    "porque": "Entró con credenciales válidas y después buscó los fallos de la aplicación. La IA no salta las defensas básicas: aprovecha que falten."
+   },
+   {
+    "tipo": "texto",
+    "id": "mas-valioso",
+    "pregunta": "¿Qué sería lo peor que podrían conseguir en tu empresa? Descríbelo en una o dos frases",
+    "ayuda": "Por ejemplo: «Que alguien pague una factura a una cuenta falsa» o «Que se lleven las fichas de los pacientes»."
+   }
+  ],
+  "solucion": "**Casi todas las empresas marcan cuatro o más casillas.** No hace falta ser grande: transferencias, un correo y datos de clientes son suficientes para interesar.\n\n**La entrada más habitual es una contraseña robada**, según la AEPD. Y la medida que más protege, la verificación en dos pasos.\n\n**El agente de IA entró con una contraseña válida.** Lo nuevo es la velocidad y la escala, no la puerta.\n\n**Lo peor que podría pasar** suele ser una de dos cosas: un pago que se va a una cuenta falsa o unos datos que salen. Apúntalo: los módulos 3, 4 y 7 van exactamente de eso."
+ }
+]

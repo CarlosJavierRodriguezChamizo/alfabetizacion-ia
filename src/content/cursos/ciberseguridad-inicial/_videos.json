@@ -1,0 +1,34 @@
+{
+  "01-que-ha-cambiado": [
+    { "archivo": "ciberseguridad-inicial-1-cambia", "titulo": "Qué ha cambiado con la IA" },
+    { "archivo": "ciberseguridad-inicial-1-entran", "titulo": "Por dónde entran" }
+  ],
+  "02-contrasenas": [
+    { "archivo": "ciberseguridad-inicial-2-repetir", "titulo": "Una contraseña no basta" },
+    { "archivo": "ciberseguridad-inicial-2-segundo", "titulo": "El segundo paso" }
+  ],
+  "03-correos-y-llamadas-trampa": [
+    { "archivo": "ciberseguridad-inicial-3-senales", "titulo": "Las tres señales" },
+    { "archivo": "ciberseguridad-inicial-3-proveedor", "titulo": "El proveedor que cambia de banco" }
+  ],
+  "04-voces-y-caras-falsas": [
+    { "archivo": "ciberseguridad-inicial-4-casos", "titulo": "Tres casos reales" },
+    { "archivo": "ciberseguridad-inicial-4-comprobar", "titulo": "Comprobar por otro canal" }
+  ],
+  "05-equipos-copias-teletrabajo": [
+    { "archivo": "ciberseguridad-inicial-5-copias", "titulo": "Copias que sobreviven" },
+    { "archivo": "ciberseguridad-inicial-5-rescate", "titulo": "Si aparece una nota de rescate" }
+  ],
+  "06-ia-y-proveedores": [
+    { "archivo": "ciberseguridad-inicial-6-pegar", "titulo": "Qué no se pega" },
+    { "archivo": "ciberseguridad-inicial-6-puertas", "titulo": "Instrucciones escondidas y proveedores" }
+  ],
+  "07-rgpd-brechas-y-sanciones": [
+    { "archivo": "ciberseguridad-inicial-7-brecha", "titulo": "Brecha, registro y 72 horas" },
+    { "archivo": "ciberseguridad-inicial-7-sanciones", "titulo": "Avisar a los afectados y las sanciones" }
+  ],
+  "08-si-te-atacan": [
+    { "archivo": "ciberseguridad-inicial-8-hora", "titulo": "La primera hora" },
+    { "archivo": "ciberseguridad-inicial-8-plan", "titulo": "El 017, NIS2 y tu plan" }
+  ]
+}

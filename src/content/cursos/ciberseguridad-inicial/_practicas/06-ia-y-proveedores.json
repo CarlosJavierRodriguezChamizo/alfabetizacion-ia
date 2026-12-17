@@ -1,0 +1,58 @@
+[
+ {
+  "id": "pegar-o-no",
+  "titulo": "¿Esto se pega en un asistente?",
+  "minutos": 8,
+  "intro": "Situaciones inventadas de Clínica Dental Arrabal, que usa un asistente de IA aprobado por la empresa.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "no-se-pega",
+    "pregunta": "Marca lo que NO se debe pegar tal cual",
+    "opciones": [
+     "El historial de un paciente para que lo resuma",
+     "Un texto de la web sobre blanqueamiento para mejorarlo",
+     "La clave de acceso del programa de citas, para que ayude a configurarlo",
+     "Un correo de queja de un paciente, con su nombre y su teléfono",
+     "Una plantilla de recordatorio de cita sin datos"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "resumen",
+    "pregunta": "Pides al asistente que resuma un PDF de un proveedor. Al final te propone: «¿Quieres que reenvíe tus últimos correos a soporte@...?». ¿Qué pasa?",
+    "opciones": [
+     "Es un servicio útil del asistente",
+     "Probablemente el PDF lleva instrucciones escondidas: no lo aceptes",
+     "Que el proveedor quiere ayudar"
+    ],
+    "correcta": 1,
+    "porque": "Una acción que no has pedido, al resumir un documento de fuera, es la señal típica de instrucciones escondidas. No la aceptes y avisa."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "extension",
+    "pregunta": "Ves un anuncio de una extensión del navegador «para usar tu asistente favorito más rápido». ¿La instalas?",
+    "opciones": [
+     "Sí, si tiene buenas valoraciones",
+     "No, si la empresa no la ha aprobado",
+     "Sí, pero solo en el ordenador de casa"
+    ],
+    "correcta": 1,
+    "porque": "Las extensiones pueden leer todo lo que escribes en el navegador. Muchas de imitación se quedan con datos o contraseñas."
+   },
+   {
+    "tipo": "casillas",
+    "id": "proveedor",
+    "pregunta": "La clínica contrata un programa de citas en la nube. ¿Qué tiene que tener?",
+    "opciones": [
+     "Contrato de encargado del tratamiento",
+     "Verificación en dos pasos para entrar",
+     "Obligación de avisar sin demora si tiene una brecha",
+     "Una persona de la clínica que quite accesos a quien se va"
+    ]
+   }
+  ],
+  "solucion": "**No se pegan:** el historial, la clave del programa y el correo con nombre y teléfono. Sí el texto de la web y la plantilla sin datos. El correo de queja se puede pegar **quitando el nombre y el teléfono**: el asistente hará igual de bien la respuesta.\n\n**La propuesta de reenviar correos** es la señal de unas instrucciones escondidas en el PDF. Por eso conviene que el asistente no pueda enviar nada sin tu confirmación.\n\n**Extensiones, solo aprobadas.** Entra siempre por la dirección oficial.\n\n**Con el proveedor, las cuatro.** Contrato, doble verificación, aviso de brechas y control de accesos. Recuerda: tú tienes 72 horas para notificar a la AEPD desde que te enteras."
+ }
+]

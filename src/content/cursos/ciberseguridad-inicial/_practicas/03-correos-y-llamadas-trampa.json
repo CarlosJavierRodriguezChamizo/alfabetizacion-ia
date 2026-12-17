@@ -1,0 +1,53 @@
+[
+ {
+  "id": "cambio-cuenta",
+  "titulo": "El proveedor que cambia de banco",
+  "minutos": 8,
+  "intro": "Este correo es inventado. Lo recibe la administración de Talleres Ribera, un taller de coches, de su proveedor de recambios de siempre.",
+  "material": "De: Recambios Alba <facturacion@recambiosalba.es>\nAsunto: Factura 2026-1187 y nuevos datos bancarios\n\nBuenos días:\n\nOs adjuntamos la factura de noviembre. Os informamos de que, por un cambio de entidad, a partir de ahora los pagos deben hacerse a la cuenta que figura en la factura. La anterior quedará cancelada esta semana, así que os agradeceríamos el pago antes del viernes para evitar retrasos en los pedidos.\n\nUn saludo,\nDepartamento de Facturación",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "senales",
+    "pregunta": "¿Qué señales ves?",
+    "opciones": [
+     "Viene de alguien de confianza",
+     "Hay prisa: antes del viernes",
+     "Pide algo fuera de lo normal: pagar a otra cuenta",
+     "Tiene faltas de ortografía"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "remitente",
+    "pregunta": "La dirección del remitente es la de siempre. ¿Eso lo hace fiable?",
+    "opciones": [
+     "Sí: si la dirección es la suya, es suyo",
+     "No: les pueden haber robado el correo",
+     "Solo si lleva el logotipo"
+    ],
+    "correcta": 1,
+    "porque": "Un correo robado envía desde la dirección auténtica. Por eso se comprueba lo que pide, no de dónde viene."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "comprobar",
+    "pregunta": "¿Cómo lo compruebas?",
+    "opciones": [
+     "Contesto al correo preguntando si es verdad",
+     "Llamo al teléfono que viene en la factura nueva",
+     "Llamo al teléfono que ya tenemos en la ficha del proveedor"
+    ],
+    "correcta": 2,
+    "porque": "El correo y la factura pueden estar en manos del atacante, y te contestaría él. Solo sirve un canal que ya tenías antes."
+   },
+   {
+    "tipo": "texto",
+    "id": "regla",
+    "pregunta": "Escribe la regla que propondrías en tu empresa para los cambios de cuenta bancaria",
+    "ayuda": "Una o dos frases que cualquiera pueda seguir."
+   }
+  ],
+  "solucion": "**Tres señales de cuatro:** confianza, prisa y algo fuera de lo normal. Que no tenga faltas no dice nada: con la IA, los correos falsos están perfectos.\n\n**La dirección de siempre no basta.** Es muy habitual que el correo del proveedor esté robado. Por eso el mensaje parece suyo: es suyo.\n\n**Se comprueba llamando al número de la ficha**, nunca al del correo o de la factura.\n\n**Una regla que funciona:** «Ningún cambio de cuenta bancaria se aplica sin una llamada al teléfono que ya teníamos del proveedor. Los pagos de más de 3.000 € los aprueban dos personas.» La cifra la decide cada empresa."
+ }
+]

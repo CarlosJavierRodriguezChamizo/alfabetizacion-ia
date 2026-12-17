@@ -1,0 +1,65 @@
+[
+ {
+  "id": "brecha-o-no",
+  "titulo": "¿Es una brecha? ¿Hay que avisar?",
+  "minutos": 9,
+  "intro": "Tres situaciones inventadas en el Hotel Mirasierra, un hotel de 30 habitaciones. Para cada una, decide qué hacer.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "correo",
+    "pregunta": "Recepción envía por error a un huésped la lista de llegadas del día (nombre, teléfono y fechas de 12 personas). ¿Es una brecha?",
+    "opciones": [
+     "No, porque no ha sido un ataque",
+     "Sí, de confidencialidad: hay que apuntarla en el registro y valorar el riesgo",
+     "Solo si el huésped se queja"
+    ],
+    "correcta": 1,
+    "porque": "Una brecha no necesita ataque: es cualquier incidente con datos personales. Se apunta siempre en el registro y se valora si hay riesgo para notificar."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "ransomware",
+    "pregunta": "Un ransomware cifra el programa de reservas. Hay copia de ayer y no hay indicios de que se hayan llevado datos. ¿Es una brecha?",
+    "opciones": [
+     "No, porque no se han llevado nada",
+     "Sí, de disponibilidad: se apunta y se valora si hay que notificar",
+     "No, si se recupera en el día"
+    ],
+    "correcta": 1,
+    "porque": "Que los datos dejen de estar disponibles también es una brecha. Si se recupera rápido y no hay riesgo, puede no notificarse, pero se apunta con el porqué."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "proveedor",
+    "pregunta": "El programa de reservas avisa de que entraron en sus sistemas y vieron los datos y las tarjetas de los clientes. ¿Qué hace el hotel?",
+    "opciones": [
+     "Nada: la brecha es del proveedor",
+     "Notificar a la AEPD antes de 72 horas y avisar a los clientes afectados",
+     "Esperar a que el proveedor termine su investigación"
+    ],
+    "correcta": 1,
+    "porque": "El responsable es el hotel, y la notificación le toca a él. Con tarjetas, el riesgo es alto: también hay que avisar a los clientes para que vigilen sus cargos."
+   },
+   {
+    "tipo": "casillas",
+    "id": "registro",
+    "pregunta": "¿Qué tiene que llevar la entrada del registro de la tercera situación?",
+    "opciones": [
+     "Fecha y hora del incidente y de cuándo os enterasteis",
+     "Qué datos y de cuántas personas",
+     "Qué puede pasarles",
+     "Qué medidas se tomaron",
+     "Cuándo se avisó a la AEPD y a los clientes"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "aviso",
+    "pregunta": "Escribe las dos primeras frases del aviso a los clientes de la tercera situación",
+    "ayuda": "Lenguaje claro: qué ha pasado y qué pueden hacer."
+   }
+  ],
+  "solucion": "**Las tres son brechas.** La primera, de confidencialidad; la segunda, de disponibilidad; la tercera, las dos cosas.\n\n**Primera:** se apunta, y se valora con la herramienta Asesora Brecha. Con 12 personas, teléfono y fechas, el riesgo suele ser bajo si se pide al huésped que borre el correo; si fuera otro tipo de dato, podría no serlo.\n\n**Segunda:** se apunta. Si se recupera desde la copia y no se han llevado datos, puede no haber que notificar, pero el porqué queda escrito.\n\n**Tercera:** notificación a la AEPD en 72 horas desde que el proveedor avisa, y comunicación a los clientes porque hay tarjetas. Es justo el tipo de caso que la AEPD vio en hoteles en 2026.\n\n**Un aviso claro:** «El programa de reservas que usamos ha sufrido un acceso no autorizado y han podido verse sus datos de reserva y de tarjeta. Le recomendamos revisar los cargos de su tarjeta y avisar a su banco si ve alguno que no reconozca.» Y después, qué ha hecho el hotel y un teléfono de contacto.\n\n**Las cinco casillas** van en el registro."
+ }
+]

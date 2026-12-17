@@ -1,0 +1,84 @@
+---
+titulo: "RGPD: seguridad, brechas y sanciones"
+duracion_min: 16
+objetivos:
+  - "Saber qué medidas de seguridad pide el RGPD a una pyme"
+  - "Reconocer una brecha de datos y apuntarla en el registro"
+  - "Saber cuándo avisar a la AEPD en 72 horas y cuándo a las personas afectadas"
+fuentes:
+  - "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32016R0679"
+  - "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/comunicacion-de-brechas-de-datos"
+  - "https://www.aepd.es/guias-y-herramientas/herramientas/asesora-brecha"
+  - "https://www.aepd.es/guias-y-herramientas/herramientas/comunica-brecha-rgpd"
+  - "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/la-aepd-recibio-en-2025-mas-2.700-notificaciones-brechas"
+  - "https://www.aepd.es/documento/reposicion-ps-00179-2020.pdf"
+version: "2026.12"
+---
+
+Cualquier empresa que tenga datos de clientes, pacientes o empleados tiene que protegerlos. Lo dice el Reglamento General de Protección de Datos (RGPD). Este módulo resume lo que pide cuando algo sale mal. No sustituye a tu asesoría de protección de datos, pero te ayuda a saber qué preguntarle.
+
+## Lo que pide el artículo 32: seguridad a la medida del riesgo
+
+El RGPD no da una lista cerrada. Pide medidas **adecuadas al riesgo**: no es lo mismo una agenda de proveedores que las historias clínicas de una clínica dental. Pone como ejemplos:
+
+- **Cifrar** y **seudonimizar** los datos (separar el nombre del resto) cuando se pueda.
+- Que los sistemas sigan siendo **confidenciales, íntegros y disponibles**.
+- **Poder recuperar los datos** rápido después de un incidente: las copias del módulo 5.
+- **Comprobar de vez en cuando** que las medidas funcionan.
+
+Lo que has visto en este curso (verificación en dos pasos, actualizaciones, copias, permisos mínimos, formación) es justo eso. Y la formación cuenta: la AEPD la considera una medida más.
+
+## Qué es una brecha
+
+Una brecha es cualquier incidente que afecta a datos personales. No hace falta un ataque:
+
+- **Confidencialidad:** alguien ve lo que no debía. Un correo con la lista de clientes enviado a quien no era, un portátil robado sin cifrar, un acceso indebido.
+- **Integridad:** alguien cambia datos sin permiso.
+- **Disponibilidad:** los datos dejan de estar accesibles. Un ransomware que cifra la agenda de citas es una brecha, aunque no se lleven nada.
+
+## El registro de incidentes
+
+El artículo 33.5 obliga a **apuntar todas las brechas**, también las que no se notifican. Basta con una hoja, con estas columnas:
+
+| Columna | Qué se apunta |
+|---|---|
+| Fecha y hora | Cuándo pasó y cuándo os enterasteis |
+| Qué pasó | En dos o tres frases |
+| Datos afectados | Qué tipo de datos y de cuántas personas, aproximadamente |
+| Consecuencias | Qué puede pasarles a esas personas |
+| Medidas | Qué se hizo para pararlo y para que no se repita |
+| Avisos | Si se avisó a la AEPD y a los afectados, cuándo, o por qué no |
+
+## Avisar a la AEPD: 72 horas
+
+Si la brecha puede suponer un riesgo para las personas, hay que **notificarla a la AEPD en 72 horas** desde que la empresa se entera (artículo 33). Solo se puede no notificar si es improbable que haya riesgo, y esa decisión se apunta en el registro, con el porqué.
+
+- **Se hace en la sede electrónica de la AEPD.** No hace falta tenerlo todo: se puede notificar lo que se sabe y completarlo después.
+- **Si se notifica tarde, hay que explicar por qué.**
+- **¿Dudas de si hay que notificar?** La herramienta gratuita **Asesora Brecha**, de la AEPD, te lo dice con unas pocas preguntas.
+- **Si la brecha es de un proveedor**, él tiene que avisarte sin demora (artículo 33.2), y la notificación te toca a ti.
+
+<Correccion no="Esperamos a saber exactamente qué se han llevado antes de notificar." si="Notificamos a las 48 horas con lo que sabíamos y lo completamos la semana siguiente." />
+
+## Avisar a las personas afectadas
+
+Si el riesgo es **alto** (por ejemplo, se han llevado contraseñas, datos bancarios o de salud), también hay que **avisar a las personas afectadas** sin demora (artículo 34). En lenguaje claro: qué ha pasado, qué puede pasarles, qué habéis hecho y qué pueden hacer ellas, como cambiar una contraseña o vigilar los cargos de su tarjeta. La herramienta **Comunica-Brecha RGPD** de la AEPD ayuda a decidirlo.
+
+No hace falta si los datos estaban cifrados y la clave no ha salido, o si ya habéis puesto medidas para que el riesgo desaparezca.
+
+## Proveedores: el contrato del artículo 28
+
+Cada proveedor que trata datos por cuenta de tu empresa (gestoría, programa en la nube, empresa de mantenimiento) es un **encargado del tratamiento**. Necesitáis un contrato que diga qué datos trata, para qué, con qué medidas, y que te avisará de cualquier brecha. Sin contrato, la responsabilidad es tuya.
+
+## Las sanciones, en su sitio
+
+Las multas pueden llegar a 10 millones de euros o el 2 % de la facturación por no tener medidas o no notificar, y al doble por otros incumplimientos. Un caso real: **la AEPD multó a Air Europa con 600.000 €** por un robo de datos de tarjetas de sus clientes en 2018. Fueron dos infracciones: no proteger bien los datos (artículo 32) y avisar tarde, más de un mes después de saberlo (artículo 33). La Audiencia Nacional confirmó la multa.
+
+Y el otro lado: en 2025 llegaron a la AEPD 2.765 notificaciones de brechas, y **solo 11 pasaron a una investigación más a fondo**, por ser graves y tener indicios de falta de diligencia. Notificar bien y a tiempo no te pone en el punto de mira. Lo que se sanciona es no haber puesto medidas y esconder lo que pasó.
+
+## Resumen
+
+- Medidas de seguridad a la medida del riesgo: lo que has visto en este curso.
+- Todas las brechas se apuntan en el registro, también las que no se notifican.
+- Si hay riesgo, aviso a la AEPD en 72 horas. Si el riesgo es alto, también a los afectados.
+- Contrato con cada proveedor que trate datos, con obligación de avisarte.

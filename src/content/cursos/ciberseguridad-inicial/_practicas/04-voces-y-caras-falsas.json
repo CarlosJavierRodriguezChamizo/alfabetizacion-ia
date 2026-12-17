@@ -1,0 +1,54 @@
+[
+ {
+  "id": "llamada-urgente",
+  "titulo": "La llamada de la gerente",
+  "minutos": 8,
+  "intro": "Situación inventada. Trabajas en Asesoría Montalbán. Son las 13:40 de un viernes y te llama la gerente, con su voz, desde un número que no conoces.",
+  "material": "«Hola, soy yo, te llamo desde el móvil de un cliente porque me he quedado sin batería. Estoy cerrando una operación delicada y necesito que hagas hoy una transferencia de 18.000 € a la cuenta que te mando ahora por WhatsApp. No lo comentes todavía con nadie, que aún no es oficial. Antes de las dos, por favor, que si no se cae.»",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "senales",
+    "pregunta": "¿Qué señales ves?",
+    "opciones": [
+     "Autoridad: es la gerente",
+     "Prisa: antes de las dos",
+     "Secreto: no lo comentes",
+     "Un número que no es el suyo",
+     "Un pago a una cuenta nueva"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "voz",
+    "pregunta": "Es su voz, sin ninguna duda. ¿Qué te dice eso?",
+    "opciones": [
+     "Que es ella",
+     "Nada: una voz se puede imitar con unos segundos de audio",
+     "Que solo tengo que fijarme en si suena metálica"
+    ],
+    "correcta": 1,
+    "porque": "Una voz ya no demuestra quién habla. No intentes pillar el fallo: comprueba por otro canal."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "que-haces",
+    "pregunta": "¿Qué haces?",
+    "opciones": [
+     "Hago la transferencia: es la gerente y tiene prisa",
+     "Le digo que la llamo yo a su móvil de siempre y, si no contesta, espero",
+     "Le pido que me lo confirme por WhatsApp"
+    ],
+    "correcta": 1,
+    "porque": "El WhatsApp lo controla el mismo que llama. Se comprueba llamando tú al número que ya tenías. Si no contesta, se espera: una operación de verdad aguanta una hora."
+   },
+   {
+    "tipo": "texto",
+    "id": "frase",
+    "pregunta": "Escribe la frase que dirías para cortar la llamada sin quedar mal",
+    "ayuda": "Corta y educada."
+   }
+  ],
+  "solucion": "**Las cinco casillas son señales.** Juntas, son el retrato del fraude del jefe.\n\n**La voz no prueba nada.** En el caso real que cuenta INCIBE, la plantilla de una empresa española hizo la transferencia porque la voz era la del director.\n\n**Lo correcto es colgar y llamar tú** al móvil que ya tenías. Si hay una palabra clave acordada, pregúntala. Si no contesta, no se paga.\n\n**Una frase que funciona:** «Perfecto, te llamo yo en cinco minutos a tu móvil, que así lo tenemos acordado.» A quien es de verdad no le molesta."
+ }
+]

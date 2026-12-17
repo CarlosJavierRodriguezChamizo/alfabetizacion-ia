@@ -1,0 +1,73 @@
+[
+ {
+  "id": "plan",
+  "titulo": "Tu plan de una página",
+  "minutos": 9,
+  "intro": "Vas a ordenar la primera hora de un ataque y a dejar preparado vuestro plan. No escribas teléfonos personales ni nombres aquí: apúntalos en el plan impreso.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "orden",
+    "pregunta": "Alguien de administración ha pagado una factura falsa hace 20 minutos. ¿Qué va primero?",
+    "opciones": [
+     "Denunciar en la policía",
+     "Llamar al banco para intentar retener la transferencia",
+     "Avisar a la AEPD"
+    ],
+    "correcta": 1,
+    "porque": "Las primeras horas cuentan para recuperar el dinero. La denuncia va después, con las pruebas, y la AEPD solo si hay datos personales afectados."
+   },
+   {
+    "tipo": "casillas",
+    "id": "no-hacer",
+    "pregunta": "¿Qué NO se hace en la primera hora?",
+    "opciones": [
+     "Apagar y formatear el ordenador",
+     "Pagar el rescate",
+     "Contestar al atacante",
+     "Arreglarlo sin decírselo a nadie",
+     "Apuntar la hora de cada cosa"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "017",
+    "pregunta": "¿Cuándo se puede llamar al 017?",
+    "opciones": [
+     "Solo si eres una empresa grande",
+     "Todos los días de 8:00 a 23:00, gratis, también si eres autónomo",
+     "Solo en horario de oficina y pagando"
+    ],
+    "correcta": 1,
+    "porque": "Tu Ayuda en Ciberseguridad de INCIBE es gratuita, confidencial y atiende todos los días de 8:00 a 23:00, por teléfono, WhatsApp (900 116 117) o Telegram (@INCIBE017)."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "nis2",
+    "pregunta": "Tu empresa tiene 12 personas y fabrica piezas para una gran empresa de energía. ¿Te afecta NIS2?",
+    "opciones": [
+     "No me obliga directamente, pero mi cliente puede pedirme medidas por contrato",
+     "Sí, con todas sus obligaciones",
+     "No, y no tengo que hacer nada"
+    ],
+    "correcta": 0,
+    "porque": "NIS2 obliga sobre todo a empresas medianas y grandes de ciertos sectores, que a su vez tienen que vigilar a sus proveedores. Es probable que tu cliente te pida medidas."
+   },
+   {
+    "tipo": "casillas",
+    "id": "plan",
+    "pregunta": "Marca lo que ya tenéis en vuestro plan de una página",
+    "opciones": [
+     "Responsable de incidentes y su móvil",
+     "Quién lleva la informática y su móvil",
+     "Teléfono de fraudes del banco",
+     "017 y WhatsApp de INCIBE",
+     "Asesoría de protección de datos",
+     "Dónde están las copias y quién las recupera",
+     "Dónde está el registro de incidentes"
+    ]
+   }
+  ],
+  "solucion": "**Con dinero de por medio, primero el banco.** Después el 017, la denuncia y, si hay datos personales, la valoración para la AEPD.\n\n**No se hace:** apagar y formatear, pagar, contestar al atacante ni esconderlo. Apuntar la hora de cada cosa, sí: hace falta para el registro y la denuncia.\n\n**El 017** atiende todos los días de 8:00 a 23:00, gratis.\n\n**NIS2** probablemente no te obliga directamente si eres pequeña, pero sí te puede llegar como proveedor.\n\n**Tu plan:** si no tenéis las siete casillas, copia la tabla del módulo, rellenadla y dejadla impresa. Es lo que más ayuda el día que haga falta."
+ }
+]

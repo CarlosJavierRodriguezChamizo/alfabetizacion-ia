@@ -1,0 +1,66 @@
+[
+ {
+  "id": "cuentas-clave",
+  "titulo": "Protege tus tres cuentas más importantes",
+  "minutos": 8,
+  "intro": "Hazlo con tus cuentas de verdad, pero aquí no escribas ninguna contraseña ni ningún código: solo marca lo que has hecho.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "hecho",
+    "pregunta": "Marca lo que ya tienes",
+    "opciones": [
+     "Uso un gestor de contraseñas (el de la empresa, el del navegador o el del móvil)",
+     "El correo del trabajo tiene verificación en dos pasos",
+     "El banco tiene verificación en dos pasos",
+     "No repito la contraseña del correo en ningún otro sitio",
+     "Sé dónde ver las sesiones abiertas de mi correo"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "metodo",
+    "pregunta": "Un servicio te deja elegir el segundo paso. ¿Cuál eliges?",
+    "opciones": [
+     "Un SMS al móvil",
+     "Una aplicación de códigos o una llave de acceso",
+     "Una pregunta de seguridad",
+     "Ninguno, que es más cómodo"
+    ],
+    "correcta": 1,
+    "porque": "La aplicación de códigos o la llave de acceso son más difíciles de robar. INCIBE desaconseja el SMS, aunque si es lo único que hay, mejor eso que nada."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "llamada",
+    "pregunta": "Te llama «el banco»: hay un cargo raro y, para cancelarlo, te piden el código que te acaba de llegar. ¿Qué haces?",
+    "opciones": [
+     "Se lo leo: así cancelan el cargo",
+     "Cuelgo y llamo al número que figura en mi tarjeta",
+     "Le pido que me lo mande por correo"
+    ],
+    "correcta": 1,
+    "porque": "Ningún banco pide el código por teléfono. Ese código es lo que autoriza el pago o el acceso. Cuelga y llama tú al número oficial."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "aviso",
+    "pregunta": "Te llega al móvil una petición para aprobar un inicio de sesión que no has hecho. ¿Qué significa?",
+    "opciones": [
+     "Un fallo del sistema",
+     "Que alguien tiene tu contraseña y está intentando entrar",
+     "Nada, es habitual"
+    ],
+    "correcta": 1,
+    "porque": "Para que te llegue esa petición, alguien ha escrito tu contraseña correcta. Recházala y cambia la contraseña."
+   },
+   {
+    "tipo": "texto",
+    "id": "pendiente",
+    "pregunta": "¿Qué cuenta te falta por proteger y cuándo lo vas a hacer?",
+    "ayuda": "Sin contraseñas. Por ejemplo: «La de la gestoría, esta tarde»."
+   }
+  ],
+  "solucion": "**Lo mínimo:** gestor de contraseñas y verificación en dos pasos en el correo y en el banco. Si te falta alguna, es lo primero que hay que hacer después de este curso.\n\n**El segundo paso:** aplicación de códigos, notificación o llave de acceso. El SMS es el más débil, pero mejor que nada.\n\n**La llamada del banco** es uno de los engaños más frecuentes. El código no se da nunca, a nadie.\n\n**Una petición de acceso que no has hecho** quiere decir que tu contraseña ya no es secreta. Recházala y cámbiala, empezando por el correo."
+ }
+]

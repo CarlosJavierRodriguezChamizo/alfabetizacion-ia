@@ -144,7 +144,7 @@ const lista = [...modulos].map(([slug, v]) => ({ slug, versiones: v }));
 // src/content/cursos/<id>/: curso.json, NN-slug.mdx, _practicas/NN-slug.json, _videos.json y _videos/*.vtt.
 // En todos los planes, iguales para todos los puestos y fuera del certificado (dan una constancia propia).
 // El slug de cada módulo lleva delante el id del curso para no chocar con los del curso principal.
-const Curso = z.object({ titulo: z.string().min(5), herramienta: z.enum(['ChatGPT', 'Claude', 'Copilot']), nivel: z.enum(['inicial', 'intermedio', 'avanzado']), orden: z.number().int(), descripcion: z.string().min(20), publicado: z.boolean() }).strict();
+const Curso = z.object({ titulo: z.string().min(5), herramienta: z.enum(['ChatGPT', 'Claude', 'Copilot', 'Ciberseguridad']), nivel: z.enum(['inicial', 'intermedio', 'avanzado']), orden: z.number().int(), descripcion: z.string().min(20), publicado: z.boolean() }).strict();
 // Un curso con «publicado: false» se ve en local (para grabar y probar) pero no en producción
 const PRODUCCION = process.env.VERCEL_ENV === 'production';
 const Videos = z.record(z.array(z.object({ archivo: id, titulo: texto }).strict()).min(1));

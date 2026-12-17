@@ -1,0 +1,65 @@
+[
+ {
+  "id": "revisar-equipo",
+  "titulo": "Revisa tu equipo y tus copias",
+  "minutos": 8,
+  "intro": "Hazlo con el ordenador y el móvil que usas para trabajar. Si algo no sabes cómo se mira, apúntalo y pregúntalo a quien lleve la informática.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "equipo",
+    "pregunta": "Marca lo que ya está",
+    "opciones": [
+     "Actualizaciones automáticas en el ordenador",
+     "Actualizaciones automáticas en el móvil",
+     "Bloqueo con PIN o contraseña en los dos",
+     "El disco del portátil cifrado",
+     "Sé bloquear la pantalla con el teclado"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "copia",
+    "pregunta": "La copia de la empresa está en un disco externo siempre conectado al servidor. Llega un ransomware. ¿Qué pasa?",
+    "opciones": [
+     "La copia se salva: es otro disco",
+     "La copia se cifra con todo lo demás",
+     "Depende de la marca del disco"
+    ],
+    "correcta": 1,
+    "porque": "Lo que está conectado lo alcanza el ransomware. Por eso la regla 3-2-1 pide una copia desconectada o en un servicio con versiones que no se puedan borrar."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "rescate",
+    "pregunta": "Aparece una nota de rescate en tu pantalla. ¿Qué haces primero?",
+    "opciones": [
+     "Apago el ordenador",
+     "Desconecto el cable y la wifi, no lo apago y aviso",
+     "Pago, que es poco dinero"
+    ],
+    "correcta": 1,
+    "porque": "Desconectar frena que se extienda. Apagarlo puede borrar pistas. Y pagar no garantiza nada: INCIBE lo desaconseja."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "hotel",
+    "pregunta": "Estás en un hotel y tienes que mirar el banco de la empresa. ¿Cómo?",
+    "opciones": [
+     "Con la wifi del hotel, que tiene contraseña",
+     "Con los datos del móvil o la VPN de la empresa",
+     "Desde el ordenador del vestíbulo"
+    ],
+    "correcta": 1,
+    "porque": "La wifi de un hotel la comparten desconocidos. Los datos del móvil o la conexión segura de la empresa son mucho más seguros."
+   },
+   {
+    "tipo": "texto",
+    "id": "probar",
+    "pregunta": "¿Cuándo fue la última vez que alguien recuperó un archivo de la copia? Si no lo sabes, escribe a quién se lo vas a preguntar",
+    "ayuda": "Sin nombres de personas: basta con el puesto."
+   }
+  ],
+  "solucion": "**Las cinco casillas** son lo mínimo en cualquier equipo de trabajo. Si te falta el cifrado del disco, pídelo: en Windows es BitLocker y en Mac, FileVault.\n\n**Una copia siempre conectada no protege del ransomware.** La regla 3-2-1: tres copias, dos soportes, una fuera y desconectada.\n\n**Ante una nota de rescate:** desconectar sin apagar, avisar y llamar al 017. No pagar.\n\n**En redes públicas,** nada de bancos ni sistemas de la empresa sin los datos del móvil o la VPN.\n\n**La prueba de recuperación** es lo que casi nadie hace. Una copia que nunca se ha probado puede fallar justo el día que la necesitas."
+ }
+]
