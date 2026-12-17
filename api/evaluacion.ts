@@ -1,11 +1,12 @@
 import { z } from 'zod';
-import { conPerfil, cuerpo, ErrorPublico, json, manejar } from '../src/lib/servidor/http.js';
+import { conPerfil, exigirCurso, cuerpo, ErrorPublico, json, manejar } from '../src/lib/servidor/http.js';
 import { rpc } from '../src/lib/servidor/db.js';
 import { corregir, elegirPreguntas, haTerminado, moduloPara, MODULOS_TITULOS, nuevoCodigo, paraAlumno, type PreguntaServida } from '../src/lib/servidor/curso.js';
 import { HORAS_CURSO, VERSION_CURSO } from '../src/consts.js';
 
 const puede = async (req: Request) => {
   const p = await conPerfil(req, { licencia: true });
+  exigirCurso(p, 'alfabetizacion');
   if (!haTerminado(p.completados)) throw new ErrorPublico(409, 'Antes de la evaluación tienes que completar todos los módulos.');
   if (!p.nombre) throw new ErrorPublico(409, 'Dinos tu nombre y apellidos: es lo que saldrá en el certificado.');
   return p;

@@ -390,3 +390,22 @@ describe('lógica', () => {
     assert.equal(calcular({ ...bien, plantilla: '11-50', datos: 'si', formacion: 'nadie', politica: 'no' }).nivel, 'alto');
   });
 });
+
+describe('licencia con cursos concretos', () => {
+  test('una licencia de cortesía solo abre los cursos que lista', async () => {
+    const id = '00000000-0000-4000-8000-00000000c0de', email = 'cortesia@aeia.test';
+    await s.db.exec(`insert into auth.users values ('${id}', '${email}');
+      with e as (insert into empresas (razon_social) values ('Cortesía') returning id),
+        u as (insert into usuarios (id, email, empresa_id, rol) select '${id}', '${email}', id, 'admin_empresa' from e)
+      insert into licencias (empresa_id, plan, plazas, fin, cursos) select id, 'equipo', 1, '2999-12-31', array['alfabetizacion', 'ciberseguridad-inicial'] from e`);
+    assert.equal((await post('acceso', { email })).status, 200);
+    const t = await entrar(email);
+    const perfil = await (await get('perfil', '', t)).json();
+    assert.deepEqual(perfil.cursos.map((c: { id: string }) => c.id), ['ciberseguridad-inicial']);
+    const ciber = CURSOS.find((c) => c.id === 'ciberseguridad-inicial')!, chatgpt = CURSOS.find((c) => c.id === 'chatgpt-inicial')!;
+    assert.equal((await get('modulo', `?slug=${MODULOS[0].slug}`, t)).status, 200);
+    assert.equal((await get('modulo', `?slug=${ciber.modulos[0].slug}`, t)).status, 200);
+    assert.equal((await get('modulo', `?slug=${chatgpt.modulos[0].slug}`, t)).status, 403);
+    assert.equal((await post('progreso', { modulo: chatgpt.modulos[0].slug }, t)).status, 403);
+  });
+});

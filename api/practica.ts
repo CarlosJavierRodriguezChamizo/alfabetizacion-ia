@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { conPerfil, cuerpo, ErrorPublico, json, manejar } from '../src/lib/servidor/http.js';
+import { conPerfil, cuerpo, ErrorPublico, exigirCurso, json, manejar } from '../src/lib/servidor/http.js';
 import { rpc } from '../src/lib/servidor/db.js';
-import { practicaParaAlumno, practicasPara } from '../src/lib/servidor/curso.js';
+import { cursoDeModulo, practicaParaAlumno, practicasPara } from '../src/lib/servidor/curso.js';
 
 const Envio = z.object({
   modulo: z.string().max(80), practica: z.string().max(80), enviar: z.boolean(),
@@ -12,6 +12,7 @@ const Envio = z.object({
 export const POST = manejar('practica', async (req) => {
   const p = await conPerfil(req, { licencia: true });
   const { modulo, practica, enviar, respuestas } = await cuerpo(req, Envio);
+  exigirCurso(p, cursoDeModulo(modulo));
   const pr = practicasPara(modulo, p.itinerario).find((x) => x.id === practica);
   if (!pr) throw new ErrorPublico(404, 'Esa práctica no existe.');
   // Solo se guarda lo que la práctica pregunta

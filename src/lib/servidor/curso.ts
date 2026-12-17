@@ -14,6 +14,7 @@ export const moduloPara = (slug: string, it: string) => {
 };
 /** Cursos de herramientas: en todos los planes, fuera del certificado. */
 export const indiceCursos = () => CURSOS.map(({ modulos, publicado: _, ...c }) => ({ ...c, modulos: modulos.map((m, i) => ({ slug: m.slug, numero: String(i + 1).padStart(2, '0'), titulo: m.titulo, duracion_min: m.duracion_min })) }));
+export const cursoDeModulo = (slug: string) => CURSOS.find((c) => c.modulos.some((m) => m.slug === slug))?.id ?? 'alfabetizacion';
 export const cursoPorId = (id: string) => CURSOS.find((c) => c.id === id);
 export const cursoTerminado = (id: string, completados: string[]) => { const c = cursoPorId(id); return !!c && c.modulos.every((m) => completados.includes(m.slug)); };
 export const practicasPara = (slug: string, it: string): Practica[] => moduloPara(slug, it)?.practicas ?? [];

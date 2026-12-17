@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { conPerfil, cuerpo, ErrorPublico, json, manejar } from '../src/lib/servidor/http.js';
+import { conPerfil, cuerpo, ErrorPublico, puedeCurso, json, manejar } from '../src/lib/servidor/http.js';
 import { rpc } from '../src/lib/servidor/db.js';
 import { indiceCursos, indicePara } from '../src/lib/servidor/curso.js';
 
 export const GET = manejar('perfil', async (req) => {
   const { empresa, ...p } = await conPerfil(req);
-  return json({ ...p, empresa: { razon_social: empresa.razon_social }, modulos: indicePara(p.itinerario), cursos: indiceCursos() });
+  return json({ ...p, empresa: { razon_social: empresa.razon_social }, modulos: indicePara(p.itinerario), cursos: indiceCursos().filter((c) => puedeCurso({ ...p, empresa } as Parameters<typeof puedeCurso>[0], c.id)) });
 });
 
 export const POST = manejar('perfil', async (req) => {

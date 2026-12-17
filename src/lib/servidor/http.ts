@@ -51,7 +51,7 @@ export async function limitar(req: Request, accion: string, max: number, ventana
 export interface Perfil {
   id: string; email: string; nombre: string | null; rol: 'owner' | 'admin_empresa' | 'alumno'; itinerario: string;
   empresa: { id: string | null; razon_social: string; cif: string | null; sector: string | null; onboarding: Record<string, any>; stripe_customer_id: string | null; renovacion?: 'automatica' | 'cancelada' | null };
-  licencia: { plan: string; plazas: number; fin: string } | null;
+  licencia: { plan: string; plazas: number; fin: string; cursos?: string[] | null } | null;
   completados: string[];
   certificado: { codigo: string; fecha: string; version: string } | null;
 }
@@ -64,4 +64,10 @@ export async function conPerfil(req: Request, opciones: { licencia?: boolean; ad
   if (opciones.admin && (p.rol === 'alumno' || !p.empresa.id)) throw new ErrorPublico(403, 'Solo puede hacerlo quien administra la empresa.');
   if (opciones.licencia && !p.licencia) throw new ErrorPublico(402, 'La licencia de tu empresa no está activa.');
   return p;
+}
+
+/** Curso principal: «alfabetizacion». Una licencia con lista de cursos solo abre esos. */
+export const puedeCurso = (p: Perfil, curso: string) => !p.licencia?.cursos || p.licencia.cursos.includes(curso);
+export function exigirCurso(p: Perfil, curso: string) {
+  if (!puedeCurso(p, curso)) throw new ErrorPublico(403, 'Tu licencia no incluye este curso.');
 }
