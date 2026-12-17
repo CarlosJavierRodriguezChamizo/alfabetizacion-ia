@@ -59,11 +59,15 @@ try {
   const tipos = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
   await ctx.route('**/_hoja/**', async (r) => { const f = decodeURIComponent(r.request().url().split('/').pop()), ext = f.split('.').pop(); return r.fulfill(tipos[ext] ? { contentType: tipos[ext], path: `${raiz}scripts/videos/${carpeta}imagenes/${f}` } : r.request().url().endsWith('.css') ? { contentType: 'text/css', path: `${raiz}src/styles/tokens.css` } : { contentType: 'text/html', path: `${raiz}scripts/videos/hoja.html` }); });
   const a = await ctx.newPage(), h = await ctx.newPage();
-  const enlace = (await (await fetch(`${base}/_correos`)).text()).match(/http:\/\/localhost:4417\/aula\/entrar#\S+/)[0];
-  await a.goto(enlace); await a.getByRole('button', { name: 'Entrar en el aula' }).click(); await a.waitForURL(`${base}/aula`);
+  // Los cursos de herramientas solo usan la hoja y el cartel: no entran en el aula, así el dist vale para cualquier PUERTO
+  if (!curso) {
+    const enlace = (await (await fetch(`${base}/_correos`)).text()).match(/http:\/\/localhost:\d+\/aula\/entrar#\S+/)[0];
+    await a.goto(enlace); await a.getByRole('button', { name: 'Entrar en el aula' }).click(); await a.waitForURL(`${base}/aula`);
+  }
   // Letra más grande y un puntero visible: el navegador sin ventana no pinta el suyo
   await a.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = 1.6; const p = document.createElement('div'); p.id = 'puntero'; p.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#14213A" stroke="#fff" stroke-width="1.6"/></svg>'; p.style.cssText = 'position:fixed;left:0;top:0;z-index:99;pointer-events:none;transform:translate(600px,420px);transition:transform .9s cubic-bezier(.3,.1,.2,1)'; document.documentElement.append(p); }));
-  await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); await h.goto(`${base}/_hoja/`); await h.evaluate(([n, c]) => (c ? window.cartel(`/capturas/${c}/cartel.webp`) : window.modulo(n)), [num, curso]); await h.evaluate(() => document.fonts.ready);
+  if (!curso) { await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); }
+  await h.goto(`${base}/_hoja/`); await h.evaluate(([n, c]) => (c ? window.cartel(`/capturas/${c}/cartel.webp`) : window.modulo(n)), [num, curso]); await h.evaluate(() => document.fonts.ready);
   await Promise.all([a, h].map((p) => p.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })))));
 
   const fotos = []; let n = 0, activa, parar = false;
