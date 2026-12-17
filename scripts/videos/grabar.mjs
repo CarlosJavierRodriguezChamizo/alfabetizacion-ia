@@ -30,7 +30,8 @@ if (ENSAYO) {
   tramos.forEach((t, i) => Object.assign(t, r.tramos[i], { subs: r.tramos[i].subs.map(([s, x]) => [s, x.replace('columna be', 'columna B').replace('columna ce', 'columna C')].map((y, j) => (j ? leido.reduce((z, [a, b]) => z.replace(a, b), y) : y))) }));
 }
 const original = (i) => (!tramos[0].audio ? ['-ss', String(tramos[i].ini), '-t', String(tramos[i].fin - tramos[i].ini), '-i', `${raiz}videos/audio/${locucion}`] : ['-i', `${raiz}videos/audio/${tramos[i].audio}`]);
-const tmp = `${raiz}videos/.tmp`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
+// Una carpeta por vídeo: varias sesiones graban a la vez y cada una borra la suya
+const tmp = `${raiz}videos/.tmp-${nombre}`; await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
 // Ritmo: la voz va algo más lenta que la original y entre frases hay siempre una pausa completa
 const VELOCIDAD = 0.92, PAUSA = 0.8, ENTRE_TRAMOS = 1, HZ = 48000;
 const audio = (i) => `${tmp}/voz-${i}.wav`;
