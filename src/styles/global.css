@@ -185,6 +185,24 @@
   .reto-opcion[data-estado='mal']::after { content: ' ✗'; color: var(--alerta); }
   .barra-reto { background: var(--azul-claro); border-bottom: 1px solid var(--linea); font-size: var(--t-xs); line-height: 1.4; }
   html.reto-cerrado .barra-reto { display: none; }
+  /* El reto a pantalla completa */
+  html.reto-abierto { overflow: hidden; }
+  .reto-pantalla { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; height: 100dvh; background: var(--blanco); }
+  .reto-pantalla__barra { flex: none; padding: 10px 0; border-bottom: var(--borde); }
+  .reto-pantalla__salir { flex: none; min-height: 44px; padding: 0 4px; font-weight: 700; color: var(--azul); }
+  .reto-pantalla__cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .reto-pantalla__pie { flex: none; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); border-top: var(--borde); background: var(--blanco); }
+  .reto-caso { display: grid; gap: 20px; padding: 20px 0 28px; grid-template-areas: 'contexto' 'pieza' 'nota'; }
+  @media (min-width: 1024px) {
+    .reto-caso { min-height: calc(100dvh - 66px); align-content: center; column-gap: 56px; padding: 32px 0; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; grid-template-areas: 'pieza .' 'pieza contexto' 'pieza nota' 'pieza .'; row-gap: 24px; }
+    .reto-caso__pieza { align-self: center; }
+  }
+  .reto-caso__contexto { grid-area: contexto; }
+  .reto-caso__pieza { grid-area: pieza; display: flex; justify-content: center; }
+  .reto-caso__pieza > * { width: 100%; }
+  .reto-caso__nota { grid-area: nota; scroll-margin-bottom: 16px; }
+  .reto-media { display: block; width: auto; max-width: 100%; height: auto; max-height: 52dvh; margin-inline: auto; }
+  @media (min-width: 1024px) { .reto-media { max-height: 72dvh; } }
   .reto-marcador { position: relative; border-radius: var(--radio); overflow: hidden; }
   .reto-marcador__tarjeta { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; padding: 10px 14px 8px; background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra-hoja); }
   .reto-marcador__tarjeta p { font-size: var(--t-xs); font-weight: 700; line-height: 1; }

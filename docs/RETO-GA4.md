@@ -17,6 +17,7 @@ origen `reto`.
 | `reto_inicio` | Pulsa «Empezar el reto» | — |
 | `reto_respuesta` | Responde un caso (10 por partida) | `reto_paso` (1-10), `reto_caso` (id), `reto_acierto` (`si`/`no`) |
 | `reto_reproducir` | Da al play del audio o del vídeo | `reto_caso` |
+| `reto_salir` | Cierra la pantalla completa del reto antes de acabar (puede seguir luego) | `reto_paso` |
 | `reto_correo_vista` | Llega al formulario del correo | `reto_puntos` |
 | `reto_lead` | Envía el correo correctamente | `reto_puntos`, `reto_nivel` |
 | `reto_resultado` | Ve la página de resultado | `reto_puntos`, `reto_nivel` |
