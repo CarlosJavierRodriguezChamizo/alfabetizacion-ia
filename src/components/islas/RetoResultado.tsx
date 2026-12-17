@@ -49,6 +49,12 @@ export default function RetoResultado({ precio }: { precio: number }) {
     setD(r);
     if (r) { ga('reto_resultado', { reto_puntos: r.puntos, reto_nivel: r.nivel }); evento('reto_resultado', { nivel: r.nivel }); }
   }, []);
+  // A pantalla completa, como el reto: la página de detrás no se desplaza.
+  useEffect(() => {
+    if (!d) return;
+    document.documentElement.classList.add('reto-abierto');
+    return () => document.documentElement.classList.remove('reto-abierto');
+  }, [!!d]);
 
   if (d === undefined) return <p className="etiqueta">Cargando tu resultado…</p>;
   if (!d) return (
@@ -61,8 +67,16 @@ export default function RetoResultado({ precio }: { precio: number }) {
 
   const fallos = CASOS.filter((c) => d.fallos.includes(c.id));
   return (
-    <div>
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-12">
+    <div className="reto-pantalla" role="dialog" aria-modal="true" aria-label="Tu resultado del reto">
+      <div className="reto-pantalla__barra">
+        <div className="hoja flex items-center justify-between gap-4">
+          <a href="/" className="font-bold text-tinta no-underline">Alfabetización en IA</a>
+          <a href="/" className="reto-pantalla__salir inline-flex items-center gap-1 no-underline">Salir<span aria-hidden="true">×</span></a>
+        </div>
+      </div>
+      <div className="reto-pantalla__cuerpo"><div className="hoja">
+      <section className="reto-portada">
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-14">
         <div>
           <p className="etiqueta">Tu resultado</p>
           <h1 className="mt-1">Has acertado {d.puntos} de {d.total}. {d.titular}</h1>
@@ -77,9 +91,12 @@ export default function RetoResultado({ precio }: { precio: number }) {
           <span>{TIPO[c.tipo]}</span><span className="sr-only">{bien ? ': acertado' : ': fallado'}</span>
         </li>;
       })}</ol>
+      <div className="mt-6 flex justify-center"><a href="#que-hacer" className="inline-flex min-h-[44px] items-center gap-2 font-bold">Qué hacer ahora <span aria-hidden="true">↓</span></a></div>
+      </section>
 
+      <div id="que-hacer" className="mx-auto max-w-[820px] scroll-mt-4 pb-20">
       {fallos.length > 0 && <>
-        <h2 className="mt-10 !text-[length:var(--t-lg)]">Los que te han costado</h2>
+        <h2 className="mt-4 !text-[length:var(--t-lg)]">Los que te han costado</h2>
         <ul className="mt-3">{fallos.map((c) => (
           <li key={c.id} className="border-t border-linea py-4"><p className="font-bold">{c.contexto}</p><p className="mt-1">{c.verdad === 'real' ? 'Era real.' : 'Era falso.'} <span className="font-bold text-visto">Qué hacer:</span> {c.hacer}</p></li>
         ))}</ul>
@@ -107,6 +124,8 @@ export default function RetoResultado({ precio }: { precio: number }) {
         <p className="mt-4 text-[length:var(--t-xs)] text-grafito">Garantía de 14 días si no habéis completado ningún módulo. ¿Sois más de 10? <a href="/precios">Mira los otros planes</a>.</p>
       </div>
       <p className="mt-8"><a href="/reto" className="inline-flex min-h-[44px] items-center">Repetir el reto</a></p>
+      </div>
+      </div></div>
     </div>
   );
 }
