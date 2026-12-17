@@ -1,0 +1,121 @@
+---
+title: "Qué es un prompt, explicado con un correo de la oficina"
+seoTitle: "Qué es un prompt: definición y ejemplo para la oficina"
+description: "Un prompt es la instrucción que le das a una IA. Cuatro partes, un ejemplo con un correo de oficina y el error que más repite quien empieza."
+pubDate: 2026-12-17
+updatedDate: 2026-12-17
+silo: "IA en la pyme"
+keyword: "que es un prompt"
+cta: "diagnostico"
+heroImage: "/blog/que-es-un-prompt.jpg"
+heroImageAlt: "Ilustración de cartel: una mano con la manga arremangada coloca una tarjeta bermellón al final de una hilera de tres tarjetas mostaza en blanco."
+fuentes: ["https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"]
+revisadoPor: "el equipo de Alfabetización en IA"
+faq:
+  - q: "¿Qué son los prompts?"
+    a: "Son las instrucciones, en texto normal, que escribes a una herramienta de IA generativa para que haga una tarea: redactar un correo, resumir un documento o ordenar una lista. Cuanto más concreta la instrucción, más útil la respuesta."
+  - q: "¿Hace falta saber programar para escribir un prompt?"
+    a: "No. Un prompt se escribe en lenguaje corriente, como se lo explicarías a un compañero nuevo. Lo que hace falta es saber qué quieres y poder describirlo."
+  - q: "¿Un prompt largo es mejor que uno corto?"
+    a: "No necesariamente. Es mejor el que incluye lo que la herramienta no puede adivinar: para quién es, qué tono, qué datos usar y cómo quieres el resultado. Añadir palabras que no aportan nada no mejora la respuesta."
+  - q: "¿Puedo poner datos de clientes en un prompt?"
+    a: "Antes de hacerlo, define con tu empresa qué datos se pueden pegar y en qué herramienta. Los datos personales están sujetos a la normativa de protección de datos. Lo prudente es anonimizarlos o usar una herramienta que la empresa haya revisado."
+  - q: "¿Hay que revisar siempre lo que responde la IA?"
+    a: "Sí. La Comisión Europea señala, al hablar de empleados que usan ChatGPT para escribir textos, que deben conocer riesgos como la alucinación, es decir, respuestas inventadas que suenan convincentes. Una persona revisa lo que sale antes de usarlo."
+draft: false
+---
+import Correccion from '../../components/Correccion.astro';
+import CTA from '../../components/CTA.astro';
+
+**Qué es un prompt: es la instrucción que le escribes a una herramienta de IA para que haga una tarea.** Se escribe en lenguaje normal, como un mensaje a un compañero. Un buen prompt tiene cuatro partes: qué papel tiene que adoptar la herramienta, qué tarea quieres, qué información necesita y cómo quieres el resultado.
+
+Este artículo es para gerentes y responsables de administración que ya han visto a alguien «hablar con ChatGPT» y quieren entender qué hay detrás. Al terminar sabrás qué es un prompt, cómo se compone con un ejemplo de oficina y por qué dos personas que usan la misma herramienta obtienen resultados tan distintos.
+
+## Qué es un prompt: un encargo bien explicado
+
+Piensa en el último encargo que le diste a alguien nuevo en la oficina. Si le dijiste «contesta a este cliente», te devolvió algo correcto pero genérico. Si le dijiste «contesta a este cliente, que se queja de un retraso de dos semanas; reconoce el retraso, ofrece la fecha nueva que te paso y no prometas descuentos», el resultado fue mucho mejor.
+
+Con la IA generativa pasa igual. La herramienta no conoce tu empresa, tu cliente ni lo que tienes en la cabeza. Solo tiene lo que escribes. Ese texto es el prompt, y de su calidad depende la calidad de la respuesta.
+
+## Las cuatro partes de un prompt
+
+No hay una fórmula oficial, pero casi todos los prompts que funcionan en el trabajo contienen estas cuatro piezas:
+
+1. **Papel.** Quién tiene que ser la herramienta para esta tarea: «Eres el responsable de atención al cliente de una gestoría».
+2. **Tarea.** Qué quieres que haga, con un verbo: redacta, resume, compara, corrige.
+3. **Contexto y datos.** Lo que necesita saber: el correo del cliente, el plazo, lo que ya se ha dicho, lo que no se puede prometer.
+4. **Formato.** Cómo quieres recibirlo: cuántas líneas, qué tono, si con saludo y despedida, si en lista o en párrafo.
+
+## Un caso de oficina: la queja por un retraso
+
+Una gestoría recibe un correo de un cliente enfadado porque la declaración de su empresa se ha retrasado. La administrativa que lo lleva escribe dos prompts distintos.
+
+**Primera versión:** «Contesta a este cliente».
+
+La herramienta no sabe quién es el cliente, qué ha pasado ni qué tono usar. Devuelve una disculpa genérica que habría servido para cualquier empresa.
+
+**Segunda versión:**
+
+> Eres la administrativa de una gestoría pequeña. Redacta la respuesta a este correo de un cliente que se queja de que su declaración se ha retrasado. Reconoce el retraso, explica que faltaba un documento que pedimos el día 3 y ofrece entregarla el viernes. No prometas descuentos ni cites plazos legales. Tono cercano y profesional, máximo ocho líneas, sin asunto.
+> [aquí se pega el correo del cliente, sin su nombre ni su NIF]
+
+Tiene las cuatro partes: papel, tarea, contexto y formato. Y la respuesta ya se parece a algo que se puede enviar tras una lectura.
+
+La administrativa lo lee antes de mandarlo. Comprueba que la fecha es la correcta y que no promete nada que la gestoría no pueda cumplir. La herramienta redacta; la persona responde del contenido.
+
+<Correccion no="Contesta a este cliente." si="Eres la administrativa de una gestoría. Responde a este correo de un cliente por un retraso: reconoce el retraso, ofrece entregar el viernes, no prometas descuentos. Máximo ocho líneas." />
+
+## Por qué importa en una empresa
+
+Si en tu empresa cada persona escribe sus prompts a su manera, cada persona obtiene resultados distintos y asume riesgos distintos. Uno pega un contrato entero; otro, solo la cláusula que le interesa. Uno revisa la respuesta; otro la envía tal cual.
+
+Por eso conviene que el equipo sepa qué es un prompt y qué no debe incluir. La Comisión Europea, en sus preguntas y respuestas sobre el artículo 4 del Reglamento (UE) 2024/1689, responde que una empresa cuyos empleados usan ChatGPT para escribir textos publicitarios o traducir debe cumplir con ese artículo y que esas personas deben estar informadas de riesgos concretos, como la alucinación. Fuente: [FAQ de la Comisión sobre alfabetización en IA](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers). Saber escribir un prompt es solo una parte de esa formación: la otra es saber qué hacer con lo que devuelve.
+
+Si quieres ver qué te pide esa obligación a ti, lee [si hay que cumplir la ley de IA cuando solo usáis ChatGPT](/blog/cumplir-ley-ia-usando-chatgpt).
+
+<CTA tipo="diagnostico" />
+
+## Qué incluir en un prompt y qué dejar fuera
+
+Antes de pulsar enviar, pasa una lista corta:
+
+- **Incluye** lo que la herramienta no puede adivinar: el destinatario, el objetivo, el tono, los límites.
+- **Pide un formato** concreto. Si no lo pides, la herramienta elige por ti.
+- **Deja fuera** los datos que identifiquen a personas (nombre, DNI, importes ligados a alguien) salvo que tengas definido con qué herramienta y en qué condiciones se pueden usar.
+- **Revisa la respuesta** como si la hubiera escrito alguien en su primer día: fechas, cifras, nombres y promesas.
+- **Pide cambios** en una segunda ronda. Un prompt rara vez sale perfecto a la primera, y corregir sobre la respuesta es normal.
+
+## Qué hacer esta semana
+
+1. **Elige una tarea repetida** de tu oficina (responder una queja, resumir un correo largo, preparar un acta) y escribe su prompt con las cuatro partes.
+2. **Pruébalo tres veces** con casos distintos y anota qué ajusta cada vez.
+3. **Guarda la versión que funciona** en un documento compartido, con una línea que diga qué datos no se pueden pegar.
+4. **Comparte el documento con el equipo** y pide que lo usen y lo mejoren.
+
+Si quieres saber cómo está tu empresa en conjunto antes de empezar, el [diagnóstico](/diagnostico) son nueve preguntas y no pide el correo. Si prefieres formar a todo el equipo, mira el [curso](/curso) y los [precios](/precios). Cómo se usa la IA en este sitio lo explica la página de [transparencia](/transparencia-ia).
+
+## Preguntas frecuentes
+
+### ¿Qué son los prompts?
+
+Son las instrucciones, en texto normal, que escribes a una herramienta de IA generativa para que haga una tarea: redactar un correo, resumir un documento o ordenar una lista. Cuanto más concreta la instrucción, más útil la respuesta.
+
+### ¿Hace falta saber programar para escribir un prompt?
+
+No. Un prompt se escribe en lenguaje corriente, como se lo explicarías a un compañero nuevo. Lo que hace falta es saber qué quieres y poder describirlo.
+
+### ¿Un prompt largo es mejor que uno corto?
+
+No necesariamente. Es mejor el que incluye lo que la herramienta no puede adivinar: para quién es, qué tono, qué datos usar y cómo quieres el resultado. Añadir palabras que no aportan nada no mejora la respuesta.
+
+### ¿Puedo poner datos de clientes en un prompt?
+
+Antes de hacerlo, define con tu empresa qué datos se pueden pegar y en qué herramienta. Los datos personales están sujetos a la normativa de protección de datos. Lo prudente es anonimizarlos o usar una herramienta que la empresa haya revisado.
+
+### ¿Hay que revisar siempre lo que responde la IA?
+
+Sí. La Comisión Europea señala, al hablar de empleados que usan ChatGPT para escribir textos, que deben conocer riesgos como la alucinación, es decir, respuestas inventadas que suenan convincentes. Una persona revisa lo que sale antes de usarlo.
+
+## Referencias
+
+- Comisión Europea. *AI Literacy – Questions & Answers*. [https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers). Consultado el 17-12-2026.
