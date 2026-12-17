@@ -1,0 +1,26 @@
+{
+  "01-antes-de-empezar": [
+    { "archivo": "chatgpt-avanzado-1-planes", "titulo": "Qué plan hace falta" },
+    { "archivo": "chatgpt-avanzado-1-reglas", "titulo": "Quién decide y qué datos no se tocan" }
+  ],
+  "02-skills": [
+    { "archivo": "chatgpt-avanzado-2-crear", "titulo": "Crear una skill" },
+    { "archivo": "chatgpt-avanzado-2-probar", "titulo": "Probar una skill" }
+  ],
+  "03-investigacion-avanzada": [
+    { "archivo": "chatgpt-avanzado-3-acotar", "titulo": "Encargar una investigación" },
+    { "archivo": "chatgpt-avanzado-3-revisar", "titulo": "El plan, la pregunta y el informe" }
+  ],
+  "04-conectar-aplicaciones": [
+    { "archivo": "chatgpt-avanzado-4-conectar", "titulo": "Conectar una aplicación" },
+    { "archivo": "chatgpt-avanzado-4-permisos", "titulo": "Los permisos" }
+  ],
+  "05-chatgpt-work": [
+    { "archivo": "chatgpt-avanzado-5-encargar", "titulo": "Encargar una tarea a Work" },
+    { "archivo": "chatgpt-avanzado-5-revisar", "titulo": "Vigilar y revisar lo que entrega" }
+  ],
+  "06-tareas-programadas": [
+    { "archivo": "chatgpt-avanzado-6-programar", "titulo": "Programar una tarea" },
+    { "archivo": "chatgpt-avanzado-6-flujo", "titulo": "Montar un flujo de trabajo" }
+  ]
+}

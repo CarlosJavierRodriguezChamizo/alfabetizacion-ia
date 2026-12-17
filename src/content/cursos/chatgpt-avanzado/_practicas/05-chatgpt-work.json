@@ -1,0 +1,53 @@
+[
+ {
+  "id": "encargo",
+  "titulo": "Encarga una tarea con límites",
+  "minutos": 10,
+  "intro": "Piensa en una tarea larga y aburrida de tu trabajo que se pueda comprobar: comparar proveedores, revisar webs, preparar una presentación con datos públicos. Vamos a escribir el encargo para ChatGPT Work y a decidir qué haces en los momentos delicados.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "encargo",
+    "pregunta": "Escribe el encargo por partes",
+    "ayuda": "Una tarea con información pública. Sin datos de clientes ni de la empresa.",
+    "partes": [
+     { "id": "tarea", "titulo": "Tarea", "ayuda": "Qué tiene que hacer.", "ejemplo": "Busca cinco proveedores de cajas de cartón para envíos en la Comunidad Valenciana." },
+     { "id": "resultado", "titulo": "Resultado", "ayuda": "Qué te entrega y en qué formato.", "ejemplo": "Una hoja de cálculo con web, pedido mínimo, plazo de entrega y si publican precios." },
+     { "id": "terminado", "titulo": "Cuándo está terminado", "ayuda": "Cómo sabe que ha acabado.", "ejemplo": "Cuando la hoja tenga las cinco filas." },
+     { "id": "limites", "titulo": "Límites", "ayuda": "Lo que no debe hacer.", "ejemplo": "No rellenes formularios, no te registres en ninguna web y no contactes con nadie." }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "sesion",
+    "pregunta": "A mitad de la tarea, una web pide iniciar sesión para ver los precios. ¿Qué haces?",
+    "opciones": [
+     "Le escribo en el chat el usuario y la contraseña",
+     "Tomo yo el control del navegador, inicio sesión y se lo devuelvo, o le digo que salte esa web",
+     "Le digo que se cree una cuenta nueva"
+    ],
+    "correcta": 1,
+    "porque": "Las contraseñas no se escriben en el chat, nunca. Si hace falta iniciar sesión, lo haces tú tomando el control. Y crear cuentas iba contra los límites del encargo."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "confirmar",
+    "pregunta": "Te pide confirmar el envío de un formulario de «solicitar presupuesto» con el correo de la empresa. ¿Qué haces?",
+    "opciones": [
+     "Lo confirmo: es lo que queremos al final",
+     "Digo que no: el encargo decía que no contactara con nadie",
+     "Lo dejo pendiente y que siga con lo demás sin parar"
+    ],
+    "correcta": 1,
+    "porque": "Ha llegado a un paso que tú le habías prohibido. Se dice que no. Si luego quieres pedir presupuesto, lo haces tú con la hoja ya hecha."
+   },
+   {
+    "tipo": "texto",
+    "id": "revisar",
+    "pregunta": "¿Cómo vas a comprobar la hoja que te entregue?",
+    "ayuda": "Una o dos frases: qué abrirás y qué mirarás."
+   }
+  ],
+  "solucion": "**Un encargo completo, para comparar.** «Busca cinco proveedores de cajas de cartón para envíos en la Comunidad Valenciana. Para cada uno, apunta en una hoja de cálculo: web, pedido mínimo, plazo de entrega y si publican precios. Está terminado cuando la hoja tenga las cinco filas. No rellenes formularios, no te registres en ninguna web y no contactes con nadie.»\n\n**Iniciar sesión:** tomas tú el control, o que se salte esa web. Ni contraseñas, ni códigos, ni tarjetas en el chat.\n\n**Confirmaciones:** si te pide algo que el encargo prohibía, la respuesta es no. Los límites están para eso.\n\n**Revisar:** abre tres o cuatro de las webs y comprueba que los datos coinciden. El resultado vale lo que el de una persona nueva: útil, y hay que revisarlo."
+ }
+]

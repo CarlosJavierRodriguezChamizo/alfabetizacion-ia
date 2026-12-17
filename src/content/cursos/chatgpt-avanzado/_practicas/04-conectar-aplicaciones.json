@@ -1,0 +1,51 @@
+[
+ {
+  "id": "conectar",
+  "titulo": "Conecta una aplicación con el mínimo acceso",
+  "minutos": 9,
+  "intro": "Vamos a decidir cómo conectarías el Drive o el SharePoint de tu trabajo, y a escribir una pregunta a tus documentos que puedas comprobar. Si no puedes conectar nada, haz la práctica igual: las decisiones son lo importante.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "permiso",
+    "pregunta": "¿Con qué permiso empiezas?",
+    "opciones": [
+     "Preguntar siempre",
+     "Permitir herramientas de solo lectura",
+     "Permitir herramientas de bajo riesgo (la que viene de serie)"
+    ],
+    "correcta": 1,
+    "porque": "Con solo lectura puede buscar y leer sin molestarte, y cualquier cambio pasa por ti. La de serie, «bajo riesgo», deja que haga algunas cosas sin preguntar: cámbiala."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "ve",
+    "pregunta": "Tienes acceso en Drive a la carpeta de nóminas, aunque no la uses. Conectas Drive. ¿Puede ChatGPT leer esas nóminas?",
+    "opciones": [
+     "No, solo lee las carpetas que yo abro",
+     "Sí: ve lo mismo que yo en esa aplicación",
+     "Solo si le doy un permiso que no pregunta"
+    ],
+    "correcta": 1,
+    "porque": "Ve lo mismo que tú. Si tienes acceso a algo que no necesitas, pide que te lo quiten o limita la búsqueda a una carpeta en cada petición."
+   },
+   {
+    "tipo": "texto",
+    "id": "pregunta",
+    "pregunta": "Escribe una pregunta a tus documentos que se pueda comprobar",
+    "ayuda": "Di en qué carpeta buscar, qué dato quieres y pide que cite el documento. Sin nombres de personas."
+   },
+   {
+    "tipo": "casillas",
+    "id": "despues",
+    "pregunta": "Marca lo que harás después",
+    "opciones": [
+     "Abrir el documento citado y comprobar el dato",
+     "Desconectar la aplicación si no la voy a usar más",
+     "Confirmar yo cualquier cambio que proponga"
+    ]
+   }
+  ],
+  "solucion": "**Empieza con «Permitir herramientas de solo lectura».** Está en Ajustes → Complementos → Permiso predeterminado. Lee sin preguntar, y para cambiar cualquier cosa te pide permiso. La que viene de serie es «bajo riesgo»: hay que cambiarla.\n\n**Ve lo mismo que tú.** Por eso conviene revisar a qué tienes acceso y acotar cada petición a una carpeta.\n\n**Una pregunta comprobable, para comparar.** «Busca en la carpeta «Ofertas 2026» la última oferta de mantenimiento de calderas y dime el precio por visita y qué incluye. Cita el documento del que sacas cada dato.»\n\n**Las tres casillas son buenas costumbres.** La cita te permite comprobar con un clic; desconectar lo que no usas reduce lo que puede ver; y confirmar tú los cambios te protege de instrucciones escondidas en un documento."
+ }
+]

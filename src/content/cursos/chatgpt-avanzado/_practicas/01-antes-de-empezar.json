@@ -1,0 +1,61 @@
+[
+ {
+  "id": "preparar",
+  "titulo": "Comprueba qué tienes antes de empezar",
+  "minutos": 8,
+  "intro": "Abre ChatGPT con la cuenta del trabajo. Vamos a ver qué plan tienes, qué está activado y qué reglas vas a seguir en el resto del curso.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "plan",
+    "pregunta": "¿Con qué plan vas a hacer el curso?",
+    "opciones": [
+     "ChatGPT Business (o Enterprise) de la empresa",
+     "Plus, con una cuenta mía para el trabajo",
+     "La versión gratuita",
+     "No lo sé"
+    ],
+    "correcta": 0,
+    "porque": "Business es el plan del curso: los datos no se usan para entrenar por defecto, hay administrador y las skills se comparten con el equipo. Con Plus puedes hacer casi todo, pero tus skills solo las usas tú. Si no lo sabes, míralo en tu perfil, abajo a la izquierda."
+   },
+   {
+    "tipo": "casillas",
+    "id": "activado",
+    "pregunta": "Marca lo que te aparece en tu cuenta",
+    "ayuda": "Mira en la barra lateral, en el + de la caja de texto y en Ajustes.",
+    "opciones": [
+     "Complementos, con la pestaña Habilidades",
+     "Investigación avanzada, en el +",
+     "Aplicaciones para conectar, en Ajustes → Complementos",
+     "El selector Work",
+     "Tareas programadas, en Más, en la barra lateral"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "falta",
+    "pregunta": "En tu cuenta de empresa no aparece la opción de conectar Google Drive. ¿Qué haces?",
+    "opciones": [
+     "Lo conecto desde mi cuenta personal, que sí lo tiene",
+     "Pregunto al administrador si está desactivado a propósito",
+     "Subo los documentos uno a uno a mi cuenta personal"
+    ],
+    "correcta": 1,
+    "porque": "Si está apagado en la cuenta de la empresa, casi siempre es una decisión. Usar la cuenta personal es saltársela, y además los documentos salen a un sitio que la empresa no controla."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "acceso",
+    "pregunta": "Vas a pedir a ChatGPT que busque una oferta en Drive. ¿Qué le das?",
+    "opciones": [
+     "Acceso a todo el Drive, así encuentra lo que haga falta",
+     "Acceso con permiso de lectura y le digo en qué carpeta buscar",
+     "Acceso con un permiso que no pregunta, para que no moleste"
+    ],
+    "correcta": 1,
+    "porque": "Lo mínimo que haga falta: lectura y una carpeta concreta. Cuanto más acceso das, más puede leer o cambiar sin que te enteres."
+   }
+  ],
+  "solucion": "**El plan del curso es Business.** Con Plus puedes seguirlo casi entero; tus skills no se comparten con el equipo. Con la versión gratuita, solo la teoría.\n\n**Si algo no aparece**, pregunta al administrador. No lo suplas con tu cuenta personal.\n\n**Las cuatro reglas de este nivel:**\n\n1. Nada personal ni confidencial, tampoco en lo que ChatGPT lee por su cuenta.\n2. Conecta lo mínimo: lectura y una carpeta concreta.\n3. Lo que envía, paga o borra, lo confirmas tú.\n4. Una persona revisa siempre el resultado antes de que salga o sirva para decidir."
+ }
+]

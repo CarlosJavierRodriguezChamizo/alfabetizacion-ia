@@ -1,0 +1,52 @@
+[
+ {
+  "id": "tu-skill",
+  "titulo": "Diseña tu primera skill",
+  "minutos": 10,
+  "intro": "Piensa en una tarea de tu trabajo que se repita y se haga siempre igual. Vamos a escribir su skill por partes. Si tienes Plus o Business, al final la creas de verdad; si no, quédate con el texto.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "merece",
+    "pregunta": "¿Cuál de estas tareas merece una skill?",
+    "opciones": [
+     "Contestar una reclamación complicada de un cliente",
+     "Pasar a limpio las notas de cada visita comercial con el formato de la casa",
+     "Preguntar una vez qué día cae Semana Santa"
+    ],
+    "correcta": 1,
+    "porque": "Se repite, se hace siempre igual y la hacen varias personas. La reclamación cambia cada vez, y la pregunta de Semana Santa se hace una vez."
+   },
+   {
+    "tipo": "peticion",
+    "id": "skill",
+    "pregunta": "Escribe tu skill por partes",
+    "ayuda": "Una tarea tuya. Sin nombres, clientes ni datos de nadie.",
+    "partes": [
+     { "id": "para", "titulo": "Para qué sirve", "ayuda": "Una frase. ChatGPT la usa para saber cuándo aplicarla.", "ejemplo": "Sirve para pasar a limpio las notas de una visita comercial." },
+     { "id": "pasos", "titulo": "Pasos", "ayuda": "En orden.", "ejemplo": "Ordena las notas, separa lo que pide el cliente de lo que prometemos y lista lo pendiente con fecha." },
+     { "id": "formato", "titulo": "Formato", "ayuda": "Extensión, tono y apartados.", "ejemplo": "Tres apartados, máximo media página, frases cortas." },
+     { "id": "ejemplo", "titulo": "Ejemplo", "ayuda": "Un resultado bueno, inventado.", "ejemplo": "Pide: presupuesto de 3 impresoras. Prometemos: enviarlo el martes. Pendiente: confirmar plazo de entrega [falta fecha]." },
+     { "id": "limites", "titulo": "Lo que no debe hacer", "ayuda": "Lo que no quieres que invente o prometa.", "ejemplo": "No inventes cifras ni fechas. Si falta una, escribe [falta]." }
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "pruebas",
+    "pregunta": "Pruébala con tres casos inventados. Marca los que has probado",
+    "opciones": [
+     "Un caso normal",
+     "Un caso incompleto, al que le falta un dato",
+     "Un caso raro, que se sale de lo habitual"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "fallo",
+    "pregunta": "¿Qué ha fallado, y qué cambiarías en la skill?",
+    "ayuda": "Por ejemplo: «en el caso incompleto se ha inventado una fecha; añado que escriba [falta]»."
+   }
+  ],
+  "solucion": "**Una skill completa, para comparar.** «Sirve para pasar a limpio las notas de una visita comercial. Pasos: ordena las notas, separa lo que ha pedido el cliente de lo que hemos prometido nosotros y lista lo pendiente con fecha. Formato: tres apartados, máximo media página, frases cortas. Ejemplo: [el tuyo]. No inventes cifras ni fechas que no estén en las notas: si falta una, escribe [falta].»\n\n- **El caso incompleto es el que más enseña.** Si rellena huecos, el límite no estaba claro.\n- **Corrige la skill, no la respuesta.** Cambia las instrucciones y repite las tres pruebas.\n- **Para crearla:** Complementos → Habilidades → Añadir → Crear con el editor, y pega tu texto. Pruébala llamándola con @. En Business, compártela desde los tres puntos solo cuando pase las tres pruebas."
+ }
+]

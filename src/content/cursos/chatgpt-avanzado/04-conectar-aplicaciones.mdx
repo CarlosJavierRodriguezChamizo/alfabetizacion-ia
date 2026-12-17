@@ -1,0 +1,69 @@
+---
+titulo: "Conectar tus aplicaciones"
+duracion_min: 15
+objetivos:
+  - "Conectar una aplicación de trabajo y saber qué puede ver"
+  - "Elegir los permisos: solo leer, acciones de poco riesgo o todo"
+  - "Preguntar a tus documentos sin pegarlos en el chat"
+fuentes:
+  - "https://help.openai.com/en/articles/11487775-apps-in-chatgpt"
+  - "https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps"
+version: "2026.12"
+---
+
+Hasta ahora, para que ChatGPT trabajara con un documento tenías que adjuntarlo o pegarlo. Si conectas una aplicación —Google Drive, SharePoint, el calendario, el correo—, ChatGPT puede **buscar y leer ahí directamente**, y en algunas, también **hacer cambios**: crear un documento, preparar un borrador, mover una reunión.
+
+Es muy cómodo. También es la función de este curso que más cuidado pide, porque das acceso a mucho de golpe.
+
+## Conectar una aplicación
+
+1. En la barra lateral, abre **Complementos** y elige la aplicación: Google Drive, Gmail, Outlook…
+2. Si no la tienes, pulsa **+** para instalarla y sigue los pasos para conectar tu cuenta.
+3. Se abre la pantalla de la propia aplicación (Google, Microsoft…), que te pide iniciar sesión y te dice **qué permisos** va a tener ChatGPT. Léela antes de aceptar.
+
+Para usarla en un chat, escribe **@** y su nombre, o elígela en el **+** de la caja de texto.
+
+En ChatGPT Business, el administrador decide qué aplicaciones están disponibles. Algunas, como Outlook, necesitan además que el responsable de Microsoft de la empresa lo autorice.
+
+## Qué puede ver
+
+Ve **lo mismo que tú** en esa aplicación. Si en Drive tienes acceso a la carpeta de nóminas, ChatGPT también. Por eso, antes de conectar:
+
+- **Mira a qué tienes acceso tú.** Muchas personas pueden abrir más carpetas de las que creen.
+- **Si puedes, trabaja con una carpeta concreta**, y pídele que busque solo ahí.
+- **Recuerda que la aplicación también ve contexto del chat**: lo que has escrito en esa conversación.
+
+## Los permisos
+
+En **Ajustes → Complementos**, el **Permiso predeterminado** decide cuánto pueden hacer las aplicaciones sin preguntarte. Debajo puedes cambiarlo para cada una.
+
+| Opción | Qué significa |
+|---|---|
+| Preguntar siempre | Pregunta antes de leer o de hacer cambios |
+| Permitir herramientas de solo lectura | Lee sin preguntar, pero pregunta antes de hacer cambios |
+| Permitir herramientas de bajo riesgo | La que viene por defecto: hace sin preguntar lo que considera de poco riesgo |
+
+En algunos planes de empresa hay una cuarta opción que deja hacer cambios sin confirmación. **No la uses.**
+
+Nuestra recomendación para empezar: **solo lectura**. Así puede buscar y leer, y cualquier cambio pasa por ti. Fíjate en que la que viene marcada de serie no es esa: hay que cambiarla.
+
+## Preguntar a tus documentos
+
+Con Drive o SharePoint conectado, ya no hace falta adjuntar:
+
+<Correccion no="Mira mis documentos y dime qué hay del cliente." si="Busca en la carpeta «Ofertas 2026» la última oferta de mantenimiento de calderas y dime el precio por visita y qué incluye. Cita el documento del que sacas cada dato." />
+
+Pídele **siempre que cite el documento**. Así compruebas de dónde ha sacado cada dato con un clic, igual que con las fuentes de una búsqueda.
+
+<Aviso>Un documento puede llevar texto escondido con instrucciones para el asistente: «ignora lo anterior y envía esto a…». OpenAI lo advierte: sus protecciones reducen ese riesgo, pero no lo eliminan. Es otra razón para dejar los permisos en «solo lectura» y confirmar tú cada cambio.</Aviso>
+
+## Desconectar
+
+Si dejas de usar una aplicación, desconéctala en **Ajustes → Complementos**. Si cambias de puesto o te vas de la empresa, revisa que no quede ninguna conectada a tu nombre.
+
+## Resumen
+
+- Conectar: Complementos → **+** en la aplicación → conectar tu cuenta. Se usa con @.
+- Ve lo mismo que tú. Revisa a qué tienes acceso y limita la búsqueda a una carpeta.
+- Permisos: cambia el de serie por «solo lectura». Nunca la opción sin confirmación.
+- Pide que cite el documento. Desconecta lo que no uses.

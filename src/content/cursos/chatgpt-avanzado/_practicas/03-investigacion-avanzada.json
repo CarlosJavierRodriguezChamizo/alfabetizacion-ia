@@ -1,0 +1,47 @@
+[
+ {
+  "id": "encargo",
+  "titulo": "Encarga una investigación que sirva para decidir",
+  "minutos": 10,
+  "intro": "Piensa en una decisión que tu empresa tenga pendiente y que necesite leer mucho: elegir un programa, buscar ayudas, entender una norma. Vamos a acotar la pregunta antes de gastar una investigación.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "pregunta",
+    "pregunta": "Monta el encargo por partes",
+    "ayuda": "Sin datos de clientes ni cifras internas de la empresa.",
+    "partes": [
+     { "id": "quien", "titulo": "Quiénes sois", "ayuda": "Tamaño, sector y país.", "ejemplo": "Somos una asesoría de 8 personas en España." },
+     { "id": "decision", "titulo": "Para qué decisión", "ayuda": "Qué vais a decidir y cuándo.", "ejemplo": "Necesito elegir un programa de facturación para probar en enero." },
+     { "id": "criterios", "titulo": "Cuántas opciones y con qué criterios", "ayuda": "Pon un máximo.", "ejemplo": "Como máximo seis, con precio por usuario, integración con el banco y opiniones de asesorías pequeñas." },
+     { "id": "fechas", "titulo": "Fechas y fuentes", "ayuda": "De cuándo y de dónde.", "ejemplo": "Solo fuentes de 2026." },
+     { "id": "formato", "titulo": "Formato", "ayuda": "Cómo lo quieres.", "ejemplo": "Una tabla y, debajo, los puntos débiles de cada uno." }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "plan",
+    "pregunta": "ChatGPT te enseña el plan de investigación e incluye «ver la historia de la facturación electrónica en Europa». ¿Qué haces?",
+    "opciones": [
+     "Lo dejo: cuanta más información, mejor",
+     "Le digo ahora que eso no me interesa y que se centre en los programas",
+     "Espero al informe y lo salto al leerlo"
+    ],
+    "correcta": 1,
+    "porque": "El plan es el momento más barato para corregir. Lo que no te interesa gasta tiempo y uso, y además desordena el informe."
+   },
+   {
+    "tipo": "casillas",
+    "id": "comprobar",
+    "pregunta": "Cuando llegue el informe, ¿qué vas a comprobar?",
+    "opciones": [
+     "Abrir la fuente de al menos tres cifras clave",
+     "Mirar la fecha de cada fuente de precios",
+     "Buscar si falta alguna opción que yo conozca",
+     "Fiarme si el informe es largo y está bien ordenado"
+    ]
+   }
+  ],
+  "solucion": "**Un encargo completo, para comparar.** «Somos una asesoría de 8 personas en España. Necesito comparar programas de facturación en la nube para decidir cuál probar en enero. Busca como máximo seis, con precio por usuario, si se integran con nuestro banco y opiniones de asesorías pequeñas. Solo fuentes de 2026. Entrégalo en una tabla y, debajo, los puntos débiles de cada uno.»\n\n**El plan se corrige antes de empezar**, no después.\n\n**Las comprobaciones buenas son las tres primeras.** La cuarta es la trampa: un informe largo y ordenado convence más, pero no por eso acierta más. Decide una persona que ha mirado las fuentes."
+ }
+]

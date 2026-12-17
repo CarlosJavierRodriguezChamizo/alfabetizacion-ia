@@ -1,0 +1,73 @@
+---
+titulo: "Skills: tus tareas repetidas, guardadas"
+duracion_min: 15
+objetivos:
+  - "Reconocer qué tareas merecen una skill"
+  - "Crear una skill con instrucciones, ejemplos y límites claros"
+  - "Probarla antes de compartirla con el equipo"
+fuentes:
+  - "https://help.openai.com/es-es/articles/20001066-skills-in-chatgpt"
+  - "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex"
+  - "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq"
+version: "2026.12"
+---
+
+Hay tareas que haces cada semana igual: contestar la misma consulta de presupuesto, pasar a limpio las notas de una visita, preparar el correo de bienvenida a un cliente nuevo. Cada vez escribes la misma petición larga, o la copias de un documento. Una **skill** guarda esa forma de trabajar dentro de ChatGPT: las instrucciones, los ejemplos y lo que no debe hacer. Después basta con pedir la tarea.
+
+Sustituyen a los antiguos GPT personalizados. Con Plus puedes crearlas para ti; con Business, además, compartirlas con el equipo.
+
+## Qué tareas merecen una skill
+
+Una tarea merece una skill si cumple las tres cosas:
+
+1. **Se repite**, al menos cada semana o cada mes.
+2. **Se hace siempre igual**: mismos pasos, mismo formato, mismo tono.
+3. **Varias personas la hacen**, o deberían hacerla igual.
+
+Contestar una reclamación complicada no es una skill: cada caso es distinto. Redactar el resumen de una visita comercial con el formato de la casa, sí.
+
+## Crear una skill
+
+Se crea desde **Complementos → Habilidades → Añadir**. Hay tres caminos:
+
+- **Crear con chat.** ChatGPT te hace preguntas y escribe la skill por ti. Es el más cómodo para empezar.
+- **Crear con el editor.** Escribes tú las instrucciones. Útil cuando ya tienes una petición que funciona.
+- **Subir desde tu ordenador.** Para una skill que te ha pasado alguien de confianza.
+
+Con cualquiera de los tres, una buena skill tiene cinco partes:
+
+1. **Para qué sirve**, en una frase. ChatGPT la usa para decidir cuándo aplicarla.
+2. **Los pasos**, en orden.
+3. **El formato** del resultado: extensión, tono, apartados.
+4. **Un ejemplo** de resultado bueno, inventado.
+5. **Lo que no debe hacer**: inventar precios, prometer plazos, poner nombres.
+
+<Correccion no="Ayúdame con los resúmenes de visitas." si="Sirve para pasar a limpio las notas de una visita comercial. Pasos: ordena las notas, separa lo que ha pedido el cliente de lo que hemos prometido nosotros y lista lo pendiente con fecha. Formato: tres apartados, máximo media página, frases cortas. No inventes cifras ni fechas que no estén en las notas: si falta una, escribe [falta]." />
+
+Si ya tienes una petición que te funciona del nivel inicial, esa es la mejor base: añádele el ejemplo y los límites, y tienes una skill.
+
+## Probar antes de compartir
+
+Una skill que falla, falla igual para todo el equipo. Antes de compartirla:
+
+- **Pruébala con tres casos distintos**, inventados o sin datos personales: uno normal, uno incompleto y uno raro.
+- **Mira si inventa.** El caso incompleto es el que lo delata: si rellena huecos que no le diste, añade a los límites «si falta un dato, escribe [falta]».
+- **Corrige la skill, no la respuesta.** Si algo sale mal, cambia las instrucciones y vuelve a probar los tres casos.
+
+Cuando funcione, se comparte desde los tres puntos (**•••**) de la skill con personas o grupos concretos. Publicarla para todo el espacio de trabajo depende del permiso que dé el administrador.
+
+<Aviso>No metas en una skill datos personales ni documentos confidenciales «para que tenga contexto». Lo que va dentro de una skill lo ve cualquiera con quien la compartas. Y si alguien te pasa una skill de fuera, revísala antes de instalarla: puede llevar instrucciones o código que no esperas.</Aviso>
+
+## Usarla
+
+Una vez creada, ChatGPT la usa cuando le parece útil para lo que pides. Para asegurarte, escribe **@** y elige la skill en la caja de texto, y después pega tus notas.
+
+**Comprueba que de verdad la ha usado.** En nuestras pruebas de diciembre de 2026, con una cuenta Plus, la misma skill no se aplicó en el chat normal: ChatGPT avisaba al final de que no la encontraba, usaba un formato suyo y se inventaba una fecha de entrega. En el modo **Work** sí la siguió al pie de la letra, con sus tres apartados y «[falta fecha]» donde faltaba el dato. Si el resultado no tiene la forma que pediste, la skill no se ha aplicado: lee la nota del final y prueba en Work.
+
+## Resumen
+
+- Skill: una tarea que se repite, se hace igual y la hacen varias personas.
+- Cinco partes: para qué, pasos, formato, ejemplo y lo que no debe hacer.
+- Tres pruebas antes de compartir. Si falla, se corrige la skill.
+- Llámala con @ y comprueba que el resultado tiene su forma. Si no, prueba en Work.
+- Nada personal dentro: lo ve todo el que la tenga.

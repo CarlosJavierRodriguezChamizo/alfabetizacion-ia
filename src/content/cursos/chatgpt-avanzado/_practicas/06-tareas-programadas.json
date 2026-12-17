@@ -1,0 +1,67 @@
+[
+ {
+  "id": "flujo",
+  "titulo": "Diseña un flujo con una tarea programada",
+  "minutos": 10,
+  "intro": "Vamos a escribir una tarea programada útil para tu trabajo y a meterla en un flujo con una persona responsable. Si tu plan lo permite, al final la programas de verdad.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "tarea",
+    "pregunta": "Escribe la tarea programada por partes",
+    "ayuda": "Algo que te informe a ti, con fuentes públicas.",
+    "partes": [
+     {
+      "id": "cuando",
+      "titulo": "Cuándo",
+      "ayuda": "Día y hora.",
+      "ejemplo": "Cada lunes a las 8:00."
+     },
+     {
+      "id": "que",
+      "titulo": "Qué busca",
+      "ayuda": "Con un periodo acotado.",
+      "ejemplo": "Noticias de la última semana sobre ayudas públicas para pequeños comercios en Andalucía."
+     },
+     {
+      "id": "formato",
+      "titulo": "Formato",
+      "ayuda": "Cuánto y cómo.",
+      "ejemplo": "Como máximo cinco, una línea cada una, con la fecha y el enlace a la fuente oficial."
+     },
+     {
+      "id": "nada",
+      "titulo": "Si no hay nada",
+      "ayuda": "Para que no rellene.",
+      "ejemplo": "Si no hay nada nuevo, dilo en una frase."
+     }
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "pasos",
+    "pregunta": "Escribe el flujo en tres o cuatro pasos, con la función de cada uno",
+    "ayuda": "Por ejemplo: 1. Tarea programada: busca… 2. Skill: lo pasa a… 3. Aplicación en lectura: compara con… 4. Persona: decide…"
+   },
+   {
+    "tipo": "texto",
+    "id": "responsable",
+    "pregunta": "¿Quién es la persona responsable del flujo? Escribe solo el puesto",
+    "ayuda": "Por ejemplo: «responsable de compras». Si no sabes poner un puesto, el flujo no está listo."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "disparada",
+    "pregunta": "Quieres que, cuando llegue un correo de un cliente con «pedido» en el asunto, ChatGPT conteste solo. ¿Es buena idea?",
+    "opciones": [
+     "Sí, así contestamos antes",
+     "No: que prepare un borrador y una persona lo revise y lo envíe",
+     "Sí, si le doy un permiso que no pregunta"
+    ],
+    "correcta": 1,
+    "porque": "Lo que va a un cliente lo revisa siempre una persona. Las tareas que se disparan solas sirven para preparar borradores, no para enviar."
+   }
+  ],
+  "solucion": "**Una tarea completa, para comparar.** «Cada lunes a las 8:00, busca noticias de la última semana sobre ayudas públicas para pequeños comercios en Andalucía. Dame como máximo cinco, con una línea cada una, la fecha y el enlace a la fuente oficial. Si no hay nada nuevo, dilo en una frase.»\n\n**Un flujo, para comparar:**\n\n1. **Tarea programada**, cada viernes: busca las novedades de precios de los proveedores principales.\n2. **Skill** de la casa: lo pasa al formato del informe semanal.\n3. **Aplicación conectada, en lectura:** compara con la tarifa de la carpeta de precios.\n4. **Persona responsable**, el lunes: revisa y decide.\n\n**Contestar solo a clientes, no.** Borrador sí; el envío, una persona. Y cada trimestre, revisa tus tareas y borra las que ya no lees."
+ }
+]
