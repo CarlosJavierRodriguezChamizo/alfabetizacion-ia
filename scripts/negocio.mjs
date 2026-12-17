@@ -37,6 +37,11 @@ if (orden === 'volcar') {
   for (const p of ['diagnostico_inicio', 'diagnostico_fin', 'precios_vista', 'checkout_inicio', 'pago_ok', 'invitacion_enviada', 'modulo_completado', 'certificado_emitido']) {
     const n = e[p] ?? 0; console.log(`${p.padEnd(22)} ${String(n).padStart(6)}${previo ? `  ${((n / previo) * 100).toFixed(1)} % del paso anterior` : ''}`); previo = n;
   }
+  console.log('\nReto «¿Real o falso?» (el correo dejado sale en GA4 como reto_lead)');
+  previo = undefined;
+  for (const p of ['reto_inicio', 'reto_fin', 'reto_resultado']) {
+    const n = e[p] ?? 0; console.log(`${p.padEnd(22)} ${String(n).padStart(6)}${previo ? `  ${((n / previo) * 100).toFixed(1)} % del paso anterior` : ''}`); previo = n;
+  }
 } else if (orden === 'facturas') {
   const mes = args[args.indexOf('--mes') + 1];
   if (!args.includes('--mes') || !/^\d{4}-\d{2}$/.test(mes ?? '')) { console.error('Uso: negocio.mjs facturas --mes AAAA-MM > ruta-fuera-del-repo.csv'); process.exit(1); }

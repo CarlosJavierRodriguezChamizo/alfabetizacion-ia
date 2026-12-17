@@ -17,6 +17,8 @@ const grafo = [
 ];
 // El aula y los certificados llevan datos de personas en la pantalla o en la dirección: ahí Google no entra.
 const medible = !aula && ruta !== '/certificado';
+// Barra de arriba que invita al reto: en toda la web pública menos en el propio reto. Se cierra y no vuelve en 30 días.
+const barraReto = !aula && !ruta.startsWith('/reto') && ruta !== '/certificado' && ruta !== '/gracias';
 const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'], ['/aula', 'Entrar']];
 ---
 <!doctype html>
@@ -36,7 +38,7 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
     <link rel="alternate" type="application/rss+xml" title="Blog de Alfabetización en IA" href="/rss.xml" />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(Date.now()-Number(localStorage.getItem('aeia:reto-barra'))<2592e6)document.documentElement.classList.add('reto-cerrado')}catch(e){}</script>
     {/* El navegador adelanta la página cuando el dedo o el ratón van hacia un enlace. Solo HTML: ni pinta ni cuenta visitas. */}
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/aula*', '/api/*', '/certificado/*', '/*.*'] } }] }, eagerness: 'moderate' }] })} />
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')} />}
@@ -44,6 +46,10 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
   <body>
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-blanco focus:p-3">Ir al contenido</a>
     {medible && <Cookies />}
+    {barraReto && <div class="barra-reto" data-barra-reto><div class="hoja flex items-center justify-between gap-3 py-1.5">
+      <p><strong>¿Distinguirías un audio falso de tu jefe?</strong> <a href="/reto" data-barra-reto-ir class="inline-flex min-h-[44px] items-center font-bold">Haz el reto en 4 minutos</a></p>
+      <button type="button" data-barra-reto-cerrar class="inline-flex h-11 w-11 flex-none items-center justify-center text-[length:var(--t-md)]" aria-label="Cerrar este aviso">×</button>
+    </div></div>}
     <header class="cabecera border-b border-linea">
       <div class="hoja flex flex-wrap items-center justify-between gap-x-6 pb-0 pt-2 sm:py-2 lg:py-3">
         <a href={aula ? '/aula' : '/'} class="inline-flex min-h-[48px] items-center gap-2.5 !text-tinta no-underline"><Marca /></a>
@@ -69,6 +75,12 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
     <script>
       import { avisarCupon, guardarCupon } from '../lib/cliente/cupon';
       guardarCupon(); avisarCupon();
+      import { ga } from '../lib/cliente/ga';
+      document.querySelector('[data-barra-reto-ir]')?.addEventListener('click', () => ga('reto_barra_clic'));
+      document.querySelector('[data-barra-reto-cerrar]')?.addEventListener('click', () => {
+        try { localStorage.setItem('aeia:reto-barra', String(Date.now())); } catch { /* sin almacenamiento vuelve a salir */ }
+        document.documentElement.classList.add('reto-cerrado'); ga('reto_barra_cerrar');
+      });
       // Lo que llega desde abajo al hacer scroll recibe `en-vista` una vez; lo que ya se ve al cargar no se mueve.
       let primera = true;
       const o = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { if (!primera) e.target.classList.add('en-vista'); o.unobserve(e.target); } }); primera = false; });

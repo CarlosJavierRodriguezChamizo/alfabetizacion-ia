@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Reto from '../components/islas/Reto';
+---
+<Base titulo="Reto: ¿real o falso? Engaños con IA | Alfabetización en IA" descripcion="Diez casos de mensajes, correos, fotos, un audio y un vídeo: ¿distingues lo auténtico de lo falso hecho con IA? Pruébalo en cuatro minutos, gratis." migas={[['Reto ¿real o falso?', '/reto']]}>
+  <div class="hoja"><section class="max-w-[820px] pb-20 pt-5 lg:pt-14">
+    <h1 class="!text-[length:var(--t-xl)] sm:!text-[length:var(--t-2xl)]">¿Real o falso? El reto de los engaños con IA</h1>
+    <p class="entrada mt-3">Hoy una voz, una cara o un correo sin faltas ya no demuestran nada. Mira diez casos que llegan a cualquier oficina y decide si te los creerías.</p>
+    <div class="mt-7" data-tarea-principal><Reto client:load /></div>
+    <noscript><p class="aviso mt-6">El reto necesita JavaScript. Si no puedes activarlo, escríbenos a hola@alfabetizacionenia.com.</p></noscript>
+  </section></div>
+  <section class="seccion banda" aria-labelledby="porque"><div class="hoja grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div><h2 id="porque">Por qué este reto</h2>
+      <p class="mt-5">Con la IA, los timos de siempre (el SMS del banco, el proveedor que cambia de cuenta, el jefe con prisa) llegan sin faltas, con la voz de quien conoces y hasta en videollamada. Y quien suele recibirlos es quien lleva la administración o las cuentas.</p>
+      <p class="mt-4">Una empresa española lo contó a INCIBE: hicieron una transferencia tras una llamada con la voz del director general. No era él.</p></div>
+    <div><h2>Qué te llevas</h2>
+      <p class="mt-5">Tus aciertos, los casos que más cuestan y la regla que de verdad protege a una empresa pequeña. Todo lo que ves aquí sale del curso <a href="/curso">Ciberseguridad básica para tu empresa</a>, incluido en <a href="/precios">todos los planes</a>.</p>
+      <p class="mt-4 text-[length:var(--t-xs)] text-grafito">Las marcas, personas y números de los casos son inventados. Una foto, el audio y el vídeo están hechos con IA a propósito; dos fotos son reales, de Freepik.</p></div>
+  </div></section>
+</Base>

@@ -149,6 +149,14 @@ Tres tipos, y ninguno más:
   para eso está la fuente oficial. Se repiten cuando la interfaz cambie mucho.
 - **Foto del docente**: real, cuadrada, con luz natural. Es la que más falta hace.
 
+**Excepción del reto «¿Real o falso?» (`/reto`), decidida por el propietario el 17-12-2026.** Solo en
+esa página: una cara fotorrealista hecha con IA, un vídeo con una persona generada y un audio con la
+voz clonada del formador, porque son el contenido del juego. Se dice que son IA al responder y en la
+página (art. 50). Las fotos reales de contraste son de Freepik. Ahí también se pide el correo para
+ver el resultado (decisión del propietario, contra la regla de reciprocidad de la sección 3); el
+diagnóstico sigue sin pedirlo. La barra fina de arriba que invita al reto (`.barra-reto`) se cierra
+y no vuelve en 30 días.
+
 Las portadas del blog usan la misma receta en 16:9 y salen al principio del artículo y en
 el listado.
 
