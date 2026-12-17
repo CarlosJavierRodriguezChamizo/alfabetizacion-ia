@@ -1,12 +1,21 @@
 import { randomInt } from 'node:crypto';
-import { BANCO, MODULOS, type Practica, type Pregunta, type VersionModulo } from '../../generado/curso.js';
+import { BANCO, CURSOS, MODULOS, type Practica, type Pregunta, type VersionModulo } from '../../generado/curso.js';
 import { EVALUACION } from '../../consts.js';
 
 const version = (m: (typeof MODULOS)[number], it: string): VersionModulo => m.versiones[it] ?? m.versiones.general;
 export const TOTAL_MODULOS = MODULOS.length;
 
 export const indicePara = (it: string) => MODULOS.map((m, i) => ({ slug: m.slug, numero: String(i + 1).padStart(2, '0'), titulo: version(m, it).titulo, duracion_min: version(m, it).duracion_min }));
-export const moduloPara = (slug: string, it: string) => { const m = MODULOS.find((x) => x.slug === slug); return m && { slug, ...version(m, it) }; };
+/** Un módulo del curso principal (en la versión del puesto) o de un curso de herramientas (igual para todos). */
+export const moduloPara = (slug: string, it: string) => {
+  const m = MODULOS.find((x) => x.slug === slug);
+  if (m) return { slug, ...version(m, it) };
+  for (const c of CURSOS) { const x = c.modulos.find((y) => y.slug === slug); if (x) return { ...x, curso: c.id }; }
+};
+/** Cursos de herramientas: en todos los planes, fuera del certificado. */
+export const indiceCursos = () => CURSOS.map(({ modulos, publicado: _, ...c }) => ({ ...c, modulos: modulos.map((m, i) => ({ slug: m.slug, numero: String(i + 1).padStart(2, '0'), titulo: m.titulo, duracion_min: m.duracion_min })) }));
+export const cursoPorId = (id: string) => CURSOS.find((c) => c.id === id);
+export const cursoTerminado = (id: string, completados: string[]) => { const c = cursoPorId(id); return !!c && c.modulos.every((m) => completados.includes(m.slug)); };
 export const practicasPara = (slug: string, it: string): Practica[] => moduloPara(slug, it)?.practicas ?? [];
 export type Guardadas = Record<string, { respuestas: Record<string, unknown>; enviada: boolean }>;
 /** La solución y las respuestas correctas no salen del servidor hasta que la persona ha enviado lo suyo. */

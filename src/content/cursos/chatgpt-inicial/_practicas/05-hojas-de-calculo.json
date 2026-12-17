@@ -1,0 +1,47 @@
+[
+ {
+  "id": "comisiones",
+  "titulo": "Prueba una fórmula",
+  "minutos": 7,
+  "intro": "Una tienda pidió una fórmula para las comisiones: un 3 % si se vende menos de 5.000 € y un 5 % si se vende 5.000 € o más. Las ventas están en la columna B. ChatGPT propuso esta fórmula para la fila 2.",
+  "material": "=SI(B2>5000;B2*5%;B2*3%)",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "dosmil",
+    "pregunta": "Si B2 es 2.000, ¿qué sale?",
+    "opciones": [
+     "60",
+     "100",
+     "2.000"
+    ],
+    "correcta": 0,
+    "porque": "2.000 no es mayor que 5.000, así que aplica el 3 %: 60."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "cincomil",
+    "pregunta": "Si B2 es justo 5.000, ¿qué sale?",
+    "opciones": [
+     "250, que es lo correcto",
+     "150, y debería ser 250",
+     "Da error"
+    ],
+    "correcta": 1,
+    "porque": "5.000 no es mayor que 5.000: la fórmula aplica el 3 % y da 150. Para el 5 % hacía falta «mayor o igual»: B2>=5000."
+   },
+   {
+    "tipo": "texto",
+    "id": "arreglo",
+    "pregunta": "Escribe la fórmula corregida"
+   },
+   {
+    "tipo": "texto",
+    "id": "aviso",
+    "pregunta": "¿Qué le dirías a ChatGPT para que no vuelva a pasar?",
+    "ayuda": "Una frase que añadirías a la petición."
+   }
+  ],
+  "solucion": "**El fallo está en el límite.** Con 5.000 justos, «mayor que» deja fuera el caso y paga un 3 % en lugar de un 5 %. Con casos de 2.000 y 8.000 no lo habrías visto.\n\n**La fórmula buena:** `=SI(B2>=5000;B2*5%;B2*3%)`\n\n**En la petición:** decir «5.000 o más» y pedir «pruébala con 4.999, 5.000 y 5.001 y dime qué sale». Aun así, pruébala tú en la hoja: es un minuto."
+ }
+]

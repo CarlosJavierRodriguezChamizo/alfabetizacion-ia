@@ -1,0 +1,41 @@
+[
+ {
+  "id": "sin-datos",
+  "titulo": "Un mensaje sin datos",
+  "minutos": 7,
+  "intro": "Este mensaje es inventado. Ha llegado al WhatsApp de una clínica de fisioterapia y quieres ayuda para contestarlo.",
+  "material": "Hola, soy Marta Ruiz Gómez, tengo cita el jueves a las 17:00 (paciente 4471). Me he torcido otra vez el tobillo y no puedo ni apoyar el pie, ¿puedo pasarla al lunes? Mi móvil es el 612 345 678. Gracias.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "quitar",
+    "pregunta": "Marca lo que hay que quitar antes de pegarlo en ChatGPT",
+    "opciones": [
+     "El nombre y los apellidos",
+     "El número de paciente",
+     "El teléfono",
+     "Que se ha torcido el tobillo",
+     "Que quiere cambiar la cita al lunes"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "limpio",
+    "pregunta": "Escribe la versión que sí pegarías",
+    "ayuda": "Lo justo para que ChatGPT entienda qué hay que contestar."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "quien",
+    "pregunta": "En la clínica solo hay hueco el lunes a las 12:00. ¿Quién decide si se le ofrece?",
+    "opciones": [
+     "ChatGPT, si se lo pido",
+     "La persona de recepción, con la agenda delante"
+    ],
+    "correcta": 1,
+    "porque": "La agenda y la decisión son de la clínica. ChatGPT solo ayuda a escribir la respuesta una vez decidido."
+   }
+  ],
+  "solucion": "**Fuera:** nombre, número de paciente y teléfono. **El tobillo también:** es un dato de salud, y para contestar basta con «por una lesión». Lo que queda es lo que pide: cambiar la cita del jueves al lunes.\n\n**Una versión limpia:** «Una paciente pide cambiar su cita del jueves a las 17:00 al lunes, porque se ha lesionado y no puede venir. Tenemos hueco el lunes a las 12:00. Escribe una respuesta corta y amable para WhatsApp, de tú.»\n\n**Decide recepción.** ChatGPT no ve la agenda ni conoce a los pacientes. Escribe; no decide."
+ }
+]

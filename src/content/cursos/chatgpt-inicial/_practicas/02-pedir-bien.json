@@ -1,0 +1,60 @@
+[
+ {
+  "id": "completa",
+  "titulo": "De una petición corta a una completa",
+  "minutos": 7,
+  "intro": "Te piden esto: «Escribe un aviso para los clientes». Es una petición corta, y la respuesta saldrá genérica. Vamos a completarla con algo de tu trabajo.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "peticion",
+    "pregunta": "Monta la petición por partes",
+    "ayuda": "Escribe cada parte. Al final, cópiala entera y pruébala en ChatGPT.",
+    "partes": [
+     {
+      "id": "contexto",
+      "titulo": "Contexto",
+      "ayuda": "Quién eres y para quién es.",
+      "ejemplo": "Trabajo en una ferretería de barrio. Es para los clientes de siempre."
+     },
+     {
+      "id": "tarea",
+      "titulo": "Tarea",
+      "ayuda": "Un verbo claro.",
+      "ejemplo": "Escribe un aviso para poner en la puerta."
+     },
+     {
+      "id": "material",
+      "titulo": "Material",
+      "ayuda": "Los datos que solo sabes tú.",
+      "ejemplo": "Cerramos del 10 al 24 de agosto por vacaciones. Los pedidos de llaves se recogen antes del día 9."
+     },
+     {
+      "id": "formato",
+      "titulo": "Formato",
+      "ayuda": "Cuánto ocupa, el tono y lo que no quieres.",
+      "ejemplo": "Cuatro líneas, cercano. Sin emojis ni exclamaciones."
+     }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "resultado",
+    "pregunta": "Pégala en ChatGPT. ¿Cómo ha salido?",
+    "opciones": [
+     "A la primera",
+     "Con una o dos correcciones",
+     "No me ha servido",
+     "No he podido probarla"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "correccion",
+    "pregunta": "Escribe la corrección que le pedirías en el mismo chat",
+    "ayuda": "Una frase corta: «más corto», «quita la segunda línea»…"
+   }
+  ],
+  "solucion": "**Una petición completa, para comparar.** «Trabajo en una ferretería de barrio. Escribe un aviso para poner en la puerta, para los clientes de siempre: cerramos del 10 al 24 de agosto por vacaciones y los pedidos de llaves se recogen antes del día 9. Cuatro líneas, cercano, sin emojis ni exclamaciones.»\n\n- **Contexto:** «clientes de siempre» cambia el tono sin que tengas que explicarlo.\n- **Material:** las fechas solo las sabes tú. Si faltan, ChatGPT dejará un hueco o pondrá unas cualquiera.\n- **Formato:** «sin emojis» es lo que casi todo el mundo olvida pedir.\n\n**La corrección:** cuanto más concreta, mejor. «Más corto» funciona; «no me gusta» no le dice qué cambiar."
+ }
+]

@@ -2,7 +2,7 @@ import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
 import { crearSimulador, eventoFactura, eventoPago, eventoSuscripcion, type Simulador } from './simulador.js';
-import { BANCO, MODULOS, type Practica } from '../src/generado/curso.js';
+import { BANCO, CURSOS, MODULOS, type Practica } from '../src/generado/curso.js';
 import { corregir, elegirPreguntas, practicasPara } from '../src/lib/servidor/curso.js';
 import { calcular } from '../src/lib/diagnostico.js';
 
@@ -87,6 +87,21 @@ describe('aula', () => {
     assert.equal((await get('dossier', '?pieza=kit', alumno)).status, 403);
     assert.equal((await post('invitar', { emails: ['x@x.test'], itinerario: 'general' }, alumno)).status, 403);
   });
+  test('cursos de herramientas: en el aula, con constancia y fuera del certificado', async () => {
+    const perfil = await (await get('perfil', '', alumno)).json();
+    assert.ok(perfil.cursos.some((c: { id: string }) => c.id === 'chatgpt-inicial'));
+    const c = CURSOS.find((x) => x.id === 'chatgpt-inicial')!;
+    assert.equal((await get('certificado', `?constancia=${c.id}`, alumno)).status, 409, 'sin terminar no hay constancia');
+    for (const m of c.modulos) {
+      assert.equal((await get('modulo', `?slug=${m.slug}`, alumno)).status, 200);
+      for (const p of m.practicas ?? []) assert.equal((await post('practica', { modulo: m.slug, practica: p.id, enviar: true, respuestas: respuestasDe(p) }, alumno)).status, 200);
+      assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
+    }
+    assert.equal((await get('certificado', `?constancia=${c.id}`, alumno)).status, 409, 'sin nombre no hay constancia');
+    assert.equal((await get('evaluacion', '', alumno)).status, 409, 'el curso de herramientas no abre el examen');
+    const yo = (await (await get('empresa', '', admin)).json()).equipo.find((x: { email: string }) => x.email === perfil.email);
+    assert.equal(yo.completados, 0, 'no cuenta como módulo del curso principal'); assert.equal(yo.herramientas, c.modulos.length);
+  });
   test('sin todos los módulos o sin nombre no hay examen', async () => {
     assert.equal((await get('evaluacion', '', alumno)).status, 409);
     for (const m of MODULOS) if (!practicasPara(m.slug, 'administracion').length) assert.equal((await post('progreso', { modulo: m.slug }, alumno)).status, 200);
@@ -108,6 +123,8 @@ describe('aula', () => {
     assert.equal((await post('progreso', { modulo: 'inventado' }, alumno)).status, 404);
     assert.equal((await get('evaluacion', '', alumno)).status, 409);
     assert.equal((await post('perfil', { nombre: 'Ana Núñez Íñigo' }, alumno)).status, 200);
+    const r = await get('certificado', '?constancia=chatgpt-inicial', alumno);
+    assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'application/pdf');
   });
   test('suspende, repite con otras preguntas y aprueba', async () => {
     const r1 = await (await get('evaluacion', '', alumno)).json();

@@ -89,6 +89,29 @@ export async function pdfCertificado(c: Certificado): Promise<Uint8Array> {
   return doc.save();
 }
 
+export interface Constancia { nombre: string; empresa_nombre: string; curso: string; minutos: number; contenidos: string[] }
+
+/** Constancia de un curso de herramientas: no es el certificado ni cuenta para él. */
+export async function pdfConstancia(c: Constancia): Promise<Uint8Array> {
+  const { doc, f } = await abrir(`Constancia · ${c.curso}`);
+  const p = doc.addPage([841.89, 595.28]);
+  p.drawRectangle({ x: 0, y: 581, width: 841.89, height: 14.28, color: C.azul });
+  p.drawRectangle({ x: 28, y: 22, width: 785.89, height: 538, borderColor: C.linea, borderWidth: 1 });
+  const x = 64, ancho = 700;
+  const t = (s: string, y: number, font: PDFFont, size: number, color = C.tinta) => p.drawText(limpio(s, font), { x, y, font, size, color });
+  icono(p, x, 544, 38); p.drawText(MARCA, { x: x + 48, y: 516, font: f.titular, size: 26, color: C.tinta });
+  t('Constancia de finalización', 478, f.negrita, 12, C.azul);
+  let tam = 46; while (f.titular.widthOfTextAtSize(limpio(c.nombre, f.titular), tam) > ancho && tam > 22) tam -= 2;
+  t(c.nombre, 418, f.titular, tam);
+  let y = 386;
+  for (const l of lineas(`${conPunto(c.empresa_nombre)} Ha terminado el curso «${c.curso}» (${c.minutos} minutos en línea, con prácticas guiadas) el ${fechaLarga(new Date())}.`, f.texto, 14, ancho)) { t(l, y, f.texto, 14); y -= 22; }
+  y -= 14; t('Contenidos', y, f.negrita, 10, C.grafito); y -= 18;
+  c.contenidos.forEach((m, i) => { const col = i % 2, fila = Math.floor(i / 2); p.drawText(limpio(`${i + 1}. ${m}`, f.texto), { x: x + col * 330, y: y - fila * 17, font: f.texto, size: 10.5, color: C.tinta }); });
+  let pie = 78;
+  for (const l of lineas('Esta constancia acredita que se ha terminado un curso práctico sobre el uso de una herramienta. No es el certificado de alfabetización en IA ni lo sustituye.', f.texto, 9.5, 640)) { t(l, pie, f.texto, 9.5, C.grafito); pie -= 13; }
+  return doc.save();
+}
+
 /** Documento A4 de varias páginas. */
 async function documento(titulo: string, pie: string) {
   const { doc, f } = await abrir(titulo);

@@ -4,7 +4,7 @@ import { Accion, ConPerfil } from './comun';
 import { ITINERARIOS, planPorId, type Itinerario } from '../../consts';
 
 interface Herramienta { nombre: string; uso: string; datos: boolean }
-interface Persona { id: string; email: string; nombre: string | null; itinerario: string; completados: number; certificado: { codigo: string } | null }
+interface Persona { id: string; email: string; nombre: string | null; itinerario: string; completados: number; herramientas?: number; certificado: { codigo: string } | null }
 interface Datos { razon_social: string; sector: string | null; onboarding: { responsable?: string; herramientas?: Herramienta[] }; licencia: { plan: string; plazas: number; fin: string } | null; renovacion: 'automatica' | 'cancelada' | null; total_modulos: number; equipo: Persona[] }
 const ESTADOS: Record<string, string> = { invitada: 'Invitación enviada', reenviada: 'Ya estaba: le hemos mandado otro enlace', sin_plazas: 'No quedan plazas', otra_empresa: 'No podemos invitar a este correo. Escríbenos', sin_licencia: 'La licencia no está activa', error: 'No se ha podido enviar. Prueba otra vez' };
 
@@ -24,7 +24,7 @@ function Panel() {
       <section className="mt-10" aria-labelledby="inv" data-tarea-principal><h2 id="inv">Invita a tu equipo</h2><Invitar alTerminar={cargar} /></section>
       <section className="mt-14" aria-labelledby="eq"><h2 id="eq">Cómo va cada persona</h2>
         <table className="tabla mt-4"><thead><tr><th scope="col">Persona</th><th scope="col">Itinerario</th><th scope="col">Avance</th><th scope="col">Certificado</th></tr></thead><tbody>
-          {d.equipo.map((x) => <tr key={x.id}><th scope="row" className="break-all font-normal">{x.nombre && <strong className="block break-normal">{x.nombre}</strong>}{x.email}</th><td data-col="Itinerario">{ITINERARIOS[x.itinerario as Itinerario]}</td><td data-col="Avance">{x.completados} de {d.total_modulos} módulos</td>
+          {d.equipo.map((x) => <tr key={x.id}><th scope="row" className="break-all font-normal">{x.nombre && <strong className="block break-normal">{x.nombre}</strong>}{x.email}</th><td data-col="Itinerario">{ITINERARIOS[x.itinerario as Itinerario]}</td><td data-col="Avance">{x.completados} de {d.total_modulos} módulos{!!x.herramientas && <span className="etiqueta block">y {x.herramientas} de cursos de herramientas</span>}</td>
             <td data-col="Certificado">{x.certificado ? <button className="min-h-[44px] underline" onClick={() => descargar(`certificado?codigo=${x.certificado!.codigo}`, `certificado-${x.certificado!.codigo}.pdf`).catch((e) => setError(mensaje(e)))}>Descargar<span className="sr-only"> el de {x.nombre}</span></button> : <span className="text-grafito">Pendiente</span>}</td></tr>)}
         </tbody></table></section>
       <section className="mt-14" aria-labelledby="dat"><h2 id="dat">Datos para el dossier</h2><p className="mt-3">Con esto se rellenan vuestra política de uso y el inventario de herramientas.</p><Onboarding d={d} alGuardar={cargar} /></section>

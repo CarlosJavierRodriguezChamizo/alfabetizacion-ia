@@ -71,3 +71,30 @@ industria, clínicas y servicios.
 2. ✔ Los otros siete módulos con ese molde (11-12-2026): 28 vídeos y 14 prácticas.
 3. ✔ Biblioteca entera: 80 peticiones, 16 por puesto y 20 por tipo de empresa, todas probadas (14-12-2026). ✔ Kit de gerencia en PDF desde el panel de empresa (14-12-2026).
 4. ✔ Minutos comprobados (15-12-2026): vídeos 51 min (medidos del archivo), lectura 28 (a 180 palabras por minuto), prácticas 102 (lectura a 200 palabras por minuto, 1 min por parte de una petición, 3 min para probarla en la herramienta, 2 min por respuesta escrita, medio minuto por pregunta de marcar) y examen 15: 196 min. La web y los certificados pasan de 3,5 h a 3 horas y cuarto. Falta cronometrar a dos o tres personas reales y ajustar si hace falta. Biblioteca y kit anunciados en `/curso` y `/precios`. Vídeos subidos al almacén `curso` el 16-12-2026 (36 archivos, de 1:23 a 2:05) y anunciados ese día: «cuatro vídeos de minuto y medio» por módulo. El directo, no, hasta que el propietario lo confirme.
+
+## Cursos de herramientas (decidido por el propietario el 17-12-2026)
+
+Cursos prácticos para manejar cada asistente: **ChatGPT, Claude y Copilot, en nivel inicial, intermedio y avanzado** (nueve en total). El primero es «Usar ChatGPT en tu trabajo» (`chatgpt-inicial`), con el temario aprobado ese día.
+
+- **En todos los planes**, iguales para todos los puestos.
+- **No cuentan para el certificado** ni cambian sus 3 horas y cuarto. Al terminar uno, la persona descarga una **constancia de finalización** propia (`/api/certificado?constancia=<id>`). Nunca se llama «certificación» ni «oficial».
+- Mismo molde que el curso: vídeos cortos con la voz clonada del propietario, lectura y práctica guiada con solución. Unos 15 minutos por módulo.
+- Las respuestas que salen en pantalla son **reales y sin retocar**, de la herramienta del curso. Capturas sin cuentas ni datos de nadie.
+
+### Dónde va cada cosa (un curso = una carpeta; así varias sesiones trabajan a la vez sin pisarse)
+
+| Qué | Dónde |
+|---|---|
+| Ficha del curso | `src/content/cursos/<herramienta>-<nivel>/curso.json` (`publicado: false` hasta que esté entero: se ve en local, no en producción) |
+| Texto de cada módulo | `src/content/cursos/<id>/NN-slug.mdx` (mismo frontmatter que el curso) |
+| Prácticas | `src/content/cursos/<id>/_practicas/NN-slug.json` (lista de prácticas, mismo formato) |
+| Vídeos | `src/content/cursos/<id>/_videos.json` (`{ "NN-slug": [{ archivo, titulo }] }`) y `_videos/<archivo>.vtt` |
+| Guiones de vídeo | `scripts/videos/<id>/modulo-N.mjs`, con `respuestas.json` e `imagenes/` propios |
+| Grabar | `node scripts/videos/grabar.mjs <id>-N-parte` (con `PUERTO=44xx` para grabar en paralelo) → `videos/<id>-N-parte.mp4` |
+| Capturas para la web | `public/capturas/<id>/`, con `cartel.webp` (portada de los vídeos) |
+
+El slug de cada módulo es `<id>-NN-slug` y su avance va en `public.progreso` como el del curso; el panel de empresa los cuenta aparte (migración 0007). Los mp4 se suben al almacén privado `curso`, nunca a `public/` ni al repo.
+
+### Orden de trabajo de los cursos de herramientas
+1. `chatgpt-inicial`: texto y prácticas de los seis módulos (17-12-2026). Faltan capturas, vídeos y publicarlo.
+2. Los otros ocho, cada uno con su temario aprobado por el propietario antes de construirlo.

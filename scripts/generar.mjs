@@ -139,6 +139,56 @@ for (const [slug, versiones] of modulos) {
   }
 }
 const lista = [...modulos].map(([slug, v]) => ({ slug, versiones: v }));
+
+// ── Cursos de herramientas ─────────────────────────────────────────────────
+// src/content/cursos/<id>/: curso.json, NN-slug.mdx, _practicas/NN-slug.json, _videos.json y _videos/*.vtt.
+// En todos los planes, iguales para todos los puestos y fuera del certificado (dan una constancia propia).
+// El slug de cada módulo lleva delante el id del curso para no chocar con los del curso principal.
+const Curso = z.object({ titulo: z.string().min(5), herramienta: z.enum(['ChatGPT', 'Claude', 'Copilot']), nivel: z.enum(['inicial', 'intermedio', 'avanzado']), orden: z.number().int(), descripcion: z.string().min(20), publicado: z.boolean() }).strict();
+// Un curso con «publicado: false» se ve en local (para grabar y probar) pero no en producción
+const PRODUCCION = process.env.VERCEL_ENV === 'production';
+const Videos = z.record(z.array(z.object({ archivo: id, titulo: texto }).strict()).min(1));
+const baseCursos = ruta('src/content/cursos/'), cursos = [];
+for (const cid of existsSync(baseCursos) ? (await readdir(baseCursos, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name).sort() : []) {
+  if (!/^[a-z]+-(inicial|intermedio|avanzado)$/.test(cid)) fallo(`cursos/${cid}: el nombre debe ser herramienta-nivel`);
+  const dir = new URL(`${cid}/`, baseCursos), cfg = Curso.safeParse(await leerJson(new URL('curso.json', dir)).catch(() => fallo(`cursos/${cid}: falta curso.json`)));
+  if (!cfg.success) fallo(`cursos/${cid}/curso.json: ${cfg.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+  const vr = new URL('_videos.json', dir), vs = existsSync(vr) ? Videos.safeParse(await leerJson(vr)) : { success: true, data: {} };
+  if (!vs.success) fallo(`cursos/${cid}/_videos.json: ${vs.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+  const mods = [];
+  for (const f of (await readdir(dir)).filter((x) => x.endsWith('.mdx')).sort()) {
+    const corto = f.replace(/\.mdx$/, ''), donde = `cursos/${cid}/${f}`;
+    if (!/^\d{2}-[a-z0-9-]+$/.test(corto)) fallo(`${donde}: el nombre debe ser NN-slug.mdx`);
+    const { data, content } = matter(await readFile(new URL(f, dir), 'utf8'));
+    const r = Modulo.safeParse(data);
+    if (!r.success) fallo(`${donde}: ${r.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+    const { default: Contenido } = await evaluate(content, { ...runtime, remarkPlugins: [remarkGfm] });
+    const m = { slug: `${cid}-${corto}`, ...r.data, html: renderToStaticMarkup(h(Contenido, { components: componentes })) };
+    if (m.html.includes('class="practica')) fallo(`${donde}: las prácticas van en _practicas, no en el texto`);
+    const pr = new URL(`_practicas/${corto}.json`, dir);
+    if (existsSync(pr)) {
+      const rp = Practicas.safeParse(await leerJson(pr));
+      if (!rp.success) fallo(`cursos/${cid}/_practicas/${corto}.json: ${rp.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+      for (const p of rp.data) for (const s of p.pasos) if (s.correcta !== undefined && (!s.opciones[s.correcta] || !s.porque)) fallo(`${donde} ${p.id} ${s.id}: falta la respuesta correcta o su porqué`);
+      m.practicas = await Promise.all(rp.data.map(async (p) => ({ ...p, solucion: await aHtml(p.solucion) })));
+    }
+    if (vs.data[corto]) m.videos = await Promise.all(vs.data[corto].map(async (x) => {
+      const vtt = await readFile(new URL(`_videos/${x.archivo}.vtt`, dir), 'utf8').catch(() => fallo(`${donde}: falta _videos/${x.archivo}.vtt`));
+      const segundos = Number(vtt.match(/^NOTE segundos ([\d.]+)$/m)?.[1]);
+      if (!segundos) fallo(`${x.archivo}.vtt no dice cuánto dura`);
+      return { ...x, segundos: Math.round(segundos), vtt };
+    }));
+    if (m.practicas && m.videos) {
+      m.minutos = { videos: Math.round(m.videos.reduce((a, x) => a + x.segundos, 0) / 60), lectura: Math.max(1, Math.round(m.html.replace(/<[^>]+>/g, ' ').split(/\s+/).length / 180)), practicas: m.practicas.reduce((a, p) => a + p.minutos, 0) };
+      const real = m.minutos.videos + m.minutos.lectura + m.minutos.practicas;
+      if (Math.abs(real - m.duracion_min) > 2) fallo(`${donde}: dice ${m.duracion_min} min y suma ${real} (${JSON.stringify(m.minutos)})`);
+    }
+    mods.push(m);
+  }
+  if (mods.length && (cfg.data.publicado || !PRODUCCION)) cursos.push({ id: cid, ...cfg.data, modulos: mods });
+}
+cursos.sort((a, b) => a.orden - b.orden || a.id.localeCompare(b.id));
+const indiceCursos = cursos.map(({ modulos: ms, publicado: _, ...c }) => ({ ...c, duracion_min: ms.reduce((a, m) => a + m.duracion_min, 0), modulos: ms.map((m, i) => ({ slug: m.slug, numero: String(i + 1).padStart(2, '0'), titulo: m.titulo, duracion_min: m.duracion_min, objetivos: m.objetivos })) }));
 const indice = lista.map(({ slug, versiones: { general: g } }, i) => ({ slug, numero: String(i + 1).padStart(2, '0'), titulo: g.titulo, duracion_min: g.duracion_min, objetivos: g.objetivos }));
 
 const bancoRuta = new URL('_evaluacion.json', base);
@@ -170,6 +220,7 @@ for (const p of biblioteca) {
 }
 if (new Set(biblioteca.map((p) => p.id)).size !== biblioteca.length) fallo('_biblioteca.json: id repetido');
 await writeFile(ruta('src/generado/curso-indice.json'), JSON.stringify(indice, null, 2));
+await writeFile(ruta('src/generado/cursos-indice.json'), JSON.stringify(indiceCursos, null, 2));
 await writeFile(ruta('src/generado/curso.ts'), `// Generado por scripts/generar.mjs. SOLO SERVIDOR: contiene el curso y las respuestas.
 export interface VersionModulo { titulo: string; duracion_min: number; objetivos: string[]; fuentes: string[]; version: string; html: string; practicas?: Practica[]; videos?: { archivo: string; titulo: string; segundos: number; vtt: string }[]; minutos?: { videos: number; lectura: number; practicas: number } }
 export interface Paso { tipo: 'peticion' | 'texto' | 'casillas' | 'eleccion'; id: string; pregunta: string; ayuda?: string; partes?: { id: string; titulo: string; ayuda: string; ejemplo: string }[]; opciones?: string[]; correcta?: number; porque?: string }
@@ -177,7 +228,11 @@ export interface Practica { id: string; titulo: string; minutos: number; intro: 
 export interface Peticion { id: string; puesto: string; sector: string; titulo: string; peticion: string; ejemplo: Record<string, string>; comprueba: string; probada: string }
 export interface Pregunta { id: string; modulo: string; pregunta: string; opciones: string[]; correcta: number; porque: string }
 export const MODULOS: { slug: string; versiones: Partial<Record<string, VersionModulo>> & { general: VersionModulo } }[] = ${JSON.stringify(lista)};
+export interface ModuloCurso extends VersionModulo { slug: string }
+export interface CursoHerramienta { id: string; titulo: string; herramienta: string; nivel: string; orden: number; descripcion: string; publicado: boolean; modulos: ModuloCurso[] }
+/** Cursos de herramientas: en todos los planes, no cuentan para el certificado. */
+export const CURSOS: CursoHerramienta[] = ${JSON.stringify(cursos)};
 export const BANCO: Pregunta[] = ${JSON.stringify(banco)};
 export const BIBLIOTECA: Peticion[] = ${JSON.stringify(biblioteca)};
 `);
-console.log(`✓ curso: ${lista.length} módulos, ${banco.length} preguntas, ${biblioteca.length} peticiones`);
+console.log(`✓ curso: ${lista.length} módulos, ${cursos.length} cursos de herramientas, ${banco.length} preguntas, ${biblioteca.length} peticiones`);

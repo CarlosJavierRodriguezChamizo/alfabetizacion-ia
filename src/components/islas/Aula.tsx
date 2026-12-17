@@ -1,10 +1,37 @@
-import { descargar, fecha } from '../../lib/cliente/sesion';
+import { useState } from 'react';
+import { descargar, enviar, fecha, type MiPerfil } from '../../lib/cliente/sesion';
 import { Avance } from './Avance';
 import { Accion, ConPerfil, salir, Visto } from './comun';
 import { ITINERARIOS, type Itinerario } from '../../consts';
 
+/** Un curso de herramientas: sus módulos, su avance y, al terminarlo, la constancia. */
+function CursoHerramienta({ p, c, recargar }: { p: MiPerfil; c: MiPerfil['cursos'][number]; recargar: () => Promise<void> }) {
+  const [nombre, setNombre] = useState(p.nombre ?? '');
+  const hechos = c.modulos.filter((m) => p.completados.includes(m.slug)).length, terminado = hechos === c.modulos.length;
+  const siguiente = c.modulos.find((m) => !p.completados.includes(m.slug));
+  const constancia = async () => { if (!p.nombre) { await enviar('perfil', { nombre: nombre.trim() }); await recargar(); } await descargar(`certificado?constancia=${c.id}`, `constancia-${c.id}.pdf`); };
+  return (
+    <section id={c.id} className="mt-10 scroll-mt-24" aria-labelledby={`t-${c.id}`}>
+      <p className="etiqueta">{c.herramienta} · Nivel {c.nivel} · {c.modulos.reduce((a, m) => a + m.duracion_min, 0)} min</p>
+      <h3 id={`t-${c.id}`} className="mt-1">{c.titulo}</h3>
+      <p className="mt-2 text-grafito">{c.descripcion}</p>
+      <div className="mt-4"><Avance hecho={hechos} total={c.modulos.length} etiqueta={`Avance de ${c.titulo}`} /></div>
+      <ol className="mt-3 border-t border-linea">{c.modulos.map((m) => (
+        <li key={m.slug} className="max-w-none border-b border-linea"><a href={`/aula/curso/${m.slug}`} className="flex min-h-[56px] items-center gap-4 py-2 no-underline text-tinta hover:bg-niebla"><span className="flex-1 font-bold">{Number(m.numero)}. {m.titulo}<span className="etiqueta block font-normal">{m.duracion_min} min</span></span>{p.completados.includes(m.slug) && <Visto titulo="Completado" />}</a></li>
+      ))}</ol>
+      <div className="mt-4 flex flex-wrap items-end gap-3">
+        {terminado ? <>
+          {!p.nombre && <div className="max-w-[360px]"><label htmlFor={`n-${c.id}`}>Tu nombre y apellidos, para la constancia</label><input id={`n-${c.id}`} className="mt-1" type="text" minLength={3} maxLength={80} autoComplete="name" value={nombre} onChange={(e) => setNombre(e.target.value)} /></div>}
+          <Accion hacer={constancia}>Descargar la constancia</Accion>
+        </> : p.licencia && siguiente && <a className="boton boton--secundario w-full sm:w-auto" href={`/aula/curso/${siguiente.slug}`}>{hechos ? 'Seguir con' : 'Empezar por'} el módulo {Number(siguiente.numero)}</a>}
+      </div>
+      {terminado && <p className="mt-2 text-grafito">La constancia acredita que has terminado este curso. No es el certificado de alfabetización en IA.</p>}
+    </section>
+  );
+}
+
 export default function Aula() {
-  return <ConPerfil>{(p) => {
+  return <ConPerfil>{(p, recargar) => {
     const siguiente = p.modulos.find((m) => !p.completados.includes(m.slug));
     const hechos = p.modulos.filter((m) => p.completados.includes(m.slug)).length;
     return (
@@ -18,6 +45,7 @@ export default function Aula() {
           {p.rol !== 'alumno' && <a className="boton boton--secundario w-full sm:w-auto" href="/aula/empresa">Gestionar mi empresa</a>}
           {p.rol === 'owner' && <a className="boton boton--secundario w-full sm:w-auto" href="/aula/afiliados">Afiliados</a>}
         </div>
+        {!hechos && !p.certificado && p.cursos[0] && !p.completados.length && <p className="aviso mt-6">¿Nunca has usado un asistente de IA? Empieza por <a href={`#${p.cursos[0].id}`}>{p.cursos[0].titulo}</a>: son {p.cursos[0].modulos.reduce((a, m) => a + m.duracion_min, 0)} minutos y te dejan listo para el curso.</p>}
         {p.certificado && <p className="mt-4">Emitido el {fecha(p.certificado.fecha)}. Cualquiera puede comprobarlo en <a href={`/certificado/${p.certificado.codigo}`}>alfabetizacionenia.com/certificado/{p.certificado.codigo}</a>.</p>}
         <p className="etiqueta mt-10">{hechos} de {p.modulos.length} módulos</p>
         <div className="mt-2"><Avance hecho={hechos} total={p.modulos.length} etiqueta="Avance del curso" /></div>
@@ -25,6 +53,11 @@ export default function Aula() {
           const hecho = p.completados.includes(m.slug);
           return <li key={m.slug} className="max-w-none border-b border-linea"><a href={`/aula/curso/${m.slug}`} className="flex min-h-[64px] items-center gap-4 py-3 no-underline text-tinta hover:bg-niebla"><img src={`/ilustraciones/cartel/modulo-${Number(m.numero)}-480.avif`} alt="" width={96} height={72} loading="lazy" className="h-[60px] w-20 flex-none rounded object-cover sm:h-[72px] sm:w-24" /><span className="flex-1 font-bold">{Number(m.numero)}. {m.titulo}<span className="etiqueta block font-normal">{m.duracion_min} min</span></span>{hecho && <Visto titulo="Completado" />}</a></li>;
         })}</ol>
+        {p.cursos.length > 0 && <div className="mt-14 border-t-4 border-linea pt-8">
+          <h2>Cursos de herramientas</h2>
+          <p className="mt-2">Cursos prácticos para usar cada asistente en tu trabajo. Puedes hacerlos antes, durante o después del curso. No cuentan para el certificado: cada uno da su propia constancia.</p>
+          {p.cursos.map((c) => <CursoHerramienta key={c.id} p={p} c={c} recargar={recargar} />)}
+        </div>}
         {p.licencia && <p className="mt-8"><a href="/aula/biblioteca">Biblioteca: peticiones listas para copiar, por puesto</a></p>}
         <p className="mt-8 text-grafito">Has entrado como {p.email}. <button className="min-h-[44px] underline" onClick={salir}>Salir</button></p>
       </div>

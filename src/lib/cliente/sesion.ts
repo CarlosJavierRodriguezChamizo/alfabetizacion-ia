@@ -36,4 +36,6 @@ export interface MiPerfil {
   empresa: { razon_social: string | null }; licencia: { plan: string; plazas: number; fin: string } | null;
   completados: string[]; certificado: { codigo: string; fecha: string; version: string } | null;
   modulos: { slug: string; numero: string; titulo: string; duracion_min: number }[];
+  /** Cursos de herramientas (ChatGPT, Claude, Copilot): en todos los planes, con constancia propia. */
+  cursos: { id: string; titulo: string; herramienta: string; nivel: string; descripcion: string; modulos: { slug: string; numero: string; titulo: string; duracion_min: number }[] }[];
 }

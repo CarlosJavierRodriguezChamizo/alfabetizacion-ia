@@ -8,10 +8,12 @@ import Certificado from '../components/Certificado.astro';
 import BarraAccion from '../components/BarraAccion.astro';
 import Faq from '../components/Faq.astro';
 import indice from '../generado/curso-indice.json';
+import cursosIndice from '../generado/cursos-indice.json';
 import { cursoLd, faqLd } from '../data/jsonld';
 import type { ClaveFaq } from '../data/faq';
 import { EVALUACION, HORAS_CURSO, horasTexto } from '../consts';
 const claves: ClaveFaq[] = ['tecnico', 'duracion', 'obligatorio', 'chatgpt', 'certificado'];
+const cursos = cursosIndice as { id: string; titulo: string; herramienta: string; nivel: string; descripcion: string; duracion_min: number; modulos: { slug: string; numero: string; titulo: string }[] }[];
 const modulos = indice as { slug: string; numero: string; titulo: string; duracion_min: number; objetivos: string[] }[];
 import { BIBLIOTECA as PETICIONES } from '../generado/curso';
 const BIBLIOTECA = PETICIONES.length;
@@ -60,7 +62,14 @@ const BIBLIOTECA = PETICIONES.length;
     </div>
     <p class="etiqueta mt-6">Alfabetización en IA no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
   </div></section>
-  <section class="seccion banda" aria-labelledby="papel"><div class="hoja">
+  {cursos.length > 0 && <section class="seccion banda" aria-labelledby="practicos"><div class="hoja">
+    <h2 id="practicos">{cursos.length === 1 ? 'Además, un curso práctico de herramientas' : 'Además, cursos prácticos de herramientas'}</h2>
+    <p class="mt-4">Para quien necesita aprender a manejar el asistente antes, o a la vez. Están en todos los planes. No cuentan para el certificado: cada uno da su propia constancia de finalización.</p>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">{cursos.map((c) => (
+      <div class="ficha"><p class="etiqueta">{c.herramienta} · Nivel {c.nivel} · {c.duracion_min} minutos</p><h3 class="mt-1">{c.titulo}</h3><p class="mt-2">{c.descripcion}</p>
+        <ol class="mt-4 list-decimal pl-6">{c.modulos.map((m) => <li>{m.titulo}</li>)}</ol></div>))}</div>
+  </div></section>}
+  <section class="seccion" aria-labelledby="papel"><div class="hoja">
     <h2 id="papel">Lo que queda por escrito</h2>
     <div class="mt-8 grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-14">
       <Certificado ejemplo nombre="Nombre y apellidos" empresa="Tu empresa, S. L." fecha="día del examen" codigo="ALF-XXXXX-XXXXX" />
@@ -70,7 +79,7 @@ const BIBLIOTECA = PETICIONES.length;
         <div class="mt-3"><ListaVisto items={['Registro de formación: persona, itinerario, fecha, horas, contenidos y nota', 'Política de uso de IA rellenada con vuestros datos', 'Inventario de las herramientas de IA que usáis y para qué', 'Fecha de la próxima revisión']} /></div></div>
     </div>
   </div></section>
-  <section class="seccion" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><p class="mt-4">Todos los planes llevan el curso completo. <a href="/precios">Precios y condiciones</a>.</p><div class="mt-9"><TablaPlan /></div></div></section>
+  <section class="seccion banda" id="planes" aria-labelledby="h-planes"><div class="hoja"><h2 id="h-planes">Elige por el tamaño de tu empresa</h2><p class="mt-4">Todos los planes llevan el curso completo. <a href="/precios">Precios y condiciones</a>.</p><div class="mt-9"><TablaPlan /></div></div></section>
   <Faq claves={claves} />
   <BarraAccion href="/diagnostico">Ver qué nos falta, gratis</BarraAccion>
 </Base>

@@ -1,0 +1,49 @@
+---
+titulo: "Hojas de cálculo"
+duracion_min: 15
+objetivos:
+  - "Pedir una fórmula y entender lo que hace"
+  - "Probar una fórmula con casos que sabes resolver"
+  - "Pedir un análisis de unos datos y comprobar las cifras"
+fuentes:
+  - "https://help.openai.com/es-es/collections/3742473-chatgpt"
+version: "2026.12"
+---
+
+Muchas personas se pelean con Excel o con Hojas de cálculo de Google por no recordar cómo se escribe una fórmula. ChatGPT la escribe en un momento y te explica qué hace. Lo que no hace es probarla en tu hoja. Eso te toca a ti.
+
+## Pedir una fórmula
+
+Di qué programa usas, en qué columnas están los datos y qué quieres que salga.
+
+<Correccion no="Dame una fórmula para las comisiones." si="Uso Excel en español. En la columna B tengo lo que ha vendido cada persona en el mes. Quiero en la columna C la comisión: un 3 % si vende menos de 5.000 euros y un 5 % si vende 5.000 o más. Explícame la fórmula paso a paso." />
+
+Que diga **«Excel en español»** importa: en español las fórmulas se escriben con punto y coma y con nombres como SI o SUMA. Si no lo dices, puede que te la dé en inglés.
+
+## Probar antes de fiarse
+
+Copia la fórmula en una fila y pruébala con **casos que sepas resolver de cabeza**:
+
+- Uno claramente por debajo: 2.000 euros → 60 euros.
+- Uno claramente por encima: 8.000 euros → 400 euros.
+- **Uno justo en el límite:** 5.000 euros → 250 euros.
+
+El caso del límite es donde más fallan las fórmulas: un «mayor que» donde hacía falta un «mayor o igual que». Si los tres salen bien, arrástrala al resto.
+
+## Analizar unos datos
+
+También puedes pegar una tabla pequeña y preguntar: qué producto baja, qué mes fue el mejor o qué diferencia hay entre dos tiendas. Funciona bien para **ver por dónde mirar**. Para las cifras, desconfía: ChatGPT a veces suma mal o redondea por su cuenta.
+
+- Pide que te diga **de qué filas sale** cada cifra.
+- Comprueba con la hoja las dos o tres cifras que vas a usar.
+- Para cuentas largas, pídele **la fórmula** que lo calcula y deja que la haga la hoja.
+
+## Datos que no se pegan
+
+Una tabla de ventas por producto no identifica a nadie. Una de clientes con nombres, teléfonos o importes por persona, sí. **Antes de pegar, quita las columnas con datos personales** o cámbialas por «Cliente 1», «Cliente 2».
+
+## Resumen
+
+- Di el programa, el idioma, las columnas y lo que quieres que salga.
+- Prueba la fórmula con tres casos, uno justo en el límite.
+- Usa el análisis para saber dónde mirar; las cifras, que las calcule la hoja.

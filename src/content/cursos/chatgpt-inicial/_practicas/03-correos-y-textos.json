@@ -1,0 +1,41 @@
+[
+ {
+  "id": "cliente-molesto",
+  "titulo": "Contesta a un cliente molesto",
+  "minutos": 7,
+  "intro": "Este correo es inventado. Lo ha recibido una tienda de muebles. Vas a preparar la petición para contestarlo y a revisar una respuesta.",
+  "material": "Hola. Encargué un sofá hace cinco semanas y me dijeron que tardaría tres. Nadie me ha avisado de nada y he tenido que llamar yo dos veces. Si no llega esta semana, quiero que me devolváis la señal.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "decide",
+    "pregunta": "Antes de pedir la respuesta, ¿qué tienes que decidir tú?",
+    "opciones": [
+     "Cuándo llega el sofá de verdad",
+     "Si se devuelve la señal si no llega",
+     "Si se ofrece algo por el retraso",
+     "Qué palabras usar para disculparse"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "peticion",
+    "pregunta": "Escribe la petición que pegarías en ChatGPT junto al correo",
+    "ayuda": "Supón que el sofá llega el martes que viene y que no hay descuento."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "revisar",
+    "pregunta": "La respuesta de ChatGPT dice: «Como compensación, le haremos un 10 % de descuento». ¿Qué haces?",
+    "opciones": [
+     "La envío: queda bien",
+     "Quito el descuento: yo no lo he decidido",
+     "Le pregunto a ChatGPT si es buena idea"
+    ],
+    "correcta": 1,
+    "porque": "Es una promesa que nadie ha aprobado. Si la envías, la tienda queda obligada. Quítala, o pregunta a quien decide."
+   }
+  ],
+  "solucion": "**Lo que decides tú son las tres primeras:** la fecha real, la señal y si hay compensación. Las palabras para disculparse son justo lo que puede hacer ChatGPT.\n\n**Una petición que funciona:** «Contesta a este cliente de una tienda de muebles, molesto porque su sofá se retrasa. Llega el martes que viene. Pedimos disculpas por no haberle avisado. No hay descuento, y si no llega el martes le devolvemos la señal. Seis líneas, de usted y sin frases hechas.» Y debajo, el correo **sin su nombre**.\n\n**El descuento:** es el error más típico. ChatGPT añade lo que suele quedar bien. Todo lo que comprometa a la empresa lo tiene que haber decidido una persona."
+ }
+]
