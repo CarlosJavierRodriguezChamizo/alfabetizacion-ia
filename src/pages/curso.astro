@@ -64,10 +64,11 @@ const BIBLIOTECA = PETICIONES.length;
   </div></section>
   {cursos.length > 0 && <section class="seccion banda" aria-labelledby="practicos"><div class="hoja">
     <h2 id="practicos">{cursos.length === 1 ? 'Además, un curso práctico' : 'Además, cursos prácticos'}</h2>
-    <p class="mt-4">Para quien necesita aprender a manejar el asistente antes, o a la vez. Están en todos los planes. No cuentan para el certificado: cada uno da su propia constancia de finalización.</p>
+    <p class="mt-4">Para el día a día: manejar cada asistente y protegeros de los ataques. Se pueden hacer antes del curso o a la vez. Están en todos los planes. No cuentan para el certificado: cada uno da su propia constancia de finalización.</p>
     <div class="mt-8 grid gap-6 md:grid-cols-2">{cursos.map((c) => (
-      <div class="ficha"><p class="etiqueta">{c.herramienta} · Nivel {c.nivel} · {c.duracion_min} minutos</p><h3 class="mt-1">{c.titulo}</h3><p class="mt-2">{c.descripcion}</p>
-        <ol class="mt-4 list-decimal pl-6">{c.modulos.map((m) => <li>{m.titulo}</li>)}</ol></div>))}</div>
+      <div class="overflow-hidden rounded-lg border border-linea bg-blanco"><img src={`/ilustraciones/cartel/curso-${c.id}-760.avif`} srcset={`/ilustraciones/cartel/curso-${c.id}-480.avif 480w, /ilustraciones/cartel/curso-${c.id}-760.avif 760w`} sizes="(min-width: 768px) 560px, 100vw" alt="" width="760" height="570" loading="lazy" class="aspect-[4/3] h-auto w-full object-cover" />
+        <div class="p-5 sm:p-7"><p class="etiqueta">{c.herramienta} · Nivel {c.nivel} · {c.duracion_min} minutos</p><h3 class="mt-1">{c.titulo}</h3><p class="mt-2">{c.descripcion}</p>
+        <ol class="mt-4 list-decimal pl-6">{c.modulos.map((m) => <li>{m.titulo}</li>)}</ol></div></div>))}</div>
   </div></section>}
   <section class="seccion" aria-labelledby="papel"><div class="hoja">
     <h2 id="papel">Lo que queda por escrito</h2>

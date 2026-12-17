@@ -67,7 +67,7 @@ try {
   }
   // Letra más grande y un puntero visible: el navegador sin ventana no pinta el suyo
   await a.addInitScript(() => addEventListener('DOMContentLoaded', () => { document.documentElement.style.zoom = 1.6; const p = document.createElement('div'); p.id = 'puntero'; p.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1-4 7z" fill="#14213A" stroke="#fff" stroke-width="1.6"/></svg>'; p.style.cssText = 'position:fixed;left:0;top:0;z-index:99;pointer-events:none;transform:translate(600px,420px);transition:transform .9s cubic-bezier(.3,.1,.2,1)'; document.documentElement.append(p); }));
-  if (!curso) { await a.goto(`${base}/aula`); await a.getByText('2. Para qué sirve').waitFor(); }
+  if (!curso) { await a.goto(`${base}/aula?curso=alfabetizacion`); await a.getByText('2. Para qué sirve').waitFor(); }
   await h.goto(`${base}/_hoja/`); await h.evaluate(([n, c]) => (c ? window.cartel(`/capturas/${c}/cartel.webp`) : window.modulo(n)), [num, curso]); await h.evaluate(() => document.fonts.ready);
   await Promise.all([a, h].map((p) => p.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })))));
 

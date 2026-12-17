@@ -26,7 +26,7 @@ function Contenido({ p }: { p: MiPerfil }) {
   const terminar = async () => { await enviar('progreso', { modulo: slug }); setRecien(true); setTimeout(() => { location.href = destino; }, 700); };
   return (
     <article>
-      <p className="etiqueta"><a href="/aula">Aula</a>{curso && <> · <a href={`/aula?curso=${curso.id}`}>{curso.titulo}</a></>} · Módulo {i + 1} de {lista.length} · {m.duracion_min} min</p>
+      <p className="etiqueta"><a href="/aula">Aula</a> · {curso ? <a href={`/aula?curso=${curso.id}`}>{curso.titulo}</a> : <a href="/aula?curso=alfabetizacion">Alfabetización en IA</a>} · Módulo {i + 1} de {lista.length} · {m.duracion_min} min</p>
       <div className="mt-3"><Avance hecho={hechos} total={lista.length} desde={Math.max(0, hechos - 1)} etiqueta="Avance del curso" /></div>
       <h1 className="mt-5">{m.titulo}</h1>
       {!m.videos && !curso && <img src={`/ilustraciones/cartel/modulo-${i + 1}-1120.avif`} srcSet={[480, 760, 1120].map((w) => `/ilustraciones/cartel/modulo-${i + 1}-${w}.avif ${w}w`).join(', ')} sizes="(min-width: 880px) 820px, 100vw" alt="" width={1120} height={840} className="mt-6 aspect-[3/2] h-auto w-full rounded-md object-cover object-top" />}
