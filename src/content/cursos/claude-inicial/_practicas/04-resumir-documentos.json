@@ -1,0 +1,40 @@
+[
+ {
+  "id": "contrato-limpieza",
+  "titulo": "Comprueba un resumen",
+  "minutos": 9,
+  "intro": "Imagina que pides un resumen de este contrato de limpieza, inventado por nosotros, para una academia de idiomas, y te devuelven este: «Limpieza de las aulas tres días por semana por 380 € al mes, con productos incluidos. Dura un año.»",
+  "material": "Contrato de servicio de limpieza. Precio: 380 euros al mes, IVA no incluido. Se limpian las aulas y los baños lunes, miércoles y viernes, de 21 a 23 horas. Incluye los productos de limpieza. La limpieza de cristales exteriores se cobra aparte, a 60 euros cada vez. Duración: 12 meses, que se renuevan solos por otros 12 si nadie avisa con dos meses de antelación. Si se cancela antes de tiempo, se paga la mitad de las mensualidades que falten.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "bien",
+    "pregunta": "¿Qué dice bien el resumen?",
+    "opciones": [
+     "380 € al mes",
+     "Tres días por semana",
+     "Productos incluidos",
+     "Dura un año"
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "falta",
+    "pregunta": "¿Qué le falta al resumen que a la academia le importa?",
+    "opciones": [
+     "Que el IVA no está incluido",
+     "Que los cristales exteriores se pagan aparte",
+     "Que se renueva solo si no se avisa con dos meses",
+     "Que si se cancela antes se paga la mitad de lo que falta"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "peticion",
+    "pregunta": "Reescribe la petición para que el resumen no se deje eso",
+    "ayuda": "Piensa en para qué quiere el resumen la academia."
+   }
+  ],
+  "solucion": "**Están bien** los 380 €, los tres días, los productos y el año. **«Dura un año» es incompleto:** se renueva solo si nadie avisa con dos meses.\n\n**Le faltan las cuatro cosas.** Ninguna está mal escrita: simplemente no están. Es el error más difícil de ver, y por eso hay que buscarlo.\n\n**Una petición mejor:** «Llevo la administración de una academia. Resume este contrato de limpieza en cinco puntos: qué incluye, qué se paga aparte, cuánto cuesta al mes con IVA, cuánto dura y cómo se renueva, y qué pasa si lo cancelamos antes. Si algo no aparece, dímelo.»"
+ }
+]

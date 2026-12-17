@@ -1,0 +1,75 @@
+WEBVTT
+
+NOTE segundos 103.5
+
+00:00:00.000 --> 00:00:04.245
+Mucha gente se pelea con Excel por no recordar cómo se escribe una fórmula.
+
+00:00:04.245 --> 00:00:07.121
+Claude la escribe en un momento y te la explica.
+
+00:00:07.121 --> 00:00:09.274
+Lo que no hace es probarla en tu hoja.
+
+00:00:10.197 --> 00:00:13.595
+Una tienda en línea quiere calcular los gastos de envío.
+
+00:00:13.595 --> 00:00:17.805
+Primero, el programa y el idioma: uso Excel en español.
+
+00:00:18.882 --> 00:00:23.570
+Dónde están los datos: en la columna B, el importe de cada pedido.
+
+00:00:24.569 --> 00:00:27.632
+Y lo que quieres que salga: en la columna C,
+
+00:00:27.632 --> 00:00:33.435
+seis euros si el pedido es de menos de sesenta, y gratis si es de sesenta o más.
+
+00:00:34.353 --> 00:00:38.229
+Y al final: explícame la fórmula paso a paso.
+
+00:00:38.229 --> 00:00:39.806
+Así sabes lo que hace.
+
+00:00:40.718 --> 00:00:45.517
+La respuesta, real. Una fórmula con SI y con punto y coma,
+
+00:00:45.517 --> 00:00:48.121
+como se escribe en español.
+
+00:00:49.099 --> 00:00:53.855
+Y te explica cada parte. Incluso avisa del caso del límite:
+
+00:00:53.855 --> 00:00:58.895
+un pedido de sesenta justos no cumple «menor que sesenta», así que va gratis.
+
+00:00:59.950 --> 00:01:04.460
+Aun así, a probarla tú, con tres casos que sepas resolver de cabeza.
+
+00:01:05.415 --> 00:01:09.576
+Uno claramente por debajo: veinticinco euros, seis de envío.
+
+00:01:10.494 --> 00:01:13.899
+Uno claramente por encima: noventa, gratis.
+
+00:01:14.866 --> 00:01:17.959
+Y el importante, uno justo en el límite.
+
+00:01:17.959 --> 00:01:20.648
+Sesenta euros tienen que ir gratis.
+
+00:01:21.581 --> 00:01:24.994
+En el límite es donde más fallan las fórmulas:
+
+00:01:24.994 --> 00:01:29.925
+un «mayor que» donde hacía falta un «mayor o igual», o al revés.
+
+00:01:29.925 --> 00:01:34.980
+Esta lo hace bien. Si los tres salen, ya la puedes arrastrar al resto.
+
+00:01:36.088 --> 00:01:40.116
+En la práctica tienes una fórmula con el fallo en el límite.
+
+00:01:40.116 --> 00:01:41.775
+A ver si lo encuentras.

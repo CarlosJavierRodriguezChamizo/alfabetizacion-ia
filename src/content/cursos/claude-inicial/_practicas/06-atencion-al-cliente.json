@@ -1,0 +1,41 @@
+[
+ {
+  "id": "sin-datos",
+  "titulo": "Un mensaje sin datos",
+  "minutos": 9,
+  "intro": "Este mensaje es inventado. Ha llegado al WhatsApp de una tienda de bicicletas y quieres ayuda para contestarlo.",
+  "material": "Hola, soy Javier Morales Prieto. Dejé mi bici a reparar el lunes (resguardo 2318) y tenía que recogerla mañana, pero me han ingresado en el hospital por una apendicitis y no podré ir hasta la semana que viene. ¿Me la podéis guardar? Mi móvil es el 698 765 432.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "quitar",
+    "pregunta": "Marca lo que hay que quitar antes de pegarlo en Claude",
+    "opciones": [
+     "El nombre y los apellidos",
+     "El número de resguardo",
+     "El teléfono",
+     "Que está en el hospital por una apendicitis",
+     "Que quiere recogerla la semana que viene"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "limpio",
+    "pregunta": "Escribe la versión que sí pegarías",
+    "ayuda": "Lo justo para que Claude entienda qué hay que contestar."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "quien",
+    "pregunta": "La tienda cobra 2 € al día por guardar bicis más de una semana. ¿Quién decide si a este cliente se le cobra?",
+    "opciones": [
+     "Claude, si se lo pido",
+     "La persona de la tienda, que conoce el caso"
+    ],
+    "correcta": 1,
+    "porque": "Hacer una excepción es una decisión de la tienda. Claude solo ayuda a escribir la respuesta una vez decidido."
+   }
+  ],
+  "solucion": "**Fuera:** nombre, número de resguardo y teléfono. **La apendicitis también:** es un dato de salud, y para contestar basta con «por un imprevisto». Lo que queda es lo que pide: recoger la bici la semana que viene en vez de mañana.\n\n**Una versión limpia:** «Un cliente no puede recoger mañana su bici reparada por un imprevisto y pide que se la guardemos hasta la semana que viene. Se la guardamos sin coste. Escribe una respuesta corta y amable para WhatsApp, de tú.»\n\n**Decide la tienda.** Claude no conoce al cliente ni vuestras normas. Escribe; no decide."
+ }
+]

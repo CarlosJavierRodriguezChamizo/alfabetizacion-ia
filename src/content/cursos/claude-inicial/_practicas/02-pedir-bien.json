@@ -1,0 +1,72 @@
+[
+ {
+  "id": "completa",
+  "titulo": "De una petición corta a una completa",
+  "minutos": 9,
+  "intro": "Te piden esto: «Escribe un aviso para los clientes». Es una petición corta, y la respuesta saldrá genérica. Vamos a completarla con algo de tu trabajo.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "peticion",
+    "pregunta": "Monta la petición por partes",
+    "ayuda": "Escribe cada parte. Al final, cópiala entera y pruébala en Claude.",
+    "partes": [
+     {
+      "id": "contexto",
+      "titulo": "Contexto",
+      "ayuda": "Quién eres y para quién es.",
+      "ejemplo": "Trabajo en una panadería de barrio. Es para los clientes de siempre."
+     },
+     {
+      "id": "tarea",
+      "titulo": "Tarea",
+      "ayuda": "Un verbo claro.",
+      "ejemplo": "Escribe un aviso para poner en el mostrador."
+     },
+     {
+      "id": "material",
+      "titulo": "Material",
+      "ayuda": "Los datos que solo sabes tú.",
+      "ejemplo": "En Navidad se encargan los roscones hasta el 3 de enero. El día 6 abrimos de 7 a 14."
+     },
+     {
+      "id": "formato",
+      "titulo": "Formato",
+      "ayuda": "Cuánto ocupa, el tono y lo que no quieres.",
+      "ejemplo": "Cuatro líneas, cercano. Sin emojis ni exclamaciones."
+     }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "resultado",
+    "pregunta": "Pégala en Claude. ¿Cómo ha salido?",
+    "opciones": [
+     "A la primera",
+     "Con una o dos correcciones",
+     "No me ha servido",
+     "No he podido probarla"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "editar",
+    "pregunta": "Te das cuenta de que olvidaste decir que el día 6 abrís solo por la mañana. ¿Qué es lo más limpio?",
+    "opciones": [
+     "Escribir en el chat: «se me olvidó, el 6 abrimos solo por la mañana»",
+     "Editar mi petición con el lápiz y añadirlo",
+     "Empezar un chat nuevo y escribirlo todo otra vez"
+    ],
+    "correcta": 1,
+    "porque": "Las tres funcionan, pero editar es lo más limpio: la petición queda completa y Claude contesta de nuevo sin arrastrar la respuesta que tenía el fallo."
+   },
+   {
+    "tipo": "texto",
+    "id": "correccion",
+    "pregunta": "Escribe una corrección que le pedirías en el mismo chat",
+    "ayuda": "Una frase corta: «más corto», «quita la segunda línea»…"
+   }
+  ],
+  "solucion": "**Una petición completa, para comparar.** «Trabajo en una panadería de barrio. Escribe un aviso para poner en el mostrador, para los clientes de siempre: en Navidad los roscones se encargan hasta el 3 de enero, y el día 6 abrimos de 7 a 14. Cuatro líneas, cercano, sin emojis ni exclamaciones.»\n\n- **Contexto:** «clientes de siempre» cambia el tono sin que tengas que explicarlo.\n- **Material:** las fechas solo las sabes tú. Si faltan, Claude dejará un hueco o pondrá unas cualquiera.\n- **Formato:** «sin emojis» es lo que casi todo el mundo olvida pedir.\n\n**Si faltaba un dato, edita la petición.** Pasa el ratón por tu mensaje y pulsa el lápiz.\n\n**La corrección:** cuanto más concreta, mejor. «Más corto» funciona; «no me gusta» no le dice qué cambiar."
+ }
+]

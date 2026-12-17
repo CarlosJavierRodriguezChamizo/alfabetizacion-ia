@@ -1,0 +1,47 @@
+[
+ {
+  "id": "portes",
+  "titulo": "Prueba una fórmula",
+  "minutos": 9,
+  "intro": "Una tienda en línea quiere una fórmula para los gastos de envío: 6 € si el pedido es de menos de 60 € y gratis si es de 60 € o más. Los importes están en la columna B. Imagina que el asistente le propone esta fórmula para la fila 2.",
+  "material": "=SI(B2>60;0;6)",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "veinticinco",
+    "pregunta": "Si B2 es 25, ¿qué sale?",
+    "opciones": [
+     "6 € de envío",
+     "0 €, envío gratis",
+     "25 €"
+    ],
+    "correcta": 0,
+    "porque": "25 no es mayor que 60, así que cobra el envío: 6 €."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "sesenta",
+    "pregunta": "Si B2 es justo 60, ¿qué sale?",
+    "opciones": [
+     "0, que es lo correcto",
+     "6, y debería ser 0",
+     "Da error"
+    ],
+    "correcta": 1,
+    "porque": "60 no es mayor que 60: la fórmula cobra 6 € de envío a un pedido que debía ir gratis. Hacía falta «mayor o igual»: B2>=60."
+   },
+   {
+    "tipo": "texto",
+    "id": "arreglo",
+    "pregunta": "Escribe la fórmula corregida"
+   },
+   {
+    "tipo": "texto",
+    "id": "aviso",
+    "pregunta": "¿Qué le dirías a Claude para que no vuelva a pasar?",
+    "ayuda": "Una frase que añadirías a la petición."
+   }
+  ],
+  "solucion": "**El fallo está en el límite.** Con 60 justos, «mayor que» deja fuera el caso y cobra el envío a quien no debía pagarlo. Con casos de 25 y 90 no lo habrías visto.\n\n**La fórmula buena:** `=SI(B2>=60;0;6)`\n\n**En la petición:** decir «60 o más» y pedir «pruébala con 59,99, 60 y 60,01 y dime qué sale». Aun así, pruébala tú en la hoja: es un minuto."
+ }
+]

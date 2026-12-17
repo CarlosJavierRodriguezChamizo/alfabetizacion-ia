@@ -1,0 +1,41 @@
+[
+ {
+  "id": "cliente-molesto",
+  "titulo": "Contesta a un cliente molesto",
+  "minutos": 9,
+  "intro": "Este correo es inventado. Lo ha recibido una empresa de reformas. Vas a preparar la petición para contestarlo y a revisar una respuesta.",
+  "material": "Buenos días. La reforma del baño tenía que estar terminada hace dos semanas. Nadie me ha avisado del retraso y llevo todo este tiempo duchándome en casa de mi hermana. Si no está acabada esta semana, no pienso pagar el último plazo.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "decide",
+    "pregunta": "Antes de pedir la respuesta, ¿qué tienes que decidir tú?",
+    "opciones": [
+     "Cuándo se termina de verdad",
+     "Qué pasa con el último plazo",
+     "Si se ofrece algo por el retraso",
+     "Qué palabras usar para disculparse"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "peticion",
+    "pregunta": "Escribe la petición que pegarías en Claude junto al correo",
+    "ayuda": "Supón que la obra se termina el viernes que viene y que no hay descuento."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "revisar",
+    "pregunta": "Imagina que la respuesta que te devuelve dice: «Como compensación, le descontaremos un 10 % del último plazo». ¿Qué haces?",
+    "opciones": [
+     "La envío: queda bien",
+     "Quito el descuento: yo no lo he decidido",
+     "Le pregunto a Claude si es buena idea"
+    ],
+    "correcta": 1,
+    "porque": "Es una promesa que nadie ha aprobado. Si la envías, la empresa queda obligada. Quítala, o pregunta a quien decide."
+   }
+  ],
+  "solucion": "**Lo que decides tú son las tres primeras:** la fecha real, el último plazo y si hay compensación. Las palabras para disculparse son justo lo que puede hacer Claude.\n\n**Una petición que funciona:** «Contesta a este cliente de una empresa de reformas, molesto porque la obra de su baño se ha retrasado y nadie le avisó. Terminamos el viernes que viene. Pedimos disculpas por no haberle avisado. No hay descuento, y el último plazo se paga al terminar. Seis líneas, de usted y sin frases hechas.» Y debajo, el correo **sin su nombre**.\n\n**El descuento:** es el error más típico. Claude añade lo que suele quedar bien. Todo lo que comprometa a la empresa lo tiene que haber decidido una persona."
+ }
+]

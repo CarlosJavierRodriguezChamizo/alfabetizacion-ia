@@ -1,0 +1,53 @@
+[
+ {
+  "id": "preparar",
+  "titulo": "Deja Claude listo para trabajar",
+  "minutos": 9,
+  "intro": "Abre claude.ai en otra pestaña. Si tu empresa ya tiene otro asistente aprobado, haz la práctica con ese.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "cuenta",
+    "pregunta": "¿Con qué cuenta vas a usarlo en el trabajo?",
+    "opciones": [
+     "Con la que me da la empresa",
+     "Con una cuenta mía, creada para el trabajo",
+     "Con mi cuenta personal de siempre"
+    ],
+    "correcta": 0,
+    "porque": "Si la empresa te da una cuenta, es la buena: sus ajustes los controla la empresa y lo tuyo no se mezcla con lo del trabajo. Si no hay, crea una solo para el trabajo."
+   },
+   {
+    "tipo": "casillas",
+    "id": "ajustes",
+    "pregunta": "Marca lo que ya has hecho",
+    "ayuda": "Los ajustes se abren pulsando en tu nombre, abajo a la izquierda.",
+    "opciones": [
+     "He desactivado «Ayuda a mejorar nuestros modelos de IA»",
+     "Sé abrir un chat de incógnito",
+     "Sé empezar un chat nuevo",
+     "Sé dónde está el + para adjuntar"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "incognito",
+    "pregunta": "En un chat de incógnito y con la ayuda a mejorar los modelos desactivada, ¿puedes pegar la nómina de un compañero?",
+    "opciones": [
+     "Sí, porque no se guarda",
+     "Sí, si luego borro el chat",
+     "No: los ajustes reducen el riesgo, pero los datos personales no se escriben"
+    ],
+    "correcta": 2,
+    "porque": "Los ajustes ayudan, pero la nómina sigue saliendo de la empresa hacia un servicio externo. Los datos personales de otra persona no se pegan, con ningún ajuste."
+   },
+   {
+    "tipo": "texto",
+    "id": "prueba",
+    "pregunta": "Escribe tu primera petición: algo sencillo de tu trabajo de esta semana",
+    "ayuda": "Sin nombres ni datos de nadie. Por ejemplo: «Dame tres ideas para el asunto de un correo que avisa de que cerramos en agosto»."
+   }
+  ],
+  "solucion": "**La cuenta buena es la de la empresa.** Si no hay, una cuenta solo para el trabajo, nunca la personal en la que ya tienes otras cosas.\n\n**Los cuatro ajustes**, por orden de importancia:\n\n1. **«Ayuda a mejorar nuestros modelos de IA», desactivado.** En Ajustes → Privacidad.\n2. **Chat de incógnito** (el fantasma, arriba a la derecha) para lo puntual que no quieres guardar.\n3. **Un chat nuevo para cada tema**, para que no mezcle cosas.\n4. **El + para adjuntar**, que usarás en el módulo de documentos.\n\n**Con la nómina, no.** Ni con todos los ajustes: es un dato personal de otra persona y no le corresponde a nadie sacarlo de la empresa.\n\n**Tu primera petición:** si era corta y sin datos de nadie, perfecta. En el próximo módulo verás cómo convertirla en una que dé una respuesta casi lista para usar."
+ }
+]

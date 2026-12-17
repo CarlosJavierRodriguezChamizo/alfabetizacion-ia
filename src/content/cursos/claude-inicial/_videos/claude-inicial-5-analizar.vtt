@@ -1,0 +1,72 @@
+WEBVTT
+
+NOTE segundos 93.1
+
+00:00:00.000 --> 00:00:04.680
+También puedes adjuntar una hoja pequeña y preguntar qué ha pasado.
+
+00:00:04.680 --> 00:00:07.643
+Sirve muy bien para saber dónde mirar.
+
+00:00:07.643 --> 00:00:10.158
+Y las cifras, siempre se comprueban.
+
+00:00:11.128 --> 00:00:15.187
+Una tienda de bicicletas adjunta sus ventas de enero a junio,
+
+00:00:15.187 --> 00:00:18.667
+por línea de negocio, en un archivo CSV.
+
+00:00:18.667 --> 00:00:21.505
+Son inventadas, y no identifican a nadie.
+
+00:00:22.341 --> 00:00:26.967
+Pregunta qué mes fue el mejor, qué línea crece y cuál baja.
+
+00:00:26.967 --> 00:00:30.871
+Y pide una cosa importante: de qué filas sale cada cifra.
+
+00:00:31.762 --> 00:00:33.942
+Esta es la respuesta real.
+
+00:00:33.942 --> 00:00:37.557
+El mejor mes, mayo, con la suma de su fila a la vista.
+
+00:00:38.643 --> 00:00:42.943
+Como te enseña de dónde sale cada número, comprobarlo es fácil.
+
+00:00:42.943 --> 00:00:47.515
+Sumamos la fila de mayo en la hoja: diecinueve mil quinientos diez.
+
+00:00:47.515 --> 00:00:48.440
+Cuadra.
+
+00:00:49.477 --> 00:00:54.662
+Y te dice algo que quizá no habías visto: las bicis de montaña bajan desde abril.
+
+00:00:55.635 --> 00:00:59.729
+Esto es lo más útil del análisis: te dice dónde mirar.
+
+00:00:59.729 --> 00:01:03.522
+La decisión, qué hacer con las bicis de montaña, es tuya.
+
+00:01:04.471 --> 00:01:08.848
+Las dos o tres cifras que vayas a usar, compruébalas en la hoja.
+
+00:01:08.848 --> 00:01:11.489
+Y para cuentas que vas a repetir cada mes,
+
+00:01:11.489 --> 00:01:14.691
+pídele la fórmula y que la cuenta la haga tu hoja.
+
+00:01:15.545 --> 00:01:20.377
+Una cosa más: una tabla de ventas por producto no identifica a nadie.
+
+00:01:20.377 --> 00:01:23.775
+Una de clientes con nombres o teléfonos, sí.
+
+00:01:23.775 --> 00:01:26.390
+Antes de adjuntar, quita esas columnas.
+
+00:01:27.184 --> 00:01:31.415
+Ahora te toca: en la práctica pruebas una fórmula de gastos de envío.

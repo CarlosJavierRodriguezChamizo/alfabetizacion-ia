@@ -1,0 +1,49 @@
+---
+titulo: "Hojas de cálculo"
+duracion_min: 15
+objetivos:
+  - "Pedir una fórmula y entender lo que hace"
+  - "Probar una fórmula con casos que sabes resolver"
+  - "Pedir un análisis de unos datos y comprobar las cifras"
+fuentes:
+  - "https://support.claude.com"
+version: "2026.12"
+---
+
+Muchas personas se pelean con Excel o con Hojas de cálculo de Google por no recordar cómo se escribe una fórmula. Claude la escribe en un momento y te explica qué hace. Lo que no hace es probarla en tu hoja. Eso te toca a ti.
+
+## Pedir una fórmula
+
+Di qué programa usas, en qué columnas están los datos y qué quieres que salga.
+
+<Correccion no="Dame una fórmula para los portes." si="Uso Excel en español. En la columna B tengo el importe de cada pedido. Quiero en la columna C los gastos de envío: 6 euros si el pedido es de menos de 60 euros y gratis si es de 60 o más. Explícame la fórmula paso a paso." />
+
+Que diga **«Excel en español»** importa: en español las fórmulas se escriben con punto y coma y con nombres como SI o SUMA. Si no lo dices, puede que te la dé en inglés.
+
+## Probar antes de fiarse
+
+Copia la fórmula en una fila y pruébala con **casos que sepas resolver de cabeza**:
+
+- Uno claramente por debajo: 25 euros → 6 euros de envío.
+- Uno claramente por encima: 90 euros → envío gratis.
+- **Uno justo en el límite:** 60 euros → envío gratis.
+
+El caso del límite es donde más fallan las fórmulas: un «mayor que» donde hacía falta un «mayor o igual que». Si los tres salen bien, arrástrala al resto.
+
+## Analizar unos datos
+
+También puedes adjuntar una hoja pequeña —en Excel o en CSV— o pegar una tabla, y preguntar: qué producto baja, qué mes fue el mejor o qué diferencia hay entre dos tiendas. Claude lee el archivo, hace las sumas y te las explica. Aun así, **comprueba las cifras**: puede leer mal una columna o redondear por su cuenta.
+
+- Pide que te diga **de qué filas sale** cada cifra.
+- Comprueba con la hoja las dos o tres cifras que vas a usar.
+- Para cuentas que vas a repetir, pídele **la fórmula** y deja que la haga tu hoja.
+
+## Datos que no se pegan
+
+Una tabla de ventas por producto no identifica a nadie. Una de clientes con nombres, teléfonos o importes por persona, sí. **Antes de adjuntar o pegar, quita las columnas con datos personales** o cámbialas por «Cliente 1», «Cliente 2».
+
+## Resumen
+
+- Di el programa, el idioma, las columnas y lo que quieres que salga.
+- Prueba la fórmula con tres casos, uno justo en el límite.
+- Usa el análisis para saber dónde mirar, y comprueba las cifras que vas a usar.
