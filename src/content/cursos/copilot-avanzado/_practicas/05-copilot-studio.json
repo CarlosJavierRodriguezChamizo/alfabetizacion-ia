@@ -1,0 +1,67 @@
+[
+ {
+  "id": "decidir",
+  "titulo": "¿Agente de Copilot o de Copilot Studio?",
+  "minutos": 10,
+  "intro": "Vas a decidir para cuatro casos con qué herramienta se haría el agente, a pensar qué podría salir mal y a preparar la petición para quien administra.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "caso1",
+    "pregunta": "El equipo de almacén quiere preguntar dudas sobre el manual de carretillas.",
+    "opciones": [
+     "Agente creado en Copilot",
+     "Copilot Studio"
+    ],
+    "correcta": 0,
+    "porque": "Solo contesta con un documento. El agente de Copilot basta y no gasta créditos aparte."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "caso2",
+    "pregunta": "Los comerciales quieren preguntar en Teams por el estado de un pedido, que está en el programa de gestión.",
+    "opciones": [
+     "Agente creado en Copilot",
+     "Copilot Studio"
+    ],
+    "correcta": 1,
+    "porque": "Tiene que consultar otro programa: hace falta un conector, y eso es Copilot Studio."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "caso3",
+    "pregunta": "Quieres un asistente en la web que conteste a los clientes sobre horarios y plazos de entrega.",
+    "opciones": [
+     "Agente creado en Copilot",
+     "Copilot Studio"
+    ],
+    "correcta": 1,
+    "porque": "Atiende a gente de fuera en la web: Copilot Studio. Y los clientes tienen que saber que hablan con una IA."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "caso4",
+    "pregunta": "Recursos humanos quiere que los empleados pregunten por la política de teletrabajo, que está en un PDF.",
+    "opciones": [
+     "Agente creado en Copilot",
+     "Copilot Studio"
+    ],
+    "correcta": 0,
+    "porque": "Solo contesta con un documento que ya existe. El agente de Copilot basta. Cuida que el conocimiento sea solo ese PDF, no la carpeta entera de recursos humanos."
+   },
+   {
+    "tipo": "texto",
+    "id": "propuesta",
+    "pregunta": "Escribe en tres líneas la propuesta de agente que harías en tu empresa para quien administra",
+    "ayuda": "Qué haría, quién lo usaría y cuántas veces al día, aproximadamente. Sin datos de nadie."
+   },
+   {
+    "tipo": "texto",
+    "id": "riesgos",
+    "pregunta": "Para tu propuesta, escribe dos cosas que podrían salir mal y cómo lo evitarías",
+    "ayuda": "Piensa en datos que no debería ver, respuestas inventadas o acciones que no debería hacer solo."
+   }
+  ],
+  "solucion": "**Manual de carretillas:** agente de Copilot. Solo contesta con documentos.\n\n**Estado de pedidos:** Copilot Studio, porque necesita un conector con el programa de gestión.\n\n**Asistente para clientes en la web:** Copilot Studio, con aviso de que es una IA y alguien que revise las respuestas.\n\n**Una buena propuesta** se entiende en tres líneas: «Agente en Teams para que los comerciales consulten el estado de un pedido. Lo usarían 6 personas, unas 20 consultas al día en total. Solo lectura: no cambia nada en el programa.» Con eso, quien administra puede estimar el coste y decidir.\n\n**La política de teletrabajo:** agente de Copilot, con solo ese PDF como conocimiento.\n\n**Qué podría salir mal**, por ejemplo: «Que conteste con un pedido de otro cliente: que pida el número de pedido y solo enseñe el estado. Que se invente un plazo: que diga que no lo sabe si el programa no lo da.» Si no se te ocurre ningún riesgo, pide a otra persona que lo intente romper."
+ }
+]

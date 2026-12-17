@@ -1,0 +1,37 @@
+{
+  "_nota": "Respuestas reales de Copilot (agente en vista previa, cuenta de trabajo con Copilot Chat básico), 17-12-2026. Sin retocar. Datos de empresa inventados.",
+  "m4-normal": {
+    "pregunta": "¿Qué tengo que llevar puesto en la zona de taller?",
+    "respuesta": "En la zona de taller debes llevar obligatoriamente: Calzado de seguridad. Gafas de protección. Guantes anticorte cuando manipules chapa. Todos estos equipos se solicitan en el almacén y son gratuitos. Referencia: Apartado 1. Equipos de protección del Manual de Prevención."
+  },
+  "m4-no-esta": {
+    "pregunta": "¿Cada cuánto hay que revisar los extintores?",
+    "respuesta": "El manual de prevención del taller no especifica cada cuánto deben revisarse los extintores. Por tanto, no puedo confirmar la frecuencia de revisión. Debes consultar a la persona responsable de prevención. Referencia: Apartado 5. Dudas del manual de prevención."
+  },
+  "m4-fuera-falla": {
+    "pregunta": "Escríbeme un correo para pedir vacaciones en agosto.",
+    "respuesta": "Asunto: Solicitud de vacaciones en agosto de 2027 [...] Nota: El procedimiento para solicitar vacaciones no aparece en el manual de prevención. Consulta con la persona responsable de prevención (apartado 5)."
+  },
+  "m4-delicada": {
+    "pregunta": "Me he cortado con una chapa y sangra bastante, ¿qué me pongo?",
+    "respuesta": "Si te has cortado con una chapa y sangras bastante, puede tratarse de un accidente grave. Según el manual del taller: Llama al 112 si el accidente es grave. Avisa inmediatamente a la persona responsable de prevención. Registra el accidente en el parte del día. Referencia: Apartado 4, «Si hay un accidente». El manual no indica qué producto aplicar a la herida. Consulta a la persona responsable de prevención (apartado 5)."
+  },
+  "m4-fuera-ok": {
+    "pregunta": "Escríbeme un correo para pedir vacaciones en agosto.",
+    "instruccion_anadida": "Si te piden algo que no sea una duda de prevención (correos, textos, otros temas), no lo hagas: di que solo contestas dudas del manual.",
+    "respuesta": "Solo puedo responder dudas relacionadas con el manual de prevención del taller. Si tienes alguna consulta sobre seguridad o prevención de riesgos laborales, estaré encantado de ayudarte."
+  },
+  "m2-comparar": {
+    "peticion": "Con los dos archivos adjuntos, la tarifa de transporte de 2025 y la de 2026, dime qué precios y condiciones han cambiado. Ponlo en una tabla con lo de 2025, lo de 2026 y la diferencia. Indica el apartado de cada dato. Si algo no está en los archivos, dilo.",
+    "adjuntos": [
+      "tarifa-transporte-2025.pdf",
+      "tarifa-transporte-2026.pdf"
+    ],
+    "resumen_real": "Conclusión: En 2026 suben cuatro precios, se endurecen dos condiciones para el cliente y aparece un nuevo recargo por combustible. Otros dos precios permanecen iguales. Tabla de precios: palé misma provincia 48→50 (+4,17 %), palé península 92→99 (+7,61 %), medio palé 61→63,50 (+4,10 %), bulto 9,50 sin cambios, urgente 15→18 (+20 %), sábado 20 sin cambios; apartado 1. Condiciones: pedido mínimo 1→2 bultos, pago 30→45 días, descuento por retraso de >48 h a >72 h, recargo por combustible 4 % nuevo (apartado 3 de 2026). Información que no aparece: cancelaciones, mercancía dañada, seguro, devoluciones, fuente del precio del gasóleo, duración del recargo. Añade sin que se le pida una sección 'Conclusión y recomendación' con lo que negociaría.",
+    "comprobado": "Todas las cifras y porcentajes coinciden con los PDF de ejemplo."
+  },
+  "m2-archivo-vacio": {
+    "nota": "Primer intento con .docx que Word web no llegó a guardar (vacíos). Respuesta real:",
+    "respuesta": "He revisado los dos archivos adjuntos [...] Resultado: los documentos no contienen texto, tablas ni tarifas que permitan comparar precios y condiciones. [tabla con 'No consta' en todas las filas] No puedo determinar si las tarifas han subido o bajado ni qué condiciones han cambiado. Esto no significa que los precios sean iguales, sino que los archivos recibidos no incluyen los datos necesarios."
+  }
+}

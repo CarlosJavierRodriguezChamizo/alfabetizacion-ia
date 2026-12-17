@@ -1,0 +1,69 @@
+WEBVTT
+
+NOTE segundos 83.3
+
+00:00:00.000 --> 00:00:04.984
+Antes de usar Copilot con los archivos de la empresa, hay que entender una regla.
+
+00:00:04.984 --> 00:00:08.771
+Copilot ve lo que tú ves. Ni más, ni menos.
+
+00:00:09.688 --> 00:00:12.260
+Copilot no tiene una llave maestra.
+
+00:00:12.260 --> 00:00:15.863
+Cuando le preguntas, solo busca en lo que tu usuario ya puede abrir.
+
+00:00:16.781 --> 00:00:20.354
+Si no tienes acceso a una carpeta, Copilot tampoco lo tiene.
+
+00:00:21.283 --> 00:00:23.746
+Entonces, ¿dónde está el riesgo?
+
+00:00:23.746 --> 00:00:26.122
+En lo que ya estaba mal compartido.
+
+00:00:26.122 --> 00:00:30.068
+Una hoja de nóminas abierta a toda la empresa pasaba desapercibida,
+
+00:00:30.068 --> 00:00:31.618
+porque nadie la buscaba.
+
+00:00:32.515 --> 00:00:34.500
+Ahora basta con preguntar.
+
+00:00:34.500 --> 00:00:38.661
+Si la hoja está mal compartida, Copilot la encuentra y la resume.
+
+00:00:39.612 --> 00:00:42.412
+Los datos se cuelan por cuatro sitios.
+
+00:00:42.412 --> 00:00:46.041
+Uno: los enlaces para cualquier persona con el vínculo.
+
+00:00:46.968 --> 00:00:51.246
+Dos: los enlaces para todas las personas de la organización.
+
+00:00:51.246 --> 00:00:55.915
+Para Copilot, quien recibió el enlace puede llegar al archivo.
+
+00:00:56.851 --> 00:01:00.706
+Tres: los sitios de SharePoint y los equipos de Teams públicos.
+
+00:01:00.706 --> 00:01:03.943
+Sus archivos quedan abiertos a toda la empresa.
+
+00:01:04.891 --> 00:01:07.724
+Y cuatro: las carpetas heredadas.
+
+00:01:07.724 --> 00:01:10.626
+Se compartió hace años la carpeta de un proyecto,
+
+00:01:10.626 --> 00:01:13.327
+y dentro se guardó después lo que no tocaba.
+
+00:01:14.267 --> 00:01:18.632
+Por eso, revisar los permisos es el primer paso, no el último.
+
+00:01:18.632 --> 00:01:21.549
+En el siguiente vídeo, cómo revisar los tuyos.

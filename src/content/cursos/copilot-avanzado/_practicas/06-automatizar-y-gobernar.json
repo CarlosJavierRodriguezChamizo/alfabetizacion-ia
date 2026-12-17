@@ -1,0 +1,47 @@
+[
+ {
+  "id": "programar",
+  "titulo": "Programa una petición y apúntala en la lista",
+  "minutos": 9,
+  "intro": "Piensa en algo que miras todas las semanas en tu correo, tus reuniones o tus archivos. Lo vas a convertir en una petición programada.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "programada",
+    "pregunta": "Escribe la petición programada",
+    "ayuda": "Pruébala primero a mano en Copilot. Si te sirve, prográmala.",
+    "partes": [
+     { "id": "cuando", "titulo": "Cuándo", "ayuda": "Día y hora.", "ejemplo": "Cada lunes a las 8:00" },
+     { "id": "que", "titulo": "Qué revisar", "ayuda": "Fuente y filtro concretos.", "ejemplo": "revisa los correos de la semana pasada de proveedores que hablen de retrasos o cambios de precio" },
+     { "id": "entrega", "titulo": "Qué entregar", "ayuda": "Formato corto.", "ejemplo": "y dame una lista con una línea por correo: proveedor, qué pasa y qué tengo que hacer." },
+     { "id": "limite", "titulo": "Qué no hace", "ayuda": "Nada de enviar.", "ejemplo": "No contestes ni reenvíes nada." }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "autonomo",
+    "pregunta": "Un agente lee las reclamaciones que llegan al buzón de atención. ¿Qué debería hacer?",
+    "opciones": [
+     "Contestar al cliente directamente para ganar tiempo",
+     "Clasificarlas y preparar un borrador que revisa una persona antes de enviarlo",
+     "Borrar las que considere repetidas"
+    ],
+    "correcta": 1,
+    "porque": "Lo que sale hacia un cliente lo revisa una persona. El agente prepara; la persona decide."
+   },
+   {
+    "tipo": "casillas",
+    "id": "lista",
+    "pregunta": "Para tu petición programada o tu agente del módulo 4, marca lo que ya podrías apuntar en la lista",
+    "opciones": [
+     "Nombre y qué hace",
+     "Quién lo usa",
+     "Qué datos toca",
+     "Quién es responsable",
+     "Cuándo se revisa"
+    ]
+   }
+  ],
+  "solucion": "**Una buena petición programada** dice cuándo, qué revisar, qué entregar y qué no hacer: «Cada lunes a las 8:00, revisa los correos de la semana pasada de proveedores que hablen de retrasos o cambios de precio y dame una lista con una línea por correo: proveedor, qué pasa y qué tengo que hacer. No contestes ni reenvíes nada.»\n\n**Con las reclamaciones**, el agente clasifica y prepara; una persona revisa y envía. Nunca borra.\n\n**La lista** necesita las cinco cosas: nombre y qué hace, quién lo usa, qué datos toca, responsable y fecha de revisión. Si te falta alguna, es lo primero que hay que aclarar antes de compartirlo con más gente."
+ }
+]

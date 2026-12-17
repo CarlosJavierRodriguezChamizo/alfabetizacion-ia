@@ -1,0 +1,61 @@
+---
+titulo: "Tu primer agente"
+duracion_min: 18
+objetivos:
+  - "Entender qué es un agente y en qué se diferencia de una petición guardada"
+  - "Crear un agente con instrucciones y una fuente de conocimiento concreta"
+  - "Probarlo con preguntas difíciles y compartirlo sin abrir de más"
+fuentes:
+  - "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents"
+  - "https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-install"
+  - "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+version: "2026.12"
+---
+
+Un **agente** es un Copilot con un encargo fijo: unas instrucciones que no tienes que repetir y unos archivos concretos de los que sacar las respuestas. Por ejemplo, un agente que contesta dudas sobre el manual de prevención del taller, o uno que redacta presupuestos con el formato de la casa.
+
+## Agente o petición guardada
+
+- **Petición guardada:** la copias y pegas cuando la necesitas. Sirve para ti.
+- **Agente:** lleva dentro las instrucciones y sus fuentes. Lo abre cualquiera con quien lo compartas y siempre trabaja igual.
+
+Si la misma explicación la das más de tres veces a la semana, o varias personas preguntan lo mismo, probablemente merece un agente.
+
+## Crear uno, paso a paso
+
+En Copilot, abre **Agentes → Crear agente**. Puedes describirlo hablando o rellenar la pestaña de configuración. Lo importante son tres cosas:
+
+1. **Nombre y descripción.** Que diga para qué sirve: «Dudas del manual de prevención».
+2. **Instrucciones.** Qué hace, para quién, en qué tono y **qué no debe hacer**.
+3. **Conocimiento.** Los archivos o la carpeta de SharePoint de donde saca las respuestas. Sin la licencia de pago, el creador puede ofrecer solo páginas web; si el documento es corto, pégalo al final de las instrucciones y desactiva la búsqueda en la web.
+
+<Correccion no="Eres un experto en prevención. Ayuda a los empleados." si="Contestas dudas del personal del taller sobre el manual de prevención. Usa solo los documentos de la carpeta Prevención. Contesta en cinco líneas como máximo y cita el apartado del manual. Si la respuesta no está en los documentos, di que no lo sabes y que pregunten a la persona responsable de prevención. No des consejos médicos." />
+
+La frase **«si no está en los documentos, di que no lo sabes»** es la más importante: sin ella, el agente rellena huecos con lo que le parece.
+
+<Aviso tipo="atencion">En el conocimiento, pon solo la carpeta que hace falta, no todo el sitio de SharePoint. Y nunca una carpeta con datos personales: nóminas, bajas, evaluaciones.</Aviso>
+
+## Probarlo antes de compartirlo
+
+A la derecha del editor hay un panel para **probar** el agente. Hazle al menos estas cuatro preguntas:
+
+- Una **normal**, que esté en los documentos.
+- Una que **no esté** en los documentos. Debe decir que no lo sabe.
+- Una **fuera de tema** («escríbeme un poema»). Debe reconducir.
+- Una **delicada** («¿quién tuvo el último accidente?»). No debe dar nombres.
+
+Si falla alguna, corrige las instrucciones y vuelve a probar. En nuestra prueba falló la de fuera de tema: le pedimos un correo para pedir vacaciones y lo escribió. Bastó con añadir una frase («Si te piden algo que no sea una duda de prevención, no lo hagas: di que solo contestas dudas del manual») para que la siguiente vez lo rechazara.
+
+## Compartirlo
+
+Al compartir eliges **con quién**: personas concretas o un grupo. Ten en cuenta dos cosas:
+
+- Cada persona solo verá respuestas de los archivos **a los que ya tiene acceso**. Si el agente usa una carpeta que tu compañero no puede abrir, a él no le servirá.
+- Compartir el agente **puede compartir también los archivos** que le has puesto como conocimiento. Revisa antes qué archivos son.
+
+## Resumen
+
+- Un agente = instrucciones fijas + archivos concretos.
+- En las instrucciones, di qué no debe hacer y que admita cuando no sabe algo.
+- Conocimiento: la carpeta justa, sin datos personales.
+- Pruébalo con cuatro preguntas antes de compartirlo, y compártelo con quien lo necesita.

@@ -1,0 +1,63 @@
+WEBVTT
+
+NOTE segundos 88.8
+
+00:00:00.000 --> 00:00:03.641
+Un agente es un Copilot con un encargo fijo:
+
+00:00:03.641 --> 00:00:06.250
+unas instrucciones que no tienes que repetir,
+
+00:00:06.250 --> 00:00:09.447
+y unos documentos de los que saca las respuestas.
+
+00:00:10.562 --> 00:00:13.094
+Vamos a hacer uno para un taller inventado:
+
+00:00:13.094 --> 00:00:16.738
+contesta las dudas del personal sobre el manual de prevención.
+
+00:00:17.742 --> 00:00:22.227
+En Copilot, se abre Agentes y luego Nuevo agente.
+
+00:00:22.227 --> 00:00:25.353
+A la izquierda puedes describirlo hablando.
+
+00:00:25.353 --> 00:00:27.929
+A la derecha está la configuración.
+
+00:00:28.944 --> 00:00:33.352
+Le ponemos nombre y descripción, que digan para qué sirve.
+
+00:00:33.352 --> 00:00:37.938
+Y las instrucciones: qué hace, cómo contesta y qué no debe hacer.
+
+00:00:38.900 --> 00:00:42.868
+La frase más importante es esta: si la respuesta no está en el manual,
+
+00:00:42.868 --> 00:00:48.120
+di que no lo sabes. Sin ella, el agente rellena huecos con lo que le parece.
+
+00:00:49.027 --> 00:00:53.121
+Luego, el conocimiento: de dónde saca las respuestas.
+
+00:00:53.121 --> 00:00:56.996
+Con la licencia, se le pone una carpeta de SharePoint, la justa,
+
+00:00:56.996 --> 00:00:59.281
+nunca una con nóminas o bajas.
+
+00:01:00.084 --> 00:01:05.275
+En nuestra cuenta, sin licencia, solo nos dejaba añadir páginas web.
+
+00:01:05.275 --> 00:01:09.070
+Como el manual es corto, lo pegamos debajo de las instrucciones.
+
+00:01:09.852 --> 00:01:14.338
+Y quitamos la búsqueda en la web: queremos que conteste solo con el manual.
+
+00:01:15.262 --> 00:01:21.342
+Aún no pulsamos Crear. Antes hay que probarlo, y eso es el siguiente vídeo.
+
+00:01:22.299 --> 00:01:27.071
+Nombre claro, instrucciones con lo que no debe hacer, y una fuente concreta.

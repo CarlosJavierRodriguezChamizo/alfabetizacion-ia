@@ -1,0 +1,62 @@
+---
+titulo: "Automatizar con control"
+duracion_min: 15
+objetivos:
+  - "Programar una petición para que Copilot la haga solo cada semana"
+  - "Saber qué cambia cuando un agente actúa sin que nadie le pregunte"
+  - "Llevar una lista de agentes y automatismos con su responsable"
+fuentes:
+  - "https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts"
+  - "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents"
+  - "https://learn.microsoft.com/es-es/microsoft-copilot-studio/fundamentals-what-is-copilot-studio"
+version: "2026.12"
+---
+
+Hasta ahora, Copilot trabajaba cuando tú le preguntabas. El último paso es que trabaje **solo**: cada lunes, cuando llega un correo o cuando se guarda un archivo. Ahorra mucho tiempo, y por eso mismo hay que saber qué está funcionando sin que nadie mire.
+
+## Indicaciones programadas
+
+Con la licencia de pago, en el chat de Copilot, junto a una petición que ya te ha funcionado, está la opción de **programarla**: eliges cada cuánto se repite (cada día, cada semana) y a qué hora. El resultado te llega como una conversación nueva en Copilot.
+
+Buenos candidatos:
+
+- «Cada lunes a las 8, resúmeme los correos de la semana pasada de proveedores que tengan algo pendiente.»
+- «Cada viernes, lista las reuniones de la semana que viene en las que me toca presentar algo.»
+
+<Correccion no="Cada día, revisa todo mi correo y dime lo importante." si="Cada día laborable a las 8:30, revisa los correos de ayer de clientes con la palabra «incidencia» o «reclamación» y dame una lista de una línea por correo. No contestes ninguno." />
+
+Cuanto más concreta sea, más útil será lo que te llegue. Y **no le pidas que conteste o envíe nada**: que te avise y decidas tú.
+
+## Agentes que actúan solos
+
+Con Copilot Studio se pueden hacer agentes que **se ponen en marcha solos** cuando pasa algo: llega un correo a un buzón, se añade una fila a una lista, se sube un archivo. Pueden clasificar, resumir o preparar una respuesta.
+
+Tres reglas para estos agentes:
+
+1. **Que prepare, no que envíe.** Lo que sale hacia un cliente o un proveedor lo revisa una persona.
+2. **Que deje rastro.** Todo lo que hace debe quedar apuntado (en una lista, en una carpeta) para poder revisarlo.
+3. **Que tenga un botón de parar.** Quien lo administra debe saber desactivarlo en un minuto.
+
+## La lista de agentes
+
+En pocos meses una empresa pasa de cero a diez agentes y cinco automatismos. Para no perder el control, basta con una **lista sencilla** (una hoja compartida) con una fila por cada uno:
+
+| Qué apuntar | Ejemplo |
+|---|---|
+| Nombre | Dudas del manual de prevención |
+| Qué hace | Contesta dudas con la carpeta Prevención |
+| Quién lo usa | Personal del taller (12 personas) |
+| Datos que toca | Solo el manual. Sin datos personales |
+| Responsable | La persona responsable de prevención |
+| Última revisión | Diciembre de 2026 |
+
+Quien administra Microsoft 365 también ve en el centro de administración **qué agentes hay y quién los ha compartido**. La lista no lo sustituye: sirve para que la dirección sepa, en una página, qué hace la IA en la empresa y quién responde de cada cosa.
+
+<Aviso>Revisad la lista cada tres meses. Un agente que nadie usa se apaga; uno que usa mucha gente se vuelve a probar con las cuatro preguntas del módulo 4.</Aviso>
+
+## Resumen
+
+- Programa las peticiones que repites cada semana. Que te avise, no que envíe.
+- Un agente que actúa solo prepara, deja rastro y se puede parar.
+- Una lista con cada agente, lo que hace, los datos que toca y su responsable.
+- Revisión cada tres meses.

@@ -1,0 +1,26 @@
+{
+  "01-quien-ve-que": [
+    { "archivo": "copilot-avanzado-1-regla", "titulo": "Copilot ve lo que tú ves" },
+    { "archivo": "copilot-avanzado-1-revisar", "titulo": "Revisar tus enlaces" }
+  ],
+  "02-archivos-de-la-empresa": [
+    { "archivo": "copilot-avanzado-2-comparar", "titulo": "Comparar dos tarifas" },
+    { "archivo": "copilot-avanzado-2-comprobar", "titulo": "Comprobar de dónde sale cada dato" }
+  ],
+  "03-investigar-a-fondo": [
+    { "archivo": "copilot-avanzado-3-cuando", "titulo": "Investigador y Analista" },
+    { "archivo": "copilot-avanzado-3-revisar", "titulo": "Revisar un informe largo" }
+  ],
+  "04-tu-primer-agente": [
+    { "archivo": "copilot-avanzado-4-crear", "titulo": "Crear un agente" },
+    { "archivo": "copilot-avanzado-4-probar", "titulo": "Probarlo con cuatro preguntas" }
+  ],
+  "05-copilot-studio": [
+    { "archivo": "copilot-avanzado-5-que", "titulo": "Qué añade Copilot Studio" },
+    { "archivo": "copilot-avanzado-5-cuando", "titulo": "Cuándo compensa y cómo se paga" }
+  ],
+  "06-automatizar-y-gobernar": [
+    { "archivo": "copilot-avanzado-6-programar", "titulo": "Que Copilot trabaje solo" },
+    { "archivo": "copilot-avanzado-6-lista", "titulo": "La lista de agentes" }
+  ]
+}

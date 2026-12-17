@@ -1,0 +1,53 @@
+[
+ {
+  "id": "permisos",
+  "titulo": "Revisa lo que compartes",
+  "minutos": 8,
+  "intro": "Abre OneDrive en otra pestaña con tu cuenta del trabajo. Vas a mirar lo que has compartido y a decidir qué sobra.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "regla",
+    "pregunta": "Tu compañero no tiene acceso a la carpeta de Dirección. ¿Puede Copilot enseñarle un archivo de esa carpeta?",
+    "opciones": [
+     "Sí, Copilot puede leer todo Microsoft 365",
+     "No: Copilot solo busca en lo que ese usuario ya puede abrir",
+     "Solo si se lo pide con mucho detalle"
+    ],
+    "correcta": 1,
+    "porque": "Copilot trabaja con los permisos de quien pregunta. Si tu compañero no puede abrir la carpeta, Copilot tampoco puede usarla para él."
+   },
+   {
+    "tipo": "casillas",
+    "id": "revisado",
+    "pregunta": "Marca lo que has hecho",
+    "ayuda": "En OneDrive: Compartido → Compartido por mí.",
+    "opciones": [
+     "He mirado la lista de lo que he compartido",
+     "He quitado al menos un enlace que ya no hacía falta",
+     "He cambiado un enlace abierto por personas concretas",
+     "No había nada que quitar"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "encontrado",
+    "pregunta": "Preguntas a Copilot por las tarifas de un proveedor y en la respuesta aparece una hoja con los sueldos del equipo. ¿Qué haces?",
+    "opciones": [
+     "Nada, si Copilot me la enseña es que puedo verla",
+     "No la uso, no la reenvío y aviso a quien lleva Microsoft 365 para que revise ese permiso",
+     "La borro para que no la vea nadie más"
+    ],
+    "correcta": 1,
+    "porque": "Que Copilot la encuentre solo significa que el permiso está mal puesto. Lo correcto es avisar para que lo arregle quien administra. Borrarla no es cosa tuya y puede que sea el único original."
+   },
+   {
+    "tipo": "texto",
+    "id": "sobra",
+    "pregunta": "Escribe un tipo de archivo de tu trabajo que debería estar compartido solo con personas concretas",
+    "ayuda": "Sin nombres. Por ejemplo: «las hojas de horas del taller» o «los presupuestos antes de enviarlos»."
+   }
+  ],
+  "solucion": "**Copilot no salta permisos.** Busca solo en lo que puede abrir quien pregunta. Por eso el riesgo está en lo que ya estaba mal compartido.\n\n**Revisar lo tuyo** es rápido: Compartido por mí, y fuera los enlaces que ya no hacen falta. Un archivo delicado se comparte con personas concretas, no con un enlace abierto.\n\n**Si Copilot te enseña algo que no te toca**, no lo uses ni lo reenvíes, y avisa a quien administra Microsoft 365. No lo borres: arreglar el permiso es cosa suya.\n\n**Tu ejemplo:** cualquier archivo con datos de personas, dinero o clientes es candidato a compartirse solo con quien lo necesita."
+ }
+]

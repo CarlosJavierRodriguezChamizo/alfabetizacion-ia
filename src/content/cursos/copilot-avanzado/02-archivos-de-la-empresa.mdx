@@ -1,0 +1,53 @@
+---
+titulo: "Trabajar con los archivos de la empresa"
+duracion_min: 15
+objetivos:
+  - "Darle a Copilot varios archivos concretos y preguntar a todos a la vez"
+  - "Comprobar las fuentes que cita antes de usar la respuesta"
+  - "Saber qué añade la licencia de pago: búsqueda en todo tu trabajo y cuadernos"
+fuentes:
+  - "https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-with-and-without-a-microsoft-365-copilot-license"
+  - "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  - "https://learn.microsoft.com/es-es/copilot/microsoft-365/microsoft-365-copilot-privacy"
+version: "2026.12"
+---
+
+En los niveles anteriores le preguntabas a Copilot por un documento. Aquí vas a **preguntar a varios a la vez**: compararlos, cruzar datos y saber de cuál sale cada cosa.
+
+## Dos formas de darle los archivos
+
+- **Con Copilot Chat** (el que viene con la cuenta de trabajo): pulsa el **+** de la caja de texto y elige **«Adjuntar archivos en la nube»** para traer archivos de tu OneDrive o de SharePoint, o **«Cargar imágenes y archivos»** para subirlos desde el ordenador. Copilot solo lee lo que adjuntas.
+- **Con la licencia de pago** (Microsoft 365 Copilot): además, Copilot **busca solo** en tu correo, tus reuniones y todos tus archivos. Escribiendo **«/»** en la caja eliges un archivo, una persona o una reunión concretos.
+
+En los dos casos, lo que funciona es lo mismo: **decirle exactamente de qué archivos hablas.**
+
+<Correccion no="¿Qué condiciones tenemos con el proveedor de embalaje?" si="Con los dos archivos adjuntos, el contrato de embalaje de 2026 y la tarifa de enero, dime el plazo de pago, el pedido mínimo y qué pasa si nos retrasamos. Cita el documento y el apartado de cada dato." />
+
+Puedes darle **varios archivos** en la misma petición y pedirle que los compare: «Compara la tarifa de 2025 con la de 2026 y dime qué ha subido más de un 5 %.»
+
+## Comprobar las fuentes
+
+En la respuesta aparecen **referencias**: marcas que llevan al archivo (o, con licencia, al correo o la reunión) de donde sale el dato. Si no las pone, pídele que cite el archivo y el apartado.
+
+- **Abre al menos una** antes de usar un dato importante: un importe, una fecha, un plazo.
+- Si un dato **no tiene referencia**, trátalo como una suposición y pídele de dónde sale.
+- Si la referencia es un **documento antiguo** o un borrador, dile cuál es el bueno: «Usa solo la versión firmada.»
+
+Y termina la petición siempre igual: **«Si algo no está en los archivos, dilo.»** En nuestra prueba, el primer intento falló porque los documentos se habían guardado vacíos, y Copilot no se inventó ninguna tarifa: dijo que no contenían datos. Cuando los archivos estaban bien, separó en un apartado lo que no venía en ellos (cancelaciones, seguro, mercancía dañada).
+
+Fíjate también en lo que **no le pediste**. En la misma prueba añadió por su cuenta una recomendación de qué negociar. Puede ser útil, pero es su opinión, no un dato de los archivos.
+
+<Aviso>Con la licencia de pago, Copilot puede mezclar la versión de 2024 con la de 2026 si las dos están en tu OneDrive. Adjuntar o citar el archivo exacto evita casi todos esos errores.</Aviso>
+
+## Cuadernos: un tema, sus archivos
+
+Si vuelves una y otra vez al mismo asunto (un cliente grande, una obra, una auditoría), y tienes la licencia de pago, crea un **cuaderno** (Notebook) en Copilot. Dentro guardas los archivos de referencia, tus notas y las conversaciones sobre ese tema, y Copilot los tiene en cuenta cada vez que le preguntas allí.
+
+Es lo mismo que «un tema, un chat», pero que dura semanas.
+
+## Resumen
+
+- Dale los archivos exactos: con el **+** en Copilot Chat, o con **«/»** si tienes licencia.
+- Pide que diga de dónde sale cada dato.
+- Abre al menos una referencia antes de usar un importe o una fecha.
+- Con licencia, para un asunto largo, un cuaderno con sus archivos.

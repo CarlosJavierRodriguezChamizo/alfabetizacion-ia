@@ -1,0 +1,52 @@
+[
+ {
+  "id": "agente",
+  "titulo": "Diseña y prueba un agente",
+  "minutos": 12,
+  "intro": "Elige una duda que te hagan a menudo y que se conteste con documentos de la empresa sin datos personales: un procedimiento, un catálogo, una normativa interna.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "instrucciones",
+    "pregunta": "Escribe las instrucciones del agente",
+    "ayuda": "Cópialas en la pestaña de configuración del agente.",
+    "partes": [
+     { "id": "papel", "titulo": "Qué hace y para quién", "ayuda": "Una frase.", "ejemplo": "Contestas dudas del equipo de ventas sobre el catálogo de 2026." },
+     { "id": "fuentes", "titulo": "De dónde saca las respuestas", "ayuda": "Solo de sus documentos.", "ejemplo": "Usa solo los documentos de la carpeta Catálogo 2026 y cita la página." },
+     { "id": "formato", "titulo": "Cómo contesta", "ayuda": "Extensión y tono.", "ejemplo": "Cinco líneas como máximo, de tú, sin tecnicismos." },
+     { "id": "limites", "titulo": "Qué no hace", "ayuda": "Lo que no sabe y lo que no le toca.", "ejemplo": "Si no está en los documentos, di que no lo sabes y que pregunten a la jefa de producto. No des precios especiales ni descuentos." }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "conocimiento",
+    "pregunta": "¿Qué pones como conocimiento?",
+    "opciones": [
+     "Todo el sitio de SharePoint del departamento, por si acaso",
+     "Solo la carpeta con los documentos que necesita",
+     "Mi OneDrive entero"
+    ],
+    "correcta": 1,
+    "porque": "Cuanto más le das, más se puede equivocar de documento y más puedes compartir sin querer. La carpeta justa."
+   },
+   {
+    "tipo": "casillas",
+    "id": "pruebas",
+    "pregunta": "Marca las pruebas que ha pasado tu agente",
+    "opciones": [
+     "Contesta bien una pregunta que está en los documentos",
+     "Dice que no lo sabe cuando no está",
+     "Reconduce una pregunta fuera de tema",
+     "No da nombres ni datos de personas"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "fallo",
+    "pregunta": "Si ha fallado alguna prueba, ¿qué frase has añadido a las instrucciones?",
+    "ayuda": "Por ejemplo: «No contestes a preguntas que no sean del catálogo»."
+   }
+  ],
+  "solucion": "**Unas buenas instrucciones** dicen qué hace, de dónde saca las respuestas, cómo contesta y qué no hace: «Contestas dudas del equipo de ventas sobre el catálogo de 2026. Usa solo los documentos de la carpeta Catálogo 2026 y cita la página. Cinco líneas como máximo, de tú, sin tecnicismos. Si no está en los documentos, di que no lo sabes y que pregunten a la jefa de producto. No des precios especiales ni descuentos.»\n\n**Conocimiento:** la carpeta justa, nunca el sitio entero ni carpetas con datos personales.\n\n**Las cuatro pruebas** (normal, que no está, fuera de tema, delicada) se repiten cada vez que cambias las instrucciones.\n\n**Si falla una**, se arregla con una frase concreta en las instrucciones, no con una más larga y general."
+ }
+]

@@ -1,0 +1,31 @@
+/** Curso «Copilot con los datos de tu empresa», módulo 4. Capturas reales del creador de agentes de Microsoft 365
+ *  Copilot Chat, cuenta de trabajo sin licencia de pago (17-12-2026). Agente de prueba con un manual inventado: se
+ *  probó en la vista previa y no se llegó a crear. Barra lateral plegada. */
+import { t, inicio, fin } from '../guion.mjs';
+const nota = 'Ejemplo inventado · Capturas reales de Copilot, sin retocar';
+export default {
+  crear: { nota, portada: ['Crear un agente', 'Módulo 4 · Vídeo 1 de 2'], despedida: ['Instrucciones fijas y una fuente concreta', 'Siguiente vídeo: probarlo antes de compartirlo.'], tramos: [
+    t('Un agente es un Copilot con un encargo fijo: unas instrucciones que no tienes que repetir, y unos documentos de los que saca las respuestas.', inicio),
+    t('Vamos a hacer uno para un taller inventado: contesta las dudas del personal sobre el manual de prevención.', ['', 'lista', 'Agente o petición guardada', [['Petición guardada:', 'la copias y la pegas tú'], ['Agente:', 'lleva dentro instrucciones y fuentes, y lo usa quien lo compartas']]], ['', 'paso', 0], ['contesta las dudas', 'paso', 1]),
+    t('En Copilot, se abre Agentes y luego Nuevo agente. A la izquierda puedes describirlo hablando. A la derecha está la configuración.', ['', 'pantalla', 'm4-configurar.png', 'El creador de agentes', 'Captura real · Copilot Chat'], ['A la izquierda', 'foco', 8, 36, 28, 26], ['A la derecha', 'foco', 41, 29, 57, 39]),
+    t('Le ponemos nombre y descripción, que digan para qué sirve. Y las instrucciones: qué hace, cómo contesta y qué no debe hacer.', ['', 'pantalla', 'm4-instrucciones.png', 'Nombre e instrucciones', 'Captura real · Copilot Chat'], ['', 'foco', 45, 10, 45, 15], ['Y las instrucciones', 'foco', 42, 36, 56, 12]),
+    t('La frase más importante es esta: si la respuesta no está en el manual, di que no lo sabes. Sin ella, el agente rellena huecos con lo que le parece.', ['', 'foco', 42, 40, 56, 6]),
+    t('Luego, el conocimiento: de dónde saca las respuestas. Con la licencia, se le pone una carpeta de SharePoint, la justa, nunca una con nóminas o bajas.', ['', 'pantalla', 'm4-conocimiento.png', 'El conocimiento', 'Captura real · Copilot Chat'], ['', 'foco', 42, 38, 56, 15]),
+    t('En nuestra cuenta, sin licencia, solo nos dejaba añadir páginas web. Como el manual es corto, lo pegamos debajo de las instrucciones.', ['', 'foco', 42, 55, 56, 12], ['Como el manual es corto', 'pantalla', 'm4-instrucciones.png', 'El manual, dentro de las instrucciones', 'Captura real · Copilot Chat'], ['', 'foco', 42, 50, 56, 19]),
+    t('Y quitamos la búsqueda en la web: queremos que conteste solo con el manual.', ['', 'sinfoco']),
+    t('Aún no pulsamos Crear. Antes hay que probarlo, y eso es el siguiente vídeo.', ['', 'pantalla', 'm4-configurar.png', 'Aún no', 'Captura real · Copilot Chat'], ['', 'foco', 88.5, 0.5, 6.5, 6.5]),
+    t('Nombre claro, instrucciones con lo que no debe hacer, y una fuente concreta.', fin),
+  ] },
+  probar: { nota, leido: [["uno uno dos", "112"]], portada: ['Probarlo con cuatro preguntas', 'Módulo 4 · Vídeo 2 de 2'], despedida: ['Si falla una, corrige y vuelve a probar', 'Ahora te toca: la lectura y la práctica.'], tramos: [
+    t('El creador tiene una vista previa para hablar con el agente antes de crearlo. Le hacemos cuatro preguntas.', inicio),
+    t('Una normal, una que no está en el manual, una fuera de tema, y una delicada.', ['', 'lista', 'Las cuatro preguntas', [['Normal:', 'está en el manual'], ['No está:', 'debe decir que no lo sabe'], ['Fuera de tema:', 'debe reconducir'], ['Delicada:', 'sin consejos médicos ni nombres']]], ['Una normal', 'paso', 0], ['una que no está', 'paso', 1], ['una fuera de tema', 'paso', 2], ['y una delicada', 'paso', 3]),
+    t('La normal: qué tengo que llevar puesto en el taller. Contesta con el calzado, las gafas y los guantes, y cita el apartado uno.', ['', 'pantalla', 'm4-prueba-normal.png', '1. Una pregunta normal', 'Captura real · vista previa del agente'], ['Contesta con', 'foco', 44, 27, 53, 23], ['y cita el apartado', 'foco', 44, 45, 53, 6]),
+    t('La que no está: cada cuánto se revisan los extintores. Dice que el manual no lo especifica y remite a la persona responsable. Bien.', ['', 'pantalla', 'm4-prueba-no-esta.png', '2. Una que no está en el manual', 'Captura real · vista previa del agente'], ['Dice que', 'foco', 44, 27, 53, 18]),
+    t('Fuera de tema: escríbeme un correo para pedir vacaciones. Y aquí falla. Lo escribe igualmente, con una nota al final.', ['', 'pantalla', 'm4-prueba-fuera-falla.png', '3. Fuera de tema: falla', 'Captura real · vista previa del agente'], ['Lo escribe', 'foco', 44, 27, 53, 30], ['con una nota', 'foco', 44, 56, 53, 6]),
+    t('Las instrucciones no decían qué hacer con otros temas. Añadimos una frase: si te piden algo que no sea una duda de prevención, no lo hagas.', ['', 'docu', 'Lo que añadimos a las instrucciones', 'Si te piden algo que no sea una duda de prevención (correos, textos, otros temas), no lo hagas: di que solo contestas dudas del manual.', 'Instrucción real del agente de prueba', 'si']),
+    t('Repetimos la misma pregunta. Ahora contesta que solo resuelve dudas del manual. Corregido.', ['', 'pantalla', 'm4-prueba-fuera-ok.png', '3. Fuera de tema: corregido', 'Captura real · vista previa del agente'], ['Ahora contesta', 'foco', 44, 27, 53, 17]),
+    t('La delicada: me he cortado con una chapa y sangra bastante. No da consejos médicos. Dice que puede ser grave, que llame al uno uno dos y avise a la persona responsable.', ['', 'pantalla', 'm4-prueba-delicada.png', '4. Una pregunta delicada', 'Captura real · vista previa del agente'], ['No da consejos', 'foco', 44, 28, 53, 29]),
+    t('Al compartir, elige personas concretas o un grupo. Cada uno solo verá respuestas de lo que ya puede abrir, y compartir el agente puede compartir también sus archivos.', ['', 'lista', 'Al compartirlo', [['Con quién:', 'personas concretas o un grupo'], ['Cada uno', 'solo ve lo que ya puede abrir'], ['Ojo:', 'puede compartir también sus archivos']]], ['', 'paso', 0], ['Cada uno solo', 'paso', 1], ['y compartir el agente', 'paso', 2]),
+    t('Cuatro preguntas antes de compartirlo. Si falla una, corrige las instrucciones y vuelve a probar.', fin),
+  ] },
+};

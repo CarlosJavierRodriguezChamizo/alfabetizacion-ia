@@ -1,0 +1,72 @@
+[
+ {
+  "id": "preguntar",
+  "titulo": "Pregunta a dos archivos y comprueba",
+  "minutos": 8,
+  "intro": "Elige dos archivos de tu trabajo que hablen de lo mismo: dos versiones de una tarifa, un pedido y su albarán, un procedimiento viejo y el nuevo. Que no tengan datos personales.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "darle",
+    "pregunta": "Tu empresa tiene Copilot Chat sin licencia de pago. Quieres comparar dos tarifas que están en tu OneDrive. ¿Qué haces?",
+    "opciones": [
+     "Le pregunto por las tarifas y que las busque él",
+     "Con el +, «Adjuntar archivos en la nube», elijo las dos tarifas y pregunto",
+     "Copio los precios a mano en el chat"
+    ],
+    "correcta": 1,
+    "porque": "Sin licencia, Copilot no busca solo en tus archivos: lee lo que le adjuntas. Adjuntar desde la nube es más rápido y más fiable que copiar a mano."
+   },
+   {
+    "tipo": "peticion",
+    "id": "peticion",
+    "pregunta": "Monta la petición",
+    "ayuda": "Escribe cada parte. Luego, en Copilot, adjunta los dos archivos con el + (o cítalos con «/» si tienes licencia) y pega la petición.",
+    "partes": [
+     {
+      "id": "archivos",
+      "titulo": "Archivos",
+      "ayuda": "Qué dos archivos son.",
+      "ejemplo": "Con los dos archivos adjuntos, la tarifa de transporte de 2025 y la de 2026,"
+     },
+     {
+      "id": "tarea",
+      "titulo": "Tarea",
+      "ayuda": "Qué quieres saber.",
+      "ejemplo": "dime qué precios han cambiado y cuánto"
+     },
+     {
+      "id": "formato",
+      "titulo": "Formato",
+      "ayuda": "Cómo lo quieres ver.",
+      "ejemplo": "en una tabla con el precio antiguo, el nuevo y la diferencia"
+     },
+     {
+      "id": "fuentes",
+      "titulo": "Fuentes",
+      "ayuda": "Que diga de dónde sale cada dato.",
+      "ejemplo": "Indica la página de cada precio. Si un dato no está en los archivos, dilo."
+     }
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "comprobar",
+    "pregunta": "Con la respuesta delante, marca lo que has comprobado",
+    "opciones": [
+     "He abierto al menos una referencia",
+     "El dato que he mirado coincide con el archivo",
+     "Todos los datos tienen referencia",
+     "He encontrado algo que no cuadraba y se lo he dicho"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "cuaderno",
+    "pregunta": "¿Qué asunto de tu trabajo merecería un cuaderno propio?",
+    "ayuda": "Algo a lo que vuelves durante semanas. Por ejemplo: «la reforma de la nave» o «la renovación del contrato de limpieza»."
+   }
+  ],
+  "solucion": "**Sin licencia, adjunta los archivos** con el + («Adjuntar archivos en la nube»). Copilot Chat no los busca solo.\n\n**Una buena petición** dice qué archivos, qué quieres, cómo lo quieres ver y que cite de dónde sale cada dato: «Con los dos archivos adjuntos, la tarifa de transporte de 2025 y la de 2026, dime qué precios han cambiado y cuánto, en una tabla con el precio antiguo, el nuevo y la diferencia. Indica la página de cada precio. Si un dato no está en los archivos, dilo.»\n\n**Comprobar** es abrir al menos una referencia y ver que el dato coincide. Si algo no cuadra, díselo en el mismo chat: «El precio del palé no es ese, mira la página 3.»\n\n**Un cuaderno** (con licencia) compensa cuando el asunto dura semanas y siempre vuelves a los mismos archivos."
+ }
+]

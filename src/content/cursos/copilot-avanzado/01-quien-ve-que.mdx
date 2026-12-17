@@ -1,0 +1,57 @@
+---
+titulo: "Quién ve qué"
+duracion_min: 15
+objetivos:
+  - "Entender que Copilot ve exactamente lo que tú puedes ver, ni más ni menos"
+  - "Detectar archivos compartidos de más antes de que Copilot los encuentre"
+  - "Saber qué revisar antes de dar Copilot a todo el equipo"
+fuentes:
+  - "https://learn.microsoft.com/es-es/copilot/microsoft-365/microsoft-365-copilot-privacy"
+  - "https://support.microsoft.com/en-us/microsoft-365-copilot/how-copilot-chat-works-with-and-without-a-microsoft-365-copilot-license"
+  - "https://learn.microsoft.com/es-es/purview/sensitivity-labels"
+version: "2026.12"
+---
+
+Copilot Chat, el que viene con la cuenta de trabajo, ya puede leer los archivos de OneDrive y SharePoint que tú le adjuntas, y los agentes que crees pueden usar carpetas enteras. Con la licencia de pago, Microsoft 365 Copilot, va más allá: **busca por su cuenta en tu correo, tus chats de Teams y todos tus archivos**. Eso es lo que lo hace útil, y también lo que obliga a mirar los permisos antes de nada, tengas la licencia o no.
+
+## La regla: Copilot ve lo que tú ves
+
+Copilot no tiene una llave maestra. Cuando le preguntas algo, busca **solo en lo que tu usuario ya puede abrir**. Si no tienes acceso a una carpeta, Copilot tampoco.
+
+El problema no es Copilot, sino lo que ya estaba mal compartido. Antes, una carpeta abierta a toda la empresa pasaba desapercibida porque nadie la buscaba. Ahora basta con preguntar «¿cuánto cobra cada persona del almacén?» y, si hay una hoja de nóminas mal compartida, Copilot la encuentra y la resume.
+
+<Aviso tipo="atencion">Copilot no crea fugas nuevas: deja a la vista las que ya había. Revisar los permisos es el primer paso del curso, no el último.</Aviso>
+
+## Los cuatro sitios donde se cuelan los datos
+
+1. **Enlaces «Cualquier persona con el vínculo».** Abren el archivo a quien tenga el enlace, dentro o fuera de la empresa.
+2. **Enlaces «Personas de tu organización».** Para Copilot, cualquiera de la empresa que haya recibido el enlace puede llegar a ese archivo.
+3. **Sitios de SharePoint y equipos de Teams públicos.** Un equipo de Teams «público» deja sus archivos abiertos a toda la empresa.
+4. **Carpetas heredadas.** Se compartió la carpeta de un proyecto hace años y dentro se guardaron después cosas que no tocaban.
+
+## Revisar lo tuyo en cinco minutos
+
+- En OneDrive, abre **Compartido → Compartido por mí** y quita lo que ya no haga falta.
+- En cada archivo delicado, pulsa **Compartir → Administrar acceso** y mira quién entra y con qué enlace.
+- Si un archivo es solo para dos personas, compártelo **con esas dos personas**, no con un enlace.
+
+<Correccion no="Comparto la hoja de vacaciones con un enlace para toda la empresa y así no tengo que pensar a quién." si="Comparto la hoja de vacaciones solo con las tres personas del equipo que la rellenan." />
+
+## Las etiquetas de confidencialidad
+
+Si tu empresa usa **etiquetas de confidencialidad** (por ejemplo, «General», «Confidencial», «Muy confidencial»), Copilot las respeta: un documento nuevo que Copilot crea a partir de uno confidencial **hereda la etiqueta**. Las etiquetas las configura quien administra Microsoft 365; tú solo tienes que ponerlas bien.
+
+## Antes de dar Copilot a todo el equipo
+
+Esto lo decide la dirección con quien administra Microsoft 365, pero conviene que sepas pedirlo:
+
+- **Un repaso de los sitios compartidos con toda la empresa.** El centro de administración de SharePoint tiene informes que señalan los sitios con más acceso del que deberían.
+- **Empezar por un grupo pequeño** que trabaje con archivos poco delicados.
+- **Una persona responsable** a quien avisar si Copilot enseña algo que no debería.
+
+## Resumen
+
+- Copilot ve lo mismo que tú. Si algo está mal compartido, lo encontrará.
+- Revisa tus enlaces: mejor personas concretas que enlaces abiertos.
+- Las etiquetas de confidencialidad viajan con lo que Copilot crea.
+- Si Copilot te enseña algo que no te corresponde, no lo uses y avisa.

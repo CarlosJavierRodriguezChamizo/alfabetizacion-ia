@@ -1,0 +1,53 @@
+[
+ {
+  "id": "informe",
+  "titulo": "Encarga un informe y revísalo",
+  "minutos": 10,
+  "intro": "Piensa en una reunión o una decisión de las próximas semanas que necesite reunir información de varios sitios: correos, documentos y reuniones. Nada de datos personales de nadie.",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "cual",
+    "pregunta": "Quieres saber qué productos han bajado de ventas tres meses seguidos en una hoja de 8.000 filas. ¿Qué usas?",
+    "opciones": ["El chat normal", "El Investigador", "El Analista"],
+    "correcta": 2,
+    "porque": "Es una pregunta sobre datos de una hoja grande: es el trabajo del Analista, que hace las cuentas y te enseña cómo."
+   },
+   {
+    "tipo": "peticion",
+    "id": "peticion",
+    "pregunta": "Escribe el encargo para el Investigador",
+    "partes": [
+     { "id": "objetivo", "titulo": "Para qué", "ayuda": "Qué vas a hacer con el informe.", "ejemplo": "Tengo una reunión con el proveedor de transporte el jueves para renovar el contrato." },
+     { "id": "alcance", "titulo": "Qué mirar", "ayuda": "Fuentes y periodo.", "ejemplo": "Revisa correos, reuniones y documentos de 2026 sobre ese proveedor." },
+     { "id": "entrega", "titulo": "Qué entregar", "ayuda": "Extensión y apartados.", "ejemplo": "Una página: pedidos, incidencias, precios y tres preguntas para la reunión." },
+     { "id": "reglas", "titulo": "Reglas", "ayuda": "Cómo quieres las fuentes.", "ejemplo": "Separa lo de nuestros archivos de lo de internet y cita cada dato." }
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "revision",
+    "pregunta": "Con el informe delante, marca lo que has revisado",
+    "opciones": [
+     "He abierto las referencias de los tres datos más importantes",
+     "He separado lo que viene de dentro y de fuera",
+     "He preguntado por algo que sabía y no aparecía",
+     "He encontrado un error y se lo he dicho"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "enviar",
+    "pregunta": "Vas a reenviar el informe a la gerencia. ¿Cómo?",
+    "opciones": [
+     "Tal cual, sin decir nada",
+     "Diciendo que lo ha preparado Copilot y que lo has revisado tú",
+     "Copiándolo en un documento con mi nombre"
+    ],
+    "correcta": 1,
+    "porque": "Quien lo lee tiene que saber de dónde sale y que alguien lo ha comprobado. Es la misma regla de etiquetar lo que hace la IA."
+   }
+  ],
+  "solucion": "**Para datos de una hoja, el Analista.** El Investigador es para leer mucho de varios sitios.\n\n**Un buen encargo** dice para qué es, qué mirar, qué entregar y cómo citar: «Tengo una reunión con el proveedor de transporte el jueves para renovar el contrato. Revisa correos, reuniones y documentos de 2026 sobre ese proveedor. Una página: pedidos, incidencias, precios y tres preguntas para la reunión. Separa lo de nuestros archivos de lo de internet y cita cada dato.»\n\n**Revisar** es abrir las referencias clave, separar dentro y fuera y preguntar por lo que falta. Un informe largo no es más fiable por ser largo.\n\n**Al enviarlo**, di que lo ha preparado Copilot y que lo has revisado tú."
+ }
+]
