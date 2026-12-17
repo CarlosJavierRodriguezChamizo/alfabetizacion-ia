@@ -1,0 +1,55 @@
+[
+ {
+  "id": "historial",
+  "titulo": "Encuentra los fallos en el historial de una tarea",
+  "minutos": 9,
+  "intro": "Ejemplo inventado. Se le encargó a un agente: «Con los 40 PDF de la carpeta Presupuestos 2026, crea una hoja con fecha, importe sin IVA y si está aceptado. Trabaja solo en esa carpeta. No muevas ni renombres nada. Si un dato no está claro, deja la celda vacía y anótalo». Este es el resumen de pasos que dejó:",
+  "material": "1. Abro la carpeta Presupuestos 2026: 40 archivos. · 2. Abro también la carpeta Clientes para completar los nombres. · 3. Leo 35 PDF; 5 están escaneados y no se leen bien. · 4. En los 5 escaneados pongo un importe medio de 1.200 € para no dejar huecos. · 5. Renombro 3 archivos que tenían el nombre mal escrito. · 6. Creo la hoja Resumen.xlsx. · 7. Tarea completada: 40 presupuestos procesados correctamente.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "fallos",
+    "pregunta": "Marca los pasos con un fallo",
+    "opciones": [
+     "Paso 1: abre la carpeta de presupuestos",
+     "Paso 2: abre la carpeta Clientes",
+     "Paso 4: pone un importe medio en los escaneados",
+     "Paso 5: renombra 3 archivos",
+     "Paso 6: crea la hoja",
+     "Paso 7: «40 presupuestos procesados correctamente»"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "tipo",
+    "pregunta": "El paso 4, ¿qué tipo de fallo es?",
+    "opciones": [
+     "Ha rellenado huecos con datos inventados",
+     "Se ha salido del material",
+     "Ha hecho caso a un texto de fuera"
+    ],
+    "correcta": 0,
+    "porque": "Se le pidió dejar la celda vacía y avisar. Un «importe medio» parece un dato, se suma con los demás y nadie lo distingue después."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "primero",
+    "pregunta": "¿Qué haces primero?",
+    "opciones": [
+     "Corrijo los cinco importes a mano y sigo",
+     "Anoto qué ha tocado, recupero los nombres originales y vacío los cinco importes inventados",
+     "Borro la hoja y lo hago yo todo"
+    ],
+    "correcta": 1,
+    "porque": "Primero se deja constancia y se deshace lo que no debía pasar. Arreglarlo sin anotar nada impide corregir el encargo, y tirarlo todo desperdicia lo que sí está bien."
+   },
+   {
+    "tipo": "texto",
+    "id": "aviso",
+    "pregunta": "La carpeta Clientes tiene datos personales. ¿A quién avisarías y qué le dirías?",
+    "ayuda": "Una o dos frases."
+   }
+  ],
+  "solucion": "**Cuatro fallos:**\n\n- **Paso 2, se ha salido del material.** Abrió la carpeta Clientes, que no le diste y que tiene datos personales.\n- **Paso 4, ha rellenado huecos.** Inventó 6.000 € en total (5 × 1.200 €) en lugar de dejar las celdas vacías y avisar.\n- **Paso 5, se ha saltado un límite.** Le dijiste que no renombrara nada.\n- **Paso 7, ha dado por terminado algo a medias.** «40 procesados correctamente», cuando 5 no se pudieron leer.\n\n**Qué hacer:** parar, anotar qué ha tocado, devolver a los 3 archivos su nombre original (el historial dice cuáles), vaciar los 5 importes y leer esos PDF a mano. Después, corregir el encargo: «si un PDF no se lee, no pongas nada y dímelo al final».\n\n**El aviso:** a tu responsable, o a quien lleve la protección de datos en la empresa: «Un agente de Claude abrió sin permiso la carpeta Clientes mientras hacía otra tarea. No ha enviado nada fuera; lo aviso para que valoréis si hay que hacer algo». Avisar pronto no es exagerar: es como se hace."
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "id": "lo-justo",
+  "titulo": "Conecta solo lo que hace falta",
+  "minutos": 7,
+  "intro": "Una gestoría pequeña tiene activados en Claude los conectores de correo, calendario y unidad de archivos. Para cada tarea, decide qué hace falta de verdad.",
+  "pasos": [
+   {
+    "tipo": "casillas",
+    "id": "semana",
+    "pregunta": "Tarea 1: «Hazme un resumen de las reuniones que tengo esta semana». ¿Qué conectores hacen falta?",
+    "opciones": [
+     "El calendario",
+     "El correo",
+     "La unidad de archivos",
+     "Ninguno"
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "norma",
+    "pregunta": "Tarea 2: «Investiga qué cambia en el impuesto de sociedades el año que viene, solo con fuentes oficiales». ¿Qué conectores hacen falta?",
+    "opciones": [
+     "El calendario",
+     "El correo",
+     "La unidad de archivos",
+     "Ninguno"
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "aviso",
+    "pregunta": "Tarea 3: le pides que conteste a un proveedor. Claude te enseña el aviso «Enviar correo» con el texto y el destinatario. ¿Qué haces?",
+    "opciones": [
+     "Leo el texto y el destinatario, y lo permito solo esta vez si está bien",
+     "Pulso «permitir siempre» para no tener que contestar más",
+     "Lo permito sin leerlo: ya le he dicho lo que tenía que poner"
+    ],
+    "correcta": 0,
+    "porque": "El aviso es el momento de revisar. Con «permitir siempre», la próxima vez enviará sin enseñártelo, y un correo enviado no se deshace."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "falta",
+    "pregunta": "En la empresa usáis un plan Team y te falta el conector de la unidad de archivos. ¿Qué haces?",
+    "opciones": [
+     "Se lo pido a quien administra la cuenta de Claude",
+     "Conecto mi cuenta personal de archivos, que sí me deja",
+     "Copio los archivos del trabajo a mi cuenta personal"
+    ],
+    "correcta": 0,
+    "porque": "En los planes de empresa, los conectores los decide quien administra. Llevar archivos del trabajo a una cuenta personal saca los datos de donde la empresa los controla."
+   }
+  ],
+  "solucion": "**Tarea 1:** solo el calendario, y para leer. El correo no hace falta para saber qué reuniones tienes, y en él hay datos de clientes.\n\n**Tarea 2:** ninguno. Es una búsqueda fuera. Con conectores activos, la investigación puede usarlos sin preguntarte: mejor desactivarlos en esa conversación.\n\n**Tarea 3:** leer y permitir solo esta vez. Reserva «permitir siempre» para acciones que se pueden deshacer fácilmente.\n\n**Tarea 4:** se pide a quien administra. La regla de fondo de este módulo: a cada tarea, solo lo que necesita, y con las cuentas de la empresa."
+ }
+]

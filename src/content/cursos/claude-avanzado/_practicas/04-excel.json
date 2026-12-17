@@ -1,0 +1,54 @@
+[
+ {
+  "id": "revisar-hoja",
+  "titulo": "Revisa lo que Claude ha hecho en una hoja",
+  "minutos": 8,
+  "intro": "Ejemplo inventado. Una tienda de material de oficina tiene una hoja con 120 pedidos de 2026: producto en la columna B, trimestre en la C e importe en la D. La suma de la columna D es 48.300 €. Le pidió a Claude en Excel que añadiera una columna E con un descuento del 10 % para los pedidos de 500 € o más, y que ordenara la hoja de mayor a menor importe. Imagina que Claude contesta esto:",
+  "material": "He añadido la columna E «Descuento» con =SI(D2>500;D2*10%;0) y la he copiado hasta la fila 121. He ordenado la hoja por la columna D, de mayor a menor. Total de importes tras ordenar: 47.850 € (D122).",
+  "pasos": [
+   {
+    "tipo": "eleccion",
+    "id": "limite",
+    "pregunta": "Un pedido de 500 € justos, ¿qué descuento recibe con esa fórmula?",
+    "opciones": [
+     "50 €, que es lo correcto",
+     "0 €, y debería recibir 50 €",
+     "Da error"
+    ],
+    "correcta": 1,
+    "porque": "500 no es mayor que 500. Para «500 € o más» hace falta «mayor o igual»: D2>=500."
+   },
+   {
+    "tipo": "eleccion",
+    "id": "total",
+    "pregunta": "Antes de ordenar, la columna D sumaba 48.300 €. Ahora suma 47.850 €. ¿Qué significa?",
+    "opciones": [
+     "Nada: al ordenar es normal que cambie el total",
+     "Algo se ha perdido o cambiado al ordenar: hay que revisarlo antes de seguir",
+     "Que se ha aplicado el descuento"
+    ],
+    "correcta": 1,
+    "porque": "Ordenar no cambia los valores. Si el total cambia, alguna fila se ha perdido, duplicado o modificado. Es la comprobación más rápida y la que más fallos destapa."
+   },
+   {
+    "tipo": "casillas",
+    "id": "comprobar",
+    "pregunta": "¿Qué harías antes de dar la hoja por buena?",
+    "opciones": [
+     "Probar la fórmula con 499, 500 y 501",
+     "Pulsar en la cita D122 y mirar qué suma",
+     "Pedirle que me explique qué filas han cambiado al ordenar",
+     "Volver a la copia original si no cuadra",
+     "Nada: Claude ya avisa antes de sobrescribir"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "peticion",
+    "pregunta": "Reescribe la petición para que no vuelva a pasar",
+    "ayuda": "Piensa en el límite, en lo que no se toca y en el total."
+   }
+  ],
+  "solucion": "**Dos fallos, y ninguno se ve a simple vista.**\n\n- **El límite:** con D2>500, un pedido de 500 € justos se queda sin descuento. La fórmula buena es `=SI(D2>=500;D2*10%;0)`.\n- **El total:** ordenar nunca cambia la suma. Si pasa de 48.300 € a 47.850 €, faltan 450 € en algún sitio: una fila perdida o cambiada. Vuelve a la copia antes de seguir.\n\n**Lo que conviene hacer siempre:** probar con 499, 500 y 501, pulsar en las celdas citadas, comparar totales y trabajar en una copia. Que Claude avise antes de sobrescribir no quiere decir que todo lo que haga esté bien.\n\n**Una petición mejor:** «En una copia de la pestaña Pedidos, añade una columna E con un 10 % de descuento para los pedidos de 500 € o más (500 incluido). Después ordena de mayor a menor importe sin cambiar ningún valor de las columnas A a D. Al terminar, dime la suma de la columna D, que tiene que seguir siendo 48.300 €, y prueba la fórmula con 499, 500 y 501.»"
+ }
+]

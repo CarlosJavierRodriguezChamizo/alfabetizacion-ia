@@ -1,0 +1,8 @@
+{
+ "titulo": "Delegar tareas en Claude",
+ "herramienta": "Claude",
+ "nivel": "avanzado",
+ "orden": 6,
+ "descripcion": "Para quien ya usa Claude cada semana: investigar con fuentes, conectarlo con tus aplicaciones, habilidades, Excel, tareas de varios pasos y cómo revisar lo que hace un agente.",
+ "publicado": false
+}

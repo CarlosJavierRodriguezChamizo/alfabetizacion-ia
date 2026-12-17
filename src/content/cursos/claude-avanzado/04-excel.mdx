@@ -1,0 +1,57 @@
+---
+titulo: "Claude en Excel"
+duracion_min: 15
+objetivos:
+  - "Saber qué hace Claude dentro de una hoja de Excel y qué necesita"
+  - "Pedir un análisis o un cambio y comprobar las celdas que cita"
+  - "Revisar lo que Claude ha cambiado antes de dar la hoja por buena"
+fuentes:
+  - "https://claude.com/docs/office-agents/excel"
+version: "2026.12"
+---
+
+Con ChatGPT o con Claude en el navegador, una hoja de cálculo se trabaja a distancia: pegas datos, te da una fórmula, la copias. **Claude en Excel** está dentro de la hoja: la lee entera, te contesta señalando las celdas y puede hacer los cambios él mismo.
+
+## Qué hace falta
+
+Es un complemento de Excel, «Claude for Microsoft 365», que se instala desde la tienda de complementos de Microsoft o que despliega quien administra la empresa. Funciona en Excel para la web, Windows (Microsoft 365) y Mac. Necesita un plan de pago de Claude y entrar con tu cuenta. Se abre en un panel a la derecha de la hoja.
+
+## Preguntar a la hoja
+
+Lo más útil, y lo más seguro, es **preguntar sin cambiar nada**: «¿Qué cliente ha bajado más respecto al año pasado?», «¿Por qué esta celda da error?», «Explícame qué calcula la pestaña Resumen».
+
+Claude contesta con **citas de celda**: pulsas en la cita y te lleva a la celda de la que sale el dato. Esa es tu forma de comprobarlo.
+
+<Correccion no="Analiza esta hoja." si="En la pestaña Ventas, cada fila es un pedido de 2026. Dime los tres productos que más han crecido de un trimestre a otro y cita las celdas de cada cifra. No cambies nada de la hoja." />
+
+«No cambies nada» no sobra: deja claro que, de momento, solo quieres leer.
+
+## Pedir cambios
+
+Claude también puede escribir: añadir una columna con una fórmula, ordenar, filtrar, dar formato o montar una tabla dinámica. Antes de sobrescribir datos, avisa y pide confirmación.
+
+Para que un cambio salga bien:
+
+1. **Trabaja en una copia** de la hoja, o en una pestaña nueva.
+2. **Di dónde**: qué pestaña, qué columnas, desde qué fila.
+3. **Di qué no se toca**: «no cambies las columnas A a D».
+4. **Pide que te explique** cada fórmula que ponga.
+
+## Revisar antes de darla por buena
+
+Claude mantiene las fórmulas cuando cambia valores y avisa de lo que va a sobrescribir, pero **la hoja la firmas tú**. Antes de usarla:
+
+- **Prueba la fórmula con casos que sepas de cabeza**, incluido uno justo en el límite (lo vimos en el nivel inicial).
+- **Mira las celdas citadas**, al menos las de las cifras que vas a usar.
+- **Compara totales**: si sumaba 48.300 antes de ordenar, tiene que seguir sumando 48.300.
+
+Anthropic no lo recomienda para entregables finales sin revisión de una persona. Tampoco trabaja con macros.
+
+<Aviso>Si la hoja tiene datos personales de clientes o empleados, que sea un archivo y un uso que tu empresa permita. Y cuidado con hojas que te llegan de fuera: pueden esconder instrucciones en una celda para que Claude haga algo que no has pedido.</Aviso>
+
+## Resumen
+
+- Claude en Excel lee la hoja entera y contesta con citas de celda.
+- Empieza preguntando sin cambiar nada. Comprueba las celdas citadas.
+- Para cambios: en una copia, diciendo dónde y qué no se toca.
+- Prueba las fórmulas, compara totales y firma tú la hoja.

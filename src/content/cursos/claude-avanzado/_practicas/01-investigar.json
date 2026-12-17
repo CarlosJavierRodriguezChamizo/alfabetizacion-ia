@@ -1,0 +1,60 @@
+[
+ {
+  "id": "encargo",
+  "titulo": "Encarga una investigación y comprueba sus fuentes",
+  "minutos": 8,
+  "intro": "Vas a encargar a Claude una investigación sobre algo público de tu sector: una norma, una ayuda, una tendencia. Primero la montas por partes; después la pruebas y compruebas dos citas.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "peticion",
+    "pregunta": "Monta el encargo por partes",
+    "ayuda": "Al final, cópialo entero, activa Investigación en el botón + y pégalo en Claude.",
+    "partes": [
+     {
+      "id": "contexto",
+      "titulo": "Contexto",
+      "ayuda": "Qué empresa sois, sin nombres. Tamaño, sector y país.",
+      "ejemplo": "Tengo una distribuidora de 12 personas en España."
+     },
+     {
+      "id": "pregunta",
+      "titulo": "Pregunta y para qué",
+      "ayuda": "Lo que quieres saber y qué vas a decidir con ello.",
+      "ejemplo": "Quiero saber qué nos obliga la ley de factura electrónica entre empresas y desde cuándo, para decidir si cambiamos de programa de facturación este año."
+     },
+     {
+      "id": "fuentes",
+      "titulo": "Fuentes que valen",
+      "ayuda": "Qué tipo de fuentes y qué datos de cada una.",
+      "ejemplo": "Usa solo fuentes oficiales (BOE, Agencia Tributaria, Ministerio) y dime la fecha de cada una."
+     },
+     {
+      "id": "entrega",
+      "titulo": "Entrega",
+      "ayuda": "Cómo quieres el informe.",
+      "ejemplo": "Al final, cinco puntos con lo que tendríamos que hacer. Si algo no está decidido todavía, dilo."
+     }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "resultado",
+    "pregunta": "Pruébala. ¿Has podido abrir las fuentes de las dos cifras más importantes?",
+    "opciones": [
+     "Sí, y dicen lo mismo que el informe",
+     "Sí, pero una no dice lo que el informe dice",
+     "Una de las cifras no tenía fuente",
+     "No he podido probarla"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "repregunta",
+    "pregunta": "Escribe lo que le dirías en el mismo chat si una cifra no tiene fuente",
+    "ayuda": "Una frase corta y concreta."
+   }
+  ],
+  "solucion": "**Un encargo completo, para comparar.** «Tengo una distribuidora de 12 personas en España. Quiero saber qué nos obliga la ley de factura electrónica entre empresas y desde cuándo, para decidir si cambiamos de programa de facturación este año. Usa solo fuentes oficiales (BOE, Agencia Tributaria, Ministerio) y dime la fecha de cada una. Al final, cinco puntos con lo que tendríamos que hacer. Si algo no está decidido todavía, dilo.»\n\n- **Para qué:** decir qué vas a decidir ayuda a Claude a separar lo importante de lo curioso.\n- **Fuentes y fechas:** en normas que cambian, la fecha es lo primero que miras.\n- **«Si algo no está decidido, dilo»:** evita que te dé por cerrado lo que aún está en trámite.\n\n**Si una cifra no tiene fuente:** «¿De dónde sale el dato del punto 2? Dame el enlace y la frase exacta.» Si no hay fuente, ese dato no entra en tu documento. Y si una fuente no dice lo que el informe dice, manda la fuente."
+ }
+]

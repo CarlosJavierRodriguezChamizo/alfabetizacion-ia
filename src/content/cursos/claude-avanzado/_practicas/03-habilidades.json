@@ -1,0 +1,60 @@
+[
+ {
+  "id": "mi-habilidad",
+  "titulo": "Escribe tu primera habilidad",
+  "minutos": 9,
+  "intro": "Piensa en una tarea que repites cada semana o cada mes y que siempre tiene la misma forma: un parte, un informe, una respuesta tipo, un resumen de reunión. Vas a escribir sus instrucciones por partes.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "instrucciones",
+    "pregunta": "Escribe las instrucciones de la habilidad",
+    "ayuda": "Cuando las tengas, pruébalas: pégalas al principio de un chat seguidas de un caso inventado. Si tu cuenta lo permite, puedes pedirle a Claude que las convierta en una habilidad.",
+    "partes": [
+     {
+      "id": "cuando",
+      "titulo": "Cuándo se usa",
+      "ayuda": "Una o dos frases: para qué sirve y qué petición la activa.",
+      "ejemplo": "Úsala cuando te pidan el informe semanal de incidencias del taller."
+     },
+     {
+      "id": "pasos",
+      "titulo": "Pasos",
+      "ayuda": "Lo que hace, en orden.",
+      "ejemplo": "1) Agrupa las incidencias por tipo. 2) Cuenta cuántas hay de cada una y compáralas con la semana anterior si te la dan. 3) Escribe tres conclusiones de una línea."
+     },
+     {
+      "id": "entrega",
+      "titulo": "Cómo se entrega",
+      "ayuda": "Formato, extensión y tono.",
+      "ejemplo": "Título con las fechas, una tabla y las conclusiones. Sin introducción."
+     },
+     {
+      "id": "nunca",
+      "titulo": "Qué no hace nunca",
+      "ayuda": "Las reglas que más se olvidan.",
+      "ejemplo": "Nunca incluyas nombres de clientes ni matrículas. Si faltan datos, dilo en vez de suponerlos."
+     }
+    ]
+   },
+   {
+    "tipo": "casillas",
+    "id": "pruebas",
+    "pregunta": "¿Con qué casos la has probado?",
+    "opciones": [
+     "Un caso normal",
+     "Un caso con datos incompletos",
+     "Una petición que no tiene nada que ver, para ver que no se activa",
+     "Todavía no la he probado"
+    ]
+   },
+   {
+    "tipo": "texto",
+    "id": "arreglo",
+    "pregunta": "¿Qué has tenido que añadir a las instrucciones después de probarla?",
+    "ayuda": "Si no has añadido nada, piensa qué pasaría con un caso raro."
+   }
+  ],
+  "solucion": "**Las cuatro partes, para comparar.** «Úsala cuando te pidan el informe semanal de incidencias del taller. Pasos: 1) agrupa las incidencias por tipo; 2) cuenta cuántas hay de cada una y compáralas con la semana anterior si te la dan; 3) escribe tres conclusiones de una línea. Formato: título con las fechas, una tabla y las conclusiones, sin introducción. Nunca incluyas nombres de clientes ni matrículas. Si faltan datos, dilo en vez de suponerlos.»\n\n- **Cuándo:** es lo que Claude lee para decidir si la usa. Si es vago, se activará cuando no toca o no se activará nunca.\n- **Qué no hace nunca:** es la parte que más problemas evita.\n- **Las tres pruebas:** el caso incompleto suele destapar que se inventa datos; el que no tiene nada que ver, que se activa de más.\n\n**Lo normal tras probarla:** añadir una regla para datos que faltan o para un formato raro. Ese arreglo va en las instrucciones, no en la respuesta, para que no vuelva a pasar."
+ }
+]

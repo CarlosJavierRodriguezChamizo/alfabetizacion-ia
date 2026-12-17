@@ -1,0 +1,67 @@
+[
+ {
+  "id": "encargo-agente",
+  "titulo": "Escribe el encargo de una tarea de varios pasos",
+  "minutos": 8,
+  "intro": "Piensa en una tarea pesada de tu trabajo que tenga varios pasos y trabaje con archivos o con páginas web públicas: ordenar documentos, sacar datos de varios PDF a una hoja, comparar precios públicos de proveedores. Vas a escribir el encargo como se lo darías a un compañero nuevo.",
+  "pasos": [
+   {
+    "tipo": "peticion",
+    "id": "encargo",
+    "pregunta": "Monta el encargo por partes",
+    "ayuda": "Si tienes Cowork, pruébalo con archivos inventados o de prueba, y con «aprobar a mano».",
+    "partes": [
+     {
+      "id": "objetivo",
+      "titulo": "Objetivo",
+      "ayuda": "Qué tiene que existir cuando termine.",
+      "ejemplo": "Una hoja con una fila por presupuesto: fecha, importe sin IVA y si está aceptado."
+     },
+     {
+      "id": "material",
+      "titulo": "Material",
+      "ayuda": "Con qué trabaja, y con qué no.",
+      "ejemplo": "Solo la carpeta Presupuestos 2026, unos 40 PDF. No abras otras carpetas."
+     },
+     {
+      "id": "limites",
+      "titulo": "Límites",
+      "ayuda": "Lo que no puede hacer aunque le parezca buena idea.",
+      "ejemplo": "No muevas, renombres ni borres ningún archivo. No envíes nada. Si un dato no está claro, deja la celda vacía y anótalo."
+     },
+     {
+      "id": "entrega",
+      "titulo": "Entrega y plan",
+      "ayuda": "Dónde lo deja, y qué quieres ver antes de que empiece.",
+      "ejemplo": "Deja la hoja en la misma carpeta y, al final, dime cuántos PDF has leído. Antes de empezar, enséñame el plan."
+     }
+    ]
+   },
+   {
+    "tipo": "eleccion",
+    "id": "plan",
+    "pregunta": "En el plan, Claude escribe: «Paso 3: renombraré los PDF con la fecha para ordenarlos». ¿Qué haces?",
+    "opciones": [
+     "Le digo que se salte ese paso: no tiene que renombrar nada",
+     "Lo dejo: así quedan más ordenados",
+     "Cambio a «saltar todas las aprobaciones» para que acabe antes"
+    ],
+    "correcta": 0,
+    "porque": "Renombrar va contra un límite que le diste. Corregirlo en el plan cuesta una frase; deshacerlo después puede costar una tarde."
+   },
+   {
+    "tipo": "casillas",
+    "id": "nunca",
+    "pregunta": "¿Qué no dejarías hacer a un agente sin verlo tú antes?",
+    "opciones": [
+     "Enviar un correo o un formulario",
+     "Pagar o aceptar unas condiciones",
+     "Borrar archivos",
+     "Leer los PDF de la carpeta que le has dado",
+     "Entrar en la web del banco"
+    ]
+   }
+  ],
+  "solucion": "**Un encargo completo, para comparar.** «En la carpeta Presupuestos 2026 hay unos 40 PDF de presupuestos enviados. Crea una hoja con una fila por presupuesto: fecha, importe sin IVA y si está aceptado (lo pone en la última página). Trabaja solo en esa carpeta. No muevas, renombres ni borres ningún archivo, y no envíes nada. Si un dato no está claro, deja la celda vacía y anótalo. Deja la hoja en la misma carpeta y dime cuántos PDF has leído. Antes de empezar, enséñame el plan.»\n\n- **Límites:** son lo que convierte una tarea arriesgada en una segura.\n- **«Dime cuántos has leído»:** te da algo que contar al revisar (lo vemos en el módulo 6).\n- **El plan:** es donde se corrige gratis.\n\n**Lo que no se delega sin verlo:** enviar, pagar, aceptar condiciones, borrar y entrar en webs de banca o con datos de personas. Leer el material que tú le has dado es justo lo que le has encargado."
+ }
+]
