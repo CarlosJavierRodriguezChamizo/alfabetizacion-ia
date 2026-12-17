@@ -336,6 +336,19 @@ describe('afiliados', () => {
     assert.equal((await get('afiliados', '', await entrar('jefe@bar.test').catch(() => propietario))).status, 403);
     assert.equal((await get('afiliados')).status, 401);
   });
+  test('el afiliado guarda su beneficiario e IBAN; él lo ve abreviado y el propietario entero', async () => {
+    // IBAN de ejemplo con dígito de control válido; no es de nadie.
+    const bueno = 'ES91 2100 0418 4502 0005 1332';
+    assert.equal((await post('afiliados', { accion: 'cobro', beneficiario: 'Asesoría Pérez SL', iban: bueno })).status, 401);
+    assert.equal((await post('afiliados', { accion: 'cobro', beneficiario: 'Asesoría Pérez SL', iban: 'ES91 2100 0418 4502 0005 1333' }, afiliado)).status, 400);
+    assert.equal((await post('afiliados', { accion: 'cobro', beneficiario: 'Asesoría Pérez SL', iban: 'ES12 3456' }, afiliado)).status, 400);
+    assert.deepEqual(await (await post('afiliados', { accion: 'cobro', beneficiario: 'Asesoría Pérez SL', iban: bueno.toLowerCase() }, afiliado)).json(), { ok: true, iban_final: '1332' });
+    const t = await (await get('afiliados', '', afiliado)).text();
+    assert.match(t, /"iban_final":"1332"/); assert.doesNotMatch(t, /ES9121000418/);
+    const a = (await (await get('admin-afiliados', '', propietario)).json()).afiliados.find((x: { codigo: string }) => x.codigo === 'PEREZ');
+    assert.deepEqual([a.beneficiario, a.iban], ['Asesoría Pérez SL', 'ES9121000418450200051332']);
+    assert.equal((await post('afiliados', { accion: 'cobro', beneficiario: 'Taller', iban: bueno }, propietario)).status, 403);
+  });
   test('pedir el enlace del panel responde igual sea o no afiliado', async () => {
     const n = s.correos.length;
     const a = await post('afiliados', { accion: 'acceso', email: 'nadie@x.test' }); assert.equal(s.correos.length, n);

@@ -3,6 +3,7 @@ import { cuerpo, env, ErrorPublico, json, limitar, manejar } from '../src/lib/se
 import { enlaceAcceso, rpc, sesion } from '../src/lib/servidor/db.js';
 import { enviar } from '../src/lib/servidor/correo.js';
 import { stripe } from '../src/lib/servidor/stripe.js';
+import { ibanLimpio, ibanValido } from '../src/lib/iban.js';
 
 const texto = (min: number, max: number) => z.string().trim().min(min).max(max);
 const CODIGO = /^[A-Z0-9-]{3,24}$/;
@@ -12,9 +13,21 @@ const Solicitud = z.object({
   codigo: z.string().trim().toUpperCase().regex(CODIGO), acepto: z.literal(true), trampa: z.string().optional(),
 });
 const Acceso = z.object({ accion: z.literal('acceso'), email: z.string().trim().toLowerCase().email().max(200), web: z.string().optional() });
+const Cobro = z.object({
+  accion: z.literal('cobro'), beneficiario: texto(2, 120),
+  iban: z.string().max(60).transform(ibanLimpio).refine(ibanValido, 'El IBAN no es correcto: revisa que esté completo y sin errores.'),
+});
 
 export const POST = manejar('afiliados', async (req) => {
-  const d = await cuerpo(req, z.discriminatedUnion('accion', [Solicitud, Acceso]));
+  const d = await cuerpo(req, z.discriminatedUnion('accion', [Solicitud, Acceso, Cobro]));
+  if (d.accion === 'cobro') {
+    const token = req.headers.get('authorization')?.replace(/^Bearer /, '');
+    const id = token ? await sesion(token) : null;
+    if (!id) throw new ErrorPublico(401, 'Tu sesión ha caducado. Vuelve a entrar con tu correo.');
+    if (!(await rpc<boolean | null>('guardar_cobro_afiliado', { p_usuario: id, p: { beneficiario: d.beneficiario, iban: d.iban } })))
+      throw new ErrorPublico(403, 'Este correo no tiene un panel de afiliado activo.');
+    return json({ ok: true, iban_final: d.iban.slice(-4) });
+  }
   if (d.accion === 'acceso') {
     if (d.web) return json({ ok: true });
     await limitar(req, 'acceso-afiliado', 8, 900);

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { enviar, fecha, leer, mensaje } from '../../lib/cliente/sesion';
 import { Accion, ConPerfil } from './comun';
+import { ibanLegible } from '../../lib/iban';
 
 interface Solicitud { id: string; nombre: string; email: string; actividad: string | null; web: string | null; mensaje: string | null; codigo_propuesto: string | null; creado: string }
-interface Afiliado { id: string; nombre: string; email: string; codigo: string; aprobado: string; ventas: number; pendiente_cent: number; a_pagar_cent: number; pagado_cent: number }
+interface Afiliado { id: string; nombre: string; email: string; codigo: string; aprobado: string; beneficiario: string | null; iban: string | null; ventas: number; pendiente_cent: number; a_pagar_cent: number; pagado_cent: number }
 const euros = (c: number) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(c / 100);
 
 function Panel() {
@@ -22,10 +23,10 @@ function Panel() {
         {d.solicitudes.length === 0 ? <p className="mt-3">No hay ninguna pendiente.</p> : d.solicitudes.map((s) => <Solicitud key={s.id} s={s} alTerminar={cargar} />)}</section>
       <section className="mt-14" aria-labelledby="act"><h2 id="act">Afiliados activos</h2>
         {d.afiliados.length === 0 ? <p className="mt-3">Todavía no hay ninguno.</p> :
-          <table className="tabla mt-4"><thead><tr><th scope="col">Afiliado</th><th scope="col">Código</th><th scope="col">Ventas</th><th scope="col">Pendiente</th><th scope="col">A pagar</th><th scope="col">Pagado</th><th scope="col">Acciones</th></tr></thead><tbody>
-            {d.afiliados.map((a) => <tr key={a.id}><th scope="row" className="break-all font-normal"><strong className="block break-normal">{a.nombre}</strong>{a.email}</th><td data-col="Código">{a.codigo}</td><td data-col="Ventas">{a.ventas}</td><td data-col="Pendiente">{euros(a.pendiente_cent)}</td><td data-col="A pagar"><strong>{euros(a.a_pagar_cent)}</strong></td><td data-col="Pagado">{euros(a.pagado_cent)}</td>
+          <table className="tabla mt-4"><thead><tr><th scope="col">Afiliado</th><th scope="col">Código</th><th scope="col">Cobro</th><th scope="col">Ventas</th><th scope="col">Pendiente</th><th scope="col">A pagar</th><th scope="col">Pagado</th><th scope="col">Acciones</th></tr></thead><tbody>
+            {d.afiliados.map((a) => <tr key={a.id}><th scope="row" className="break-all font-normal"><strong className="block break-normal">{a.nombre}</strong>{a.email}</th><td data-col="Código">{a.codigo}</td><td data-col="Cobro">{a.iban ? <><span className="block">{a.beneficiario}</span><span className="whitespace-nowrap">{ibanLegible(a.iban)}</span></> : <span className="text-grafito">Sin datos todavía</span>}</td><td data-col="Ventas">{a.ventas}</td><td data-col="Pendiente">{euros(a.pendiente_cent)}</td><td data-col="A pagar"><strong>{euros(a.a_pagar_cent)}</strong></td><td data-col="Pagado">{euros(a.pagado_cent)}</td>
               <td data-col="Acciones"><div className="flex flex-col gap-2">
-                {a.a_pagar_cent > 0 && <Accion hacer={async () => { if (confirm(`¿Has transferido ${euros(a.a_pagar_cent)} a ${a.nombre}? Se marcarán como pagadas.`)) await hacer({ accion: 'pagado', id: a.id })(); }}>Marcar pagado</Accion>}
+                {a.a_pagar_cent > 0 && <Accion hacer={async () => { if (confirm(`¿Has transferido ${euros(a.a_pagar_cent)} a ${a.nombre}${a.iban ? ` (IBAN …${a.iban.slice(-4)})` : ''}? Se marcarán como pagadas.`)) await hacer({ accion: 'pagado', id: a.id })(); }}>Marcar pagado</Accion>}
                 <button className="min-h-[44px] text-left underline" onClick={async () => { if (confirm(`¿Dar de baja a ${a.nombre}? Su código deja de funcionar; lo ya ganado se le sigue debiendo.`)) await hacer({ accion: 'baja', id: a.id })().catch((e) => setError(mensaje(e))); }}>Dar de baja</button>
               </div></td></tr>)}
           </tbody></table>}
