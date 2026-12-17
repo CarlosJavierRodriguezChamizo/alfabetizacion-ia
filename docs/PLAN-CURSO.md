@@ -96,5 +96,5 @@ Cursos prácticos para manejar cada asistente: **ChatGPT, Claude y Copilot, en n
 El slug de cada módulo es `<id>-NN-slug` y su avance va en `public.progreso` como el del curso; el panel de empresa los cuenta aparte (migración 0007). Los mp4 se suben al almacén privado `curso`, nunca a `public/` ni al repo.
 
 ### Orden de trabajo de los cursos de herramientas
-1. `chatgpt-inicial`: texto, prácticas, capturas reales de ChatGPT gratuito sin sesión y los 12 vídeos con la voz clonada (17-12-2026; entre 87 y 110 s cada uno, unos 3 min por módulo; prácticas de 9 min). Para publicarlo faltan: subir los 12 mp4 (`videos/chatgpt-inicial-*.mp4`) al almacén `curso`, aplicar la migración 0007 en producción, poner `publicado: true` y añadirlo a los planes (`src/consts.ts`) y a `/precios`.
+1. `chatgpt-inicial`: publicado el 17-12-2026 en todos los planes. Texto, prácticas de 9 min, capturas reales de ChatGPT gratuito sin sesión y 12 vídeos con la voz clonada (entre 87 y 110 s; mp4 en el almacén `curso`). Migración 0007 aplicada en producción el mismo día.
 2. Los otros ocho, cada uno con su temario aprobado por el propietario antes de construirlo.

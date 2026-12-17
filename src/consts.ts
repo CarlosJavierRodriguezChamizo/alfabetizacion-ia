@@ -30,7 +30,7 @@ export interface Plan {
 export const PLANES: Plan[] = [
   {
     id: 'equipo', lookupKey: 'equipo_anual', nombre: 'Plan Equipo', plazas: 10, tamano: 'Hasta 10 personas',
-    puntos: ['Curso con casos por puesto', 'Evaluación', 'Certificados verificables', 'Dossier de cumplimiento', '12 meses de actualizaciones'],
+    puntos: ['Curso con casos por puesto', 'Curso práctico «Usar ChatGPT en tu trabajo»', 'Evaluación', 'Certificados verificables', 'Dossier de cumplimiento', '12 meses de actualizaciones'],
   },
   {
     id: 'empresa', lookupKey: 'empresa_anual', nombre: 'Plan Empresa', plazas: 50, tamano: 'De 11 a 50 personas',
