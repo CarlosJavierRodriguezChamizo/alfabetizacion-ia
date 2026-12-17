@@ -185,6 +185,20 @@
   .reto-opcion[data-estado='mal']::after { content: ' ✗'; color: var(--alerta); }
   .barra-reto { background: var(--azul-claro); border-bottom: 1px solid var(--linea); font-size: var(--t-xs); line-height: 1.4; }
   html.reto-cerrado .barra-reto { display: none; }
+  .reto-marcador { position: relative; border-radius: var(--radio); overflow: hidden; }
+  .reto-marcador__tarjeta { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; padding: 10px 14px 8px; background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra-hoja); }
+  .reto-marcador__tarjeta p { font-size: var(--t-xs); font-weight: 700; line-height: 1; }
+  .reto-anillo__fondo, .reto-anillo { fill: none; stroke-width: 11; }
+  .reto-anillo__fondo { stroke: var(--linea); }
+  .reto-anillo { stroke: var(--visto); stroke-dasharray: 100; stroke-dashoffset: var(--fin); }
+  .reto-anillo__cifra { font: 800 40px var(--f-texto); fill: var(--tinta); }
+  .reto-anillo__de { font: 700 14px var(--f-texto); fill: var(--grafito); }
+  .reto-casos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 768px) { .reto-casos { grid-template-columns: repeat(10, minmax(0, 1fr)); } .reto-casos li { font-size: 0.875rem; } }
+  .reto-casos li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border: var(--borde); border-radius: var(--radio); font-size: 0.8125rem; font-weight: 700; text-align: center; }
+  .reto-casos__marca { font-size: 1.375rem; line-height: 1; }
+  .reto-casos li[data-estado='bien'] { border-color: var(--visto); color: var(--visto); background: #E6F2EC; }
+  .reto-casos li[data-estado='mal'] { border-color: var(--alerta); color: var(--alerta); background: #FBEAE8; }
 }
 
 /* ---- Movimiento (docs/DESIGN-SYSTEM.md §11) ----
@@ -222,6 +236,13 @@
   @media (hover: hover) { .carpeta--plan:hover .carpeta__pestana { padding-bottom: 13px; margin-top: -6px; } }
 
   /* Una pregunta entra por donde vas */
+  /* El marcador del reto: el anillo se llena y los casos caen uno a uno */
+  .reto-anillo { animation: llenar 1100ms var(--curva) 150ms backwards; }
+  @keyframes llenar { from { stroke-dashoffset: 100; } }
+  .reto-marcador__tarjeta { animation: sellar 380ms cubic-bezier(0.5, 0, 0.3, 1) backwards; }
+  .reto-casos li { animation: caer 320ms var(--curva) backwards; animation-delay: calc(900ms + var(--i) * 90ms); }
+  @keyframes caer { from { opacity: 0; transform: translateY(-12px); } }
+
   .entra { animation: entrar var(--medio) var(--curva); }
   .entra--atras { --lado: -20px; }
   @keyframes entrar { from { opacity: 0; transform: translateX(var(--lado, 20px)); } }

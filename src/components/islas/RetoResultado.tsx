@@ -5,6 +5,37 @@ import { ga } from '../../lib/cliente/ga';
 import { comprar } from '../../lib/cliente/comprar';
 import { euros, planPorId } from '../../consts';
 
+const TIPO: Record<string, string> = { sms: 'SMS', correo: 'Correo', whatsapp: 'WhatsApp', factura: 'Factura', foto: 'Foto', audio: 'Audio', video: 'Vídeo' };
+
+/** La ilustración con el marcador encima: el anillo se llena y la cifra cuenta hasta los aciertos. */
+function Marcador({ puntos, total }: { puntos: number; total: number }) {
+  const [n, setN] = useState(puntos);
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let id = 0; const t0 = performance.now(), dura = 1100;
+    const paso = (t: number) => { const k = Math.min(1, (t - t0) / dura); setN(Math.round(puntos * (1 - (1 - k) ** 3))); if (k < 1) id = requestAnimationFrame(paso); };
+    id = requestAnimationFrame(paso);
+    return () => cancelAnimationFrame(id);
+  }, [puntos]);
+  return (
+    <figure className="reto-marcador">
+      <picture>
+        <source type="image/avif" srcSet="/ilustraciones/cartel/reto-tijeras-480.avif 480w, /ilustraciones/cartel/reto-tijeras-760.avif 760w, /ilustraciones/cartel/reto-tijeras-1120.avif 1120w" sizes="(min-width: 1024px) 480px, 100vw" />
+        <img src="/ilustraciones/cartel/reto-tijeras-1120.webp" srcSet="/ilustraciones/cartel/reto-tijeras-480.webp 480w, /ilustraciones/cartel/reto-tijeras-1120.webp 1120w" sizes="(min-width: 1024px) 480px, 100vw" width={1120} height={840} alt="Una mano corta con unas tijeras los hilos que movían un móvil" className="h-auto w-full" />
+      </picture>
+      <div className="reto-marcador__tarjeta" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="112" height="112">
+          <circle cx="60" cy="60" r="50" className="reto-anillo__fondo" />
+          <circle cx="60" cy="60" r="50" pathLength={100} className="reto-anillo" style={{ '--fin': 100 - (puntos / total) * 100 } as any} transform="rotate(-90 60 60)" />
+          <text x="60" y="58" textAnchor="middle" className="reto-anillo__cifra">{n}</text>
+          <text x="60" y="80" textAnchor="middle" className="reto-anillo__de">de {total}</text>
+        </svg>
+        <p>aciertos</p>
+      </div>
+    </figure>
+  );
+}
+
 /** Página de gracias del reto: el resultado (guardado en sessionStorage por la página del reto, sin el correo)
  *  y el Plan Equipo como siguiente paso. */
 export default function RetoResultado({ precio }: { precio: number }) {
@@ -31,9 +62,21 @@ export default function RetoResultado({ precio }: { precio: number }) {
   const fallos = CASOS.filter((c) => d.fallos.includes(c.id));
   return (
     <div>
-      <p className="etiqueta">Tu resultado</p>
-      <h1 className="mt-1">Has acertado {d.puntos} de {d.total}. {d.titular}</h1>
-      <p className="mt-4 text-[length:var(--t-md)]">{d.resumen}</p>
+      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:gap-12">
+        <div>
+          <p className="etiqueta">Tu resultado</p>
+          <h1 className="mt-1">Has acertado {d.puntos} de {d.total}. {d.titular}</h1>
+          <p className="mt-4 text-[length:var(--t-md)]">{d.resumen}</p>
+        </div>
+        <Marcador puntos={d.puntos} total={d.total} />
+      </div>
+      <ol className="reto-casos mt-8" aria-label="Caso por caso">{CASOS.map((c, i) => {
+        const bien = !d.fallos.includes(c.id);
+        return <li key={c.id} data-estado={bien ? 'bien' : 'mal'} style={{ '--i': i } as any}>
+          <span className="reto-casos__marca" aria-hidden="true">{bien ? '✓' : '✗'}</span>
+          <span>{TIPO[c.tipo]}</span><span className="sr-only">{bien ? ': acertado' : ': fallado'}</span>
+        </li>;
+      })}</ol>
 
       {fallos.length > 0 && <>
         <h2 className="mt-10 !text-[length:var(--t-lg)]">Los que te han costado</h2>

@@ -18,6 +18,7 @@ export const POST = manejar('reto', async (req) => {
   await rpc('guardar_lead', { p_email: d.email, p_origen: 'reto', p_consentimiento: d.comercial, p_diagnostico: { reto: { puntos: r.puntos, nivel: r.nivel, fallos: r.fallos } } });
   await enviar({
     para: d.email, asunto: `Tu resultado del reto: ${r.puntos} de ${r.total}`,
+    imagen: { url: `https://alfabetizacionenia.com/reto/correo/resultado-${r.puntos}.jpg`, alt: `Has acertado ${r.puntos} de ${r.total}`, ancho: 512, alto: 320 },
     parrafos: [
       `Has acertado ${r.puntos} de ${r.total}. ${r.titular}.`, r.resumen,
       'La regla que funciona: ningún pago, cambio de cuenta o contraseña se da por un mensaje, un audio o una videollamada. Se corta con educación y se comprueba por otro canal, llamando al número de siempre.',

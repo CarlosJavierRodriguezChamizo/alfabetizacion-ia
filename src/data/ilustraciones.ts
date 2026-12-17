@@ -13,5 +13,7 @@ export const ALT: Record<string, string> = {
   'modulo-5': 'Dos manos tiran de la misma lámina hasta que empieza a romperse',
   'modulo-6': 'Una mano abre un libro muy grueso por la única página marcada',
   'modulo-7': 'Un pulgar clava en la pared una lista de una sola página',
+  'reto-marioneta': 'Una mano mueve como una marioneta, con hilos rojos, un móvil que reproduce un audio',
+  'reto-tijeras': 'Una mano corta con unas tijeras los hilos que movían un móvil, que queda libre sobre la mesa',
   'modulo-8': 'Una mano va a coger un teléfono cuyo cable termina en un anzuelo',
 };
