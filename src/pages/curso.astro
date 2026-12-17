@@ -63,7 +63,7 @@ const BIBLIOTECA = PETICIONES.length;
     <p class="etiqueta mt-6">Alfabetización en IA no tiene relación con OpenAI, Microsoft, Anthropic ni Google. Las marcas son de sus dueños.</p>
   </div></section>
   {cursos.length > 0 && <section class="seccion banda" aria-labelledby="practicos"><div class="hoja">
-    <h2 id="practicos">{cursos.length === 1 ? 'Además, un curso práctico de herramientas' : 'Además, cursos prácticos de herramientas'}</h2>
+    <h2 id="practicos">{cursos.length === 1 ? 'Además, un curso práctico' : 'Además, cursos prácticos'}</h2>
     <p class="mt-4">Para quien necesita aprender a manejar el asistente antes, o a la vez. Están en todos los planes. No cuentan para el certificado: cada uno da su propia constancia de finalización.</p>
     <div class="mt-8 grid gap-6 md:grid-cols-2">{cursos.map((c) => (
       <div class="ficha"><p class="etiqueta">{c.herramienta} · Nivel {c.nivel} · {c.duracion_min} minutos</p><h3 class="mt-1">{c.titulo}</h3><p class="mt-2">{c.descripcion}</p>

@@ -98,3 +98,4 @@ El slug de cada módulo es `<id>-NN-slug` y su avance va en `public.progreso` co
 ### Orden de trabajo de los cursos de herramientas
 1. `chatgpt-inicial`: publicado el 17-12-2026 en todos los planes. Texto, prácticas de 9 min, capturas reales de ChatGPT gratuito sin sesión y 12 vídeos con la voz clonada (entre 87 y 110 s; mp4 en el almacén `curso`). Migración 0007 aplicada en producción el mismo día.
 2. Los otros ocho, cada uno con su temario aprobado por el propietario antes de construirlo.
+3. `ciberseguridad-inicial` («Ciberseguridad básica para tu empresa», herramienta «Ciberseguridad»): publicado el 17-12-2026 en todos los planes. Ocho módulos de 15-16 min con casos reales y fuentes (INCIBE, AEPD), RGPD (arts. 28, 32, 33 y 34), 017 y NIS2; 16 vídeos con la voz clonada (mp4 en el almacén `curso`). Constancia propia, como los de herramientas; en el aula y en /curso la sección se llama «Cursos prácticos».

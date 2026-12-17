@@ -108,7 +108,7 @@ export async function pdfConstancia(c: Constancia): Promise<Uint8Array> {
   y -= 14; t('Contenidos', y, f.negrita, 10, C.grafito); y -= 18;
   c.contenidos.forEach((m, i) => { const col = i % 2, fila = Math.floor(i / 2); p.drawText(limpio(`${i + 1}. ${m}`, f.texto), { x: x + col * 330, y: y - fila * 17, font: f.texto, size: 10.5, color: C.tinta }); });
   let pie = 78;
-  for (const l of lineas('Esta constancia acredita que se ha terminado un curso práctico sobre el uso de una herramienta. No es el certificado de alfabetización en IA ni lo sustituye.', f.texto, 9.5, 640)) { t(l, pie, f.texto, 9.5, C.grafito); pie -= 13; }
+  for (const l of lineas('Esta constancia acredita que se ha terminado un curso práctico. No es el certificado de alfabetización en IA ni lo sustituye.', f.texto, 9.5, 640)) { t(l, pie, f.texto, 9.5, C.grafito); pie -= 13; }
   return doc.save();
 }
 

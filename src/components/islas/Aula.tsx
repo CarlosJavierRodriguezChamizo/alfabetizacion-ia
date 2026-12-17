@@ -54,8 +54,8 @@ export default function Aula() {
           return <li key={m.slug} className="max-w-none border-b border-linea"><a href={`/aula/curso/${m.slug}`} className="flex min-h-[64px] items-center gap-4 py-3 no-underline text-tinta hover:bg-niebla"><img src={`/ilustraciones/cartel/modulo-${Number(m.numero)}-480.avif`} alt="" width={96} height={72} loading="lazy" className="h-[60px] w-20 flex-none rounded object-cover sm:h-[72px] sm:w-24" /><span className="flex-1 font-bold">{Number(m.numero)}. {m.titulo}<span className="etiqueta block font-normal">{m.duracion_min} min</span></span>{hecho && <Visto titulo="Completado" />}</a></li>;
         })}</ol>
         {p.cursos.length > 0 && <div className="mt-14 border-t-4 border-linea pt-8">
-          <h2>Cursos de herramientas</h2>
-          <p className="mt-2">Cursos prácticos para usar cada asistente en tu trabajo. Puedes hacerlos antes, durante o después del curso. No cuentan para el certificado: cada uno da su propia constancia.</p>
+          <h2>Cursos prácticos</h2>
+          <p className="mt-2">Cursos prácticos para el día a día: usar cada asistente y protegeros de los ataques. Puedes hacerlos antes, durante o después del curso. No cuentan para el certificado: cada uno da su propia constancia.</p>
           {p.cursos.map((c) => <CursoHerramienta key={c.id} p={p} c={c} recargar={recargar} />)}
         </div>}
         {p.licencia && <p className="mt-8"><a href="/aula/biblioteca">Biblioteca: peticiones listas para copiar, por puesto</a></p>}
