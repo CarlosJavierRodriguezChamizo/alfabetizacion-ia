@@ -31,6 +31,8 @@ const nav = [['/curso', 'El curso'], ['/precios', 'Precios'], ['/blog', 'Blog'],
     <meta property="og:url" content={canonical} /><meta property="og:locale" content="es_ES" /><meta property="og:site_name" content={MARCA} />
     <meta property="og:image" content={new URL(imagen ?? '/ilustraciones/cartel/compartir.jpg', SITE).href} /><meta property="og:image:alt" content={imagenAlt} />{!imagen && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}<meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#FFFFFF" />
+    {/* Solo verifica la cuenta de AdSense: no carga ningún script ni cookie. Los anuncios exigirían consentimiento (ver cookies.astro). */}
+    <meta name="google-adsense-account" content="ca-pub-3122530876199919" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" href="/icono.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Blog de Alfabetización en IA" href="/rss.xml" />
