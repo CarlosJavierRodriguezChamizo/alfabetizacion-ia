@@ -75,7 +75,7 @@ try {
     pulsar: async (t) => { const e = a.getByRole('link', { name: t }); await e.evaluate((x) => { const r = x.getBoundingClientRect(), z = 1.6; document.querySelector('#puntero').style.transform = `translate(${(r.left + 260) / z}px,${(r.top + r.height / 2) / z}px)`; }); await pausa(950); activa = null; await e.click(); await a.locator('.prosa h2').first().waitFor(); activa = a; },
     bajarA: (t) => a.evaluate((t) => { const e = [...document.querySelectorAll('.prosa h2, .prosa h3')].find((x) => x.textContent.includes(t)), de = scrollY, a = de + e.getBoundingClientRect().top - 120, ini = performance.now(); (function f(n) { const k = Math.min(1, (n - ini) / 1500), s = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; scrollTo({ top: de + (a - de) * s, behavior: 'instant' }); if (k < 1) requestAnimationFrame(f); })(ini); }, t),
   };
-  await h.evaluate(([p, d]) => window.textos({ titulo: p[0], subtitulo: p[1], final: d[0], final2: d[1], ...(n && { nota: n }) }), [portada, despedida, nota]);
+  await h.evaluate(([p, d, n]) => window.textos({ titulo: p[0], subtitulo: p[1], final: d[0], final2: d[1], ...(n && { nota: n }) }), [portada, despedida, nota]);
   const marcas = [];
   for (const [i, t] of tramos.entries()) {
     const { d, a: alRitmo, ruido } = ritmos[i], ini = Date.now(); marcas.push({ ini, d });

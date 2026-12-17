@@ -2,7 +2,7 @@
  {
   "id": "cliente-molesto",
   "titulo": "Contesta a un cliente molesto",
-  "minutos": 7,
+  "minutos": 9,
   "intro": "Este correo es inventado. Lo ha recibido una tienda de muebles. Vas a preparar la petición para contestarlo y a revisar una respuesta.",
   "material": "Hola. Encargué un sofá hace cinco semanas y me dijeron que tardaría tres. Nadie me ha avisado de nada y he tenido que llamar yo dos veces. Si no llega esta semana, quiero que me devolváis la señal.",
   "pasos": [

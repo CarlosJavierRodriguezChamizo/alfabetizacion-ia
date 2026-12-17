@@ -1,0 +1,26 @@
+{
+  "01-primeros-pasos": [
+    { "archivo": "chatgpt-inicial-1-pantalla", "titulo": "La pantalla de ChatGPT" },
+    { "archivo": "chatgpt-inicial-1-ajustes", "titulo": "Los ajustes del primer día" }
+  ],
+  "02-pedir-bien": [
+    { "archivo": "chatgpt-inicial-2-peticion", "titulo": "La misma petición, dos veces" },
+    { "archivo": "chatgpt-inicial-2-corregir", "titulo": "Corregir sin empezar de cero" }
+  ],
+  "03-correos-y-textos": [
+    { "archivo": "chatgpt-inicial-3-contestar", "titulo": "Contestar a un cliente molesto" },
+    { "archivo": "chatgpt-inicial-3-revisar", "titulo": "Revisar antes de enviar" }
+  ],
+  "04-resumir-documentos": [
+    { "archivo": "chatgpt-inicial-4-resumir", "titulo": "Resumir un contrato" },
+    { "archivo": "chatgpt-inicial-4-comprobar", "titulo": "Preguntar al documento y comprobar" }
+  ],
+  "05-hojas-de-calculo": [
+    { "archivo": "chatgpt-inicial-5-formula", "titulo": "Pedir una fórmula y probarla" },
+    { "archivo": "chatgpt-inicial-5-analizar", "titulo": "Analizar unos datos" }
+  ],
+  "06-atencion-al-cliente": [
+    { "archivo": "chatgpt-inicial-6-tipo", "titulo": "Respuestas tipo" },
+    { "archivo": "chatgpt-inicial-6-mensaje", "titulo": "Contestar sin pegar datos" }
+  ]
+}

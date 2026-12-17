@@ -1,40 +1,40 @@
 [
- {
-  "id": "contrato-caldera",
-  "titulo": "Comprueba un resumen",
-  "minutos": 7,
-  "intro": "Un restaurante pidió a ChatGPT un resumen de este contrato de mantenimiento, inventado por nosotros. El resumen fue: «Mantenimiento de la cámara frigorífica por 85 € al mes, con dos revisiones al año y averías incluidas. Dura un año.»",
-  "material": "Contrato de mantenimiento de la cámara frigorífica. Cuota: 85 euros al mes, IVA no incluido. Incluye dos revisiones al año y la mano de obra de las averías en horario laborable, de lunes a viernes de 8:00 a 18:00. Las piezas se facturan aparte. Las salidas fuera de ese horario cuestan 120 euros cada una. Duración: un año, prorrogable automáticamente salvo aviso con un mes de antelación.",
-  "pasos": [
-   {
-    "tipo": "casillas",
-    "id": "bien",
-    "pregunta": "¿Qué dice bien el resumen?",
-    "opciones": [
-     "85 € al mes",
-     "Dos revisiones al año",
-     "Averías incluidas",
-     "Dura un año"
-    ]
-   },
-   {
-    "tipo": "casillas",
-    "id": "falta",
-    "pregunta": "¿Qué le falta al resumen que al restaurante le importa?",
-    "opciones": [
-     "Que el IVA no está incluido",
-     "Que las piezas se pagan aparte",
-     "Que fuera de horario cada salida cuesta 120 €",
-     "Que se renueva solo si no se avisa"
-    ]
-   },
-   {
-    "tipo": "texto",
-    "id": "peticion",
-    "pregunta": "Reescribe la petición para que el resumen no se deje eso",
-    "ayuda": "Piensa en para qué quiere el resumen el restaurante."
-   }
-  ],
-  "solucion": "**Están bien** los 85 € y las dos revisiones. **«Averías incluidas» es engañoso:** solo la mano de obra y solo de lunes a viernes, de 8:00 a 18:00. **«Dura un año» es incompleto:** se renueva solo.\n\n**Le faltan las cuatro cosas.** Ninguna está mal escrita: simplemente no están. Es el error más difícil de ver, y por eso hay que buscarlo.\n\n**Una petición mejor:** «Soy la encargada de un restaurante. Resume este contrato en cinco puntos: qué cubre, qué no cubre y se paga aparte, cuánto cuesta con IVA, cuánto dura y cómo se cancela. Si algo no aparece, dímelo.»"
- }
+  {
+    "id": "contrato-renting",
+    "titulo": "Comprueba un resumen",
+    "minutos": 9,
+    "intro": "Una gestoría pidió a ChatGPT un resumen de este contrato de renting, inventado por nosotros. El resumen fue: «Renting de una fotocopiadora por 49 € al mes, con mantenimiento, tóner y copias incluidos. Dura cuatro años.»",
+    "material": "Contrato de renting de una fotocopiadora multifunción. Cuota: 49 euros al mes, IVA no incluido. Incluye el mantenimiento y el tóner. Las copias en color se cobran aparte, a 0,06 euros cada una. Las copias en blanco y negro están incluidas hasta 3.000 al mes; a partir de ahí, se cobran a 0,01 euros cada una. Duración: 48 meses. Si se cancela antes, se pagan las cuotas que falten hasta el final.",
+    "pasos": [
+      {
+        "tipo": "casillas",
+        "id": "bien",
+        "pregunta": "¿Qué dice bien el resumen?",
+        "opciones": [
+          "49 € al mes",
+          "Mantenimiento y tóner incluidos",
+          "Copias incluidas",
+          "Dura cuatro años"
+        ]
+      },
+      {
+        "tipo": "casillas",
+        "id": "falta",
+        "pregunta": "¿Qué le falta al resumen que al restaurante le importa?",
+        "opciones": [
+          "Que el IVA no está incluido",
+          "Que las copias en color se pagan aparte",
+          "Que pasadas 3.000 copias al mes se pagan",
+          "Que si se cancela antes se pagan las cuotas que faltan"
+        ]
+      },
+      {
+        "tipo": "texto",
+        "id": "peticion",
+        "pregunta": "Reescribe la petición para que el resumen no se deje eso",
+        "ayuda": "Piensa en para qué quiere el resumen la gestoría."
+      }
+    ],
+    "solucion": "**Están bien** los 49 €, el mantenimiento y el tóner, y los cuatro años (48 meses). **«Copias incluidas» es engañoso:** las de color se pagan siempre, y las de blanco y negro, a partir de 3.000 al mes.\n\n**Le faltan las cuatro cosas.** Ninguna está mal escrita: simplemente no están. Es el error más difícil de ver, y por eso hay que buscarlo.\n\n**Una petición mejor:** «Trabajo en una gestoría. Resume este contrato de renting en cinco puntos: qué incluye, qué se paga aparte, cuánto cuesta al mes con IVA, cuánto dura y qué pasa si lo cancelamos antes. Si algo no aparece, dímelo.»"
+  }
 ]

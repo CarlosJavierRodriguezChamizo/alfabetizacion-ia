@@ -2,7 +2,7 @@
  {
   "id": "comisiones",
   "titulo": "Prueba una fórmula",
-  "minutos": 7,
+  "minutos": 9,
   "intro": "Una tienda pidió una fórmula para las comisiones: un 3 % si se vende menos de 5.000 € y un 5 % si se vende 5.000 € o más. Las ventas están en la columna B. ChatGPT propuso esta fórmula para la fila 2.",
   "material": "=SI(B2>5000;B2*5%;B2*3%)",
   "pasos": [

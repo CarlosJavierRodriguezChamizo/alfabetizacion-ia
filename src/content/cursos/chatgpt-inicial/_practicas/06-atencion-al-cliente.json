@@ -2,7 +2,7 @@
  {
   "id": "sin-datos",
   "titulo": "Un mensaje sin datos",
-  "minutos": 7,
+  "minutos": 9,
   "intro": "Este mensaje es inventado. Ha llegado al WhatsApp de una clínica de fisioterapia y quieres ayuda para contestarlo.",
   "material": "Hola, soy Marta Ruiz Gómez, tengo cita el jueves a las 17:00 (paciente 4471). Me he torcido otra vez el tobillo y no puedo ni apoyar el pie, ¿puedo pasarla al lunes? Mi móvil es el 612 345 678. Gracias.",
   "pasos": [

@@ -1,0 +1,81 @@
+WEBVTT
+
+NOTE segundos 109.5
+
+00:00:00.000 --> 00:00:04.963
+Mucha gente se pelea con Excel por no recordar cómo se escribe una fórmula.
+
+00:00:04.963 --> 00:00:08.752
+ChatGPT la escribe en un momento y te la explica.
+
+00:00:08.752 --> 00:00:11.479
+Lo que no hace es probarla en tu hoja.
+
+00:00:12.396 --> 00:00:15.370
+Pedimos una para calcular comisiones.
+
+00:00:15.370 --> 00:00:19.848
+Primero, el programa y el idioma: uso Excel en español.
+
+00:00:20.819 --> 00:00:23.366
+Dónde están los datos: en la columna B,
+
+00:00:23.366 --> 00:00:26.302
+lo que ha vendido cada persona en el mes.
+
+00:00:27.301 --> 00:00:30.214
+Y lo que quieres que salga: en la columna C,
+
+00:00:30.214 --> 00:00:33.812
+un tres por ciento si vende menos de cinco mil euros,
+
+00:00:33.812 --> 00:00:36.849
+y un cinco por ciento si vende cinco mil o más.
+
+00:00:37.805 --> 00:00:41.627
+Y al final: explícame la fórmula paso a paso.
+
+00:00:41.627 --> 00:00:43.310
+Así sabes lo que hace.
+
+00:00:44.358 --> 00:00:47.311
+Esta es la respuesta, real.
+
+00:00:47.311 --> 00:00:52.128
+Una fórmula con SI y con punto y coma, como se escribe en español.
+
+00:00:53.149 --> 00:00:58.601
+Si no le dices «en español», puede que te la dé en inglés, con IF y con comas.
+
+00:00:58.601 --> 00:01:01.138
+Y en un Excel en español, no funciona.
+
+00:01:02.023 --> 00:01:06.806
+Ahora, a probarla, con tres casos que sepas resolver de cabeza.
+
+00:01:07.725 --> 00:01:12.203
+Uno claramente por debajo: dos mil euros, sesenta de comisión.
+
+00:01:13.257 --> 00:01:17.297
+Uno claramente por encima: ocho mil, cuatrocientos.
+
+00:01:18.225 --> 00:01:21.797
+Y el importante, uno justo en el límite.
+
+00:01:21.797 --> 00:01:27.364
+Cinco mil euros tienen que dar doscientos cincuenta, el cinco por ciento.
+
+00:01:28.342 --> 00:01:31.581
+En el límite es donde más fallan las fórmulas:
+
+00:01:31.581 --> 00:01:36.979
+un «menor que» donde hacía falta un «menor o igual», o al revés.
+
+00:01:36.979 --> 00:01:41.534
+Esta lo hace bien. Si los tres salen, ya la puedes arrastrar al resto.
+
+00:01:42.425 --> 00:01:46.105
+En la práctica tienes una fórmula con el fallo en el límite.
+
+00:01:46.105 --> 00:01:47.819
+A ver si lo encuentras.
