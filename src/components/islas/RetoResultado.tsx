@@ -37,20 +37,20 @@ function Marcador({ puntos, total }: { puntos: number; total: number }) {
   );
 }
 
-/** Compartir el resultado: enlaces y logotipos en src/lib/compartir.ts. */
+/** Compartir el resultado, justo debajo del marcador (member get member): una fila que cabe en la primera
+ *  pantalla del móvil, con solo los logotipos ahí y el nombre de la red desde 640 px. Enlaces y logotipos en
+ *  src/lib/compartir.ts. */
 function Compartir({ puntos, total }: { puntos: number; total: number }) {
   return (
-    <div className="ficha mt-10">
-      <p className="etiqueta">Reta a tu equipo</p>
-      <p className="mt-1 text-[length:var(--t-lg)] font-bold leading-tight">¿Lo harían mejor tus compañeros?</p>
-      <p className="mt-2">Comparte tu resultado. Les llega tu puntuación y el reto, sin tu correo ni tus respuestas.</p>
-      <ul className="reto-compartir mt-4">{enlacesCompartir(SITE, puntos, total, 'web').map((r) => (
+    <div className="reto-compartir-fila">
+      <p className="font-bold" id="reta">Reta a tu equipo<span className="hidden sm:inline">:</span></p>
+      <ul className="reto-compartir" aria-labelledby="reta">{enlacesCompartir(SITE, puntos, total, 'web').map((r) => (
         <li key={r.id}>
-          <a href={r.href} {...(r.id === 'correo' ? {} : { target: '_blank', rel: 'noopener' })} onClick={() => ga('reto_compartir', { reto_red: r.id, reto_puntos: puntos })}>
+          <a href={r.href} aria-label={r.id === 'correo' ? 'Enviar por correo' : `Compartir en ${r.nombre} (se abre en otra ventana)`} {...(r.id === 'correo' ? {} : { target: '_blank', rel: 'noopener' })} onClick={() => ga('reto_compartir', { reto_red: r.id, reto_puntos: puntos })}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style={{ color: r.color }}>
               {r.d ? <path d={r.d} fill="currentColor" /> : <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="m3 6 9 7 9-7" /></g>}
             </svg>
-            <span>{r.nombre}<span className="sr-only">{r.id === 'correo' ? ': enviar por correo' : ': compartir (se abre en otra ventana)'}</span></span>
+            <span className="hidden sm:inline" aria-hidden="true">{r.nombre}</span>
           </a>
         </li>
       ))}</ul>
@@ -113,10 +113,11 @@ export default function RetoResultado({ precio }: { precio: number }) {
         const bien = !d.fallos.includes(c.id);
         return <li key={c.id} data-estado={bien ? 'bien' : 'mal'} style={{ '--i': i } as any}>
           <span className="reto-casos__marca" aria-hidden="true">{bien ? '✓' : '✗'}</span>
-          <span>{TIPO[c.tipo]}</span><span className="sr-only">{bien ? ': acertado' : ': fallado'}</span>
+          <span className="reto-casos__tipo">{TIPO[c.tipo]}</span><span className="sr-only">{bien ? ': acertado' : ': fallado'}</span>
         </li>;
       })}</ol>
-      <div className="mt-2 flex justify-center lg:mt-6"><a href="#que-hacer" className="inline-flex min-h-[44px] items-center gap-2 font-bold">Qué hacer ahora <span aria-hidden="true">↓</span></a></div>
+      <div className="mt-3 lg:mt-6"><Compartir puntos={d.puntos} total={d.total} /></div>
+      <div className="mt-1 flex justify-center lg:mt-4"><a href="#que-hacer" className="inline-flex min-h-[44px] items-center gap-2 font-bold">Qué hacer ahora <span aria-hidden="true">↓</span></a></div>
       </section>
 
       <div id="que-hacer" className="mx-auto max-w-[820px] scroll-mt-4 pb-20">
@@ -148,7 +149,6 @@ export default function RetoResultado({ precio }: { precio: number }) {
         {error && <p className="error mt-3" role="alert">{error}</p>}
         <p className="mt-4 text-[length:var(--t-xs)] text-grafito">Garantía de 14 días si no habéis completado ningún módulo. ¿Sois más de 10? <a href="/precios">Mira los otros planes</a>.</p>
       </div>
-      <Compartir puntos={d.puntos} total={d.total} />
       <p className="mt-8"><a href="/reto" className="inline-flex min-h-[44px] items-center">Repetir el reto</a></p>
       </div>
       </div></div>
