@@ -32,7 +32,8 @@ La compra se ve en Stripe con `origen = reto` en los metadatos.
 Cada botón comparte `/reto/r/<aciertos>` (el mismo reto, con «Alguien te reta: ha acertado N de 10»
 arriba y la tarjeta `public/reto/compartir/resultado-<n>.jpg` para la vista previa; fuera de Google)
 con estas UTM: `utm_source` = `linkedin`, `whatsapp`, `facebook` o `correo`;
-`utm_medium=compartir`; `utm_campaign=reto_compartir`. En GA4, las visitas, retos, leads y compras
+`utm_medium=compartir`; `utm_campaign=reto_compartir`; `utm_content` = `web` (página de
+resultado) o `correo` (los mismos botones en el correo del resultado). En GA4, las visitas, retos, leads y compras
 que trae cada red salen filtrando la campaña `reto_compartir`. No se guarda quién comparte: no hay
 datos personales en el enlace.
 

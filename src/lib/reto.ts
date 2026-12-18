@@ -1,6 +1,8 @@
 /** Reto «¿Real o falso?»: los diez casos y el cálculo del resultado. Lo usan la página (juego y
  *  resultado) y la API (que recalcula los puntos con lo que se envía, para el correo y el lead).
- *  Las marcas, personas y números de los casos son inventados. Las fotos marcadas como IA, el audio
+ *  Las marcas, personas y números de los casos son inventados. Las direcciones usan el dominio reservado
+ *  .example (RFC 2606) y las cuentas van tapadas: así ningún filtro antiphishing confunde esta página con
+ *  una estafa de verdad ni se anuncia un dominio que alguien podría registrar. Las fotos marcadas como IA, el audio
  *  y el vídeo están hechos con IA a propósito y se dice al responder (art. 50 del Reglamento de IA). */
 
 export type Verdad = 'real' | 'falso';
@@ -24,7 +26,7 @@ export const CASOS: Caso[] = [
     id: 'sms-banco', tipo: 'sms', verdad: 'falso', ...REAL_FALSO,
     contexto: 'Te llega este SMS, en el mismo hilo donde tu banco te manda las claves.',
     remitente: 'BancaNorte',
-    texto: 'BancaNorte: hemos retenido un cargo de 489,90 € en tu tarjeta. Si no lo reconoces, verifica tus datos antes de 2 horas en https://bancanorte-verificacion.com/acceso',
+    texto: 'BancaNorte: hemos retenido un cargo de 489,90 € en tu tarjeta. Si no lo reconoces, verifica tus datos antes de 2 horas en bancanorte-verificacion.example/acceso',
     explica: 'Es falso. El banco no te manda enlaces para «verificar datos», y la prisa («antes de 2 horas») está para que no pienses. La dirección no es la del banco: es otra que se le parece. Que salga en el mismo hilo que los mensajes buenos no demuestra nada: el nombre del remitente se puede falsificar.',
     hacer: 'No pulses. Abre la aplicación del banco tú, o llama al número que viene detrás de la tarjeta.',
   },
@@ -38,8 +40,8 @@ export const CASOS: Caso[] = [
   {
     id: 'correo-iban', tipo: 'correo', verdad: 'falso', ...REAL_FALSO,
     contexto: 'Un proveedor con el que trabajas desde hace años te escribe esto.',
-    de: 'Rocío Llorente · Administración', direccion: 'administracion@distribucioneslorente.es', asunto: 'Cambio de cuenta bancaria',
-    cuerpo: ['Buenos días:', 'Por una auditoría interna hemos cambiado de entidad bancaria. A partir de hoy, os rogamos que las facturas pendientes se abonen en la nueva cuenta: ES21 1465 0100 9917 0012 3456.', 'La factura F-2026-0412 vence este viernes. Gracias por vuestra rapidez.', 'Un saludo,\nRocío Llorente'],
+    de: 'Rocío Llorente · Administración', direccion: 'administracion@distribucioneslorente.example', asunto: 'Cambio de cuenta bancaria',
+    cuerpo: ['Buenos días:', 'Por una auditoría interna hemos cambiado de entidad bancaria. A partir de hoy, os rogamos que las facturas pendientes se abonen en la nueva cuenta: ES21 •••• •••• •••• •••• 3456.', 'La factura F-2026-0412 vence este viernes. Gracias por vuestra rapidez.', 'Un saludo,\nRocío Llorente'],
     explica: 'Es falso. Mira la dirección: «distribucioneslorente», le falta una L. Pero aunque llegara desde la dirección buena (a veces les roban el correo de verdad), un cambio de cuenta nunca se acepta por correo. Con IA, estos correos ya llegan sin una falta y con el tono exacto del proveedor.',
     hacer: 'Llama al proveedor al teléfono que ya tenías, no al que venga en el correo. Hasta que no lo confirme, se paga en la cuenta de siempre.',
   },
@@ -54,7 +56,7 @@ export const CASOS: Caso[] = [
   {
     id: 'correo-gestoria', tipo: 'correo', verdad: 'real', ...REAL_FALSO,
     contexto: 'Tu gestora te escribe desde la dirección de siempre.',
-    de: 'Pepa Ruiz · Asesoría Ruiz', direccion: 'pepa@asesoriaruiz.es', asunto: 'Facturas del trimestre',
+    de: 'Pepa Ruiz · Asesoría Ruiz', direccion: 'pepa@asesoriaruiz.example', asunto: 'Facturas del trimestre',
     cuerpo: ['Hola, Marta:', 'El 30 de enero vence el IVA del cuarto trimestre. Cuando puedas, súbeme las facturas de octubre a diciembre a la carpeta de siempre.', 'Si tienes cualquier duda, llámame y lo vemos.', 'Un abrazo,\nPepa'],
     explica: 'Es real. No pide dinero ni contraseñas, no trae enlaces, no tiene una prisa rara y te ofrece llamar. Desconfiar de todo tampoco sirve: lo que hay que mirar son los cambios, la prisa y que te pidan dinero o claves.',
     hacer: 'Fíjate en lo que cambia. Si un día te pidiera subirlas a otra web o pagar en otra cuenta, llámala antes.',
@@ -77,7 +79,7 @@ export const CASOS: Caso[] = [
   {
     id: 'factura-habitual', tipo: 'factura', verdad: 'real', ...REAL_FALSO,
     contexto: 'Llega la factura de diciembre de tu proveedor de material. La comparas con la de noviembre: misma cuenta y un importe parecido.',
-    emisor: 'Suministros Gómez, S.L.', numero: 'F-2026-1187', concepto: 'Material de oficina · diciembre', importe: '312,40 €', iban: 'ES76 2100 0418 4502 0005 1332',
+    emisor: 'Suministros Gómez, S.L.', numero: 'F-2026-1187', concepto: 'Material de oficina · diciembre', importe: '312,40 €', iban: 'ES76 •••• •••• •••• •••• 1332',
     explica: 'Es real. Mismo proveedor, misma cuenta que tienes guardada e importe normal. Lo que hiciste es justo lo que hay que hacer: comparar con lo de siempre. La alarma salta cuando algo cambia.',
     hacer: 'Págala como siempre. Guarda la cuenta del proveedor en un sitio fijo y compárala con cada factura.',
   },

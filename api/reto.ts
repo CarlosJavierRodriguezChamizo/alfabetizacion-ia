@@ -3,6 +3,9 @@ import { cuerpo, json, limitar, manejar } from '../src/lib/servidor/http.js';
 import { rpc } from '../src/lib/servidor/db.js';
 import { enviar } from '../src/lib/servidor/correo.js';
 import { CASOS, calcularReto } from '../src/lib/reto.js';
+import { enlacesCompartir } from '../src/lib/compartir.js';
+
+import { SITE } from '../src/consts.js';
 
 const verdad = z.enum(['real', 'falso']);
 const respuestas = z.object(Object.fromEntries(CASOS.map((c) => [c.id, verdad]))).strict();
@@ -18,13 +21,18 @@ export const POST = manejar('reto', async (req) => {
   await rpc('guardar_lead', { p_email: d.email, p_origen: 'reto', p_consentimiento: d.comercial, p_diagnostico: { reto: { puntos: r.puntos, nivel: r.nivel, fallos: r.fallos } } });
   await enviar({
     para: d.email, asunto: `Tu resultado del reto: ${r.puntos} de ${r.total}`,
-    imagen: { url: `https://alfabetizacionenia.com/reto/correo/resultado-${r.puntos}.jpg`, alt: `Has acertado ${r.puntos} de ${r.total}`, ancho: 512, alto: 320 },
+    imagen: { url: `${SITE}/reto/correo/resultado-${r.puntos}.jpg`, alt: `Has acertado ${r.puntos} de ${r.total}`, ancho: 512, alto: 320 },
     parrafos: [
       `Has acertado ${r.puntos} de ${r.total}. ${r.titular}.`, r.resumen,
       'La regla que funciona: ningún pago, cambio de cuenta o contraseña se da por un mensaje, un audio o una videollamada. Se corta con educación y se comprueba por otro canal, llamando al número de siempre.',
       'En el curso «Ciberseguridad básica para tu empresa» tu equipo aprende a reconocer estos engaños y a pararlos, con casos reales y prácticas. Va incluido en el Plan Equipo, para hasta 10 personas.',
     ],
-    boton: { texto: 'Ver el Plan Equipo', url: 'https://alfabetizacionenia.com/precios' },
+    boton: { texto: 'Ver el Plan Equipo', url: `${SITE}/precios` },
+    compartir: {
+      titulo: '¿Lo harían mejor tus compañeros?',
+      texto: 'Reta a tu equipo: les llega tu puntuación y el reto, sin tu correo ni tus respuestas.',
+      enlaces: enlacesCompartir(SITE, r.puntos, r.total, 'correo').map((e) => ({ nombre: e.nombre, url: e.href, icono: `${SITE}/reto/compartir/iconos/${e.id}.png` })),
+    },
   });
   return json({ ok: true });
 });
