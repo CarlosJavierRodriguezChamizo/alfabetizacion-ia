@@ -1,0 +1,28 @@
+---
+/** Contenido de la página del reto. Lo usan /reto y las páginas que se comparten (/reto/r/<aciertos>):
+ *  estas añaden arriba quién te reta y con qué resultado. */
+import Reto from './islas/Reto';
+import Ilustracion from './Ilustracion.astro';
+interface Props { aciertos?: number }
+const { aciertos } = Astro.props;
+---
+  <div class="hoja"><section class="pb-20 pt-5 lg:pt-12">
+    <div class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-12">
+      <div>
+        {aciertos !== undefined && <p class="reto-reta mb-4">Alguien te reta: ha acertado <strong>{aciertos} de 10</strong>. ¿Lo superas?</p>}
+        <h1 class="!text-[length:var(--t-xl)] sm:!text-[length:var(--t-3xl)] !leading-[1.08]">¿Real o falso? El reto de los engaños con IA</h1>
+        <p class="entrada mt-4">Hoy una voz, una cara o un correo sin faltas ya no demuestran nada. Mira diez casos que llegan a cualquier oficina y decide si te los creerías.</p>
+      </div>
+      <div class="overflow-hidden rounded-[var(--radio)]"><Ilustracion nombre="reto-marioneta" prioridad sizes="(min-width: 1024px) 520px, 100vw" /></div>
+    </div>
+    <div class="mt-10 max-w-[820px]" data-tarea-principal><Reto client:load /></div>
+    <noscript><p class="aviso mt-6">El reto necesita JavaScript. Si no puedes activarlo, escríbenos a hola@alfabetizacionenia.com.</p></noscript>
+  </section></div>
+  <section class="seccion banda" aria-labelledby="porque"><div class="hoja grid gap-10 lg:grid-cols-2 lg:gap-16">
+    <div><h2 id="porque">Por qué este reto</h2>
+      <p class="mt-5">Con la IA, los timos de siempre (el SMS del banco, el proveedor que cambia de cuenta, el jefe con prisa) llegan sin faltas, con la voz de quien conoces y hasta en videollamada. Y quien suele recibirlos es quien lleva la administración o las cuentas.</p>
+      <p class="mt-4">Una empresa española lo contó a INCIBE: hicieron una transferencia tras una llamada con la voz del director general. No era él.</p></div>
+    <div><h2>Qué te llevas</h2>
+      <p class="mt-5">Tus aciertos, los casos que más cuestan y la regla que de verdad protege a una empresa pequeña. Todo lo que ves aquí sale del curso <a href="/curso">Ciberseguridad básica para tu empresa</a>, incluido en <a href="/precios">todos los planes</a>.</p>
+      <p class="mt-4 text-[length:var(--t-xs)] text-grafito">Las marcas, personas y números de los casos son inventados. Una foto, el audio y el vídeo están hechos con IA a propósito; dos fotos son reales, de Freepik.</p></div>
+  </div></section>

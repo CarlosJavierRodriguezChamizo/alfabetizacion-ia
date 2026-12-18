@@ -1,0 +1,11 @@
+---
+/** Página que se comparte desde el resultado del reto: el mismo reto, con la tarjeta de quien lo comparte
+ *  (public/reto/compartir/resultado-<n>.jpg) para LinkedIn, WhatsApp y Facebook. Fuera de Google. */
+import Base from '../../../layouts/Base.astro';
+import RetoPagina from '../../../components/RetoPagina.astro';
+export function getStaticPaths() { return Array.from({ length: 11 }, (_, n) => ({ params: { aciertos: String(n) }, props: { n } })); }
+const { n } = Astro.props;
+---
+<Base titulo={`He acertado ${n} de 10 en el reto ¿real o falso?`} descripcion="Diez casos de mensajes, correos, fotos, un audio y un vídeo: ¿distingues lo auténtico de lo falso hecho con IA? Cuatro minutos, gratis." imagen={`/reto/compartir/resultado-${n}.jpg`} imagenAlt={`He acertado ${n} de 10 en el reto ¿real o falso? de los engaños con IA. ¿Lo superas?`} noindex>
+  <RetoPagina aciertos={n} />
+</Base>

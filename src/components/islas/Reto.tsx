@@ -3,6 +3,7 @@ import { CASOS, CLAVE_RESULTADO, calcularReto, type Caso, type Respuestas, type 
 import { evento } from '../../lib/cliente/evento';
 import { ga } from '../../lib/cliente/ga';
 import { Avance } from './Avance';
+import { MARCA } from '../../consts';
 
 /** Reto «¿Real o falso?»: diez casos, uno por pantalla, con la explicación al responder.
  *  Al final pide el correo (decisión del propietario, 17-12-2026) y lleva a /reto/resultado. */
@@ -64,6 +65,10 @@ function Marco({ paso, hecho, salir, pie, children }: { paso: number; hecho: num
     <div className="reto-pantalla" role="dialog" aria-modal="true" aria-label="Reto ¿real o falso?">
       <div className="reto-pantalla__barra">
         <div className="hoja flex items-center gap-4">
+          <a href="/" className="inline-flex min-h-[44px] flex-none items-center gap-2 !text-tinta no-underline" aria-label={MARCA}>
+            <img src="/icono.svg" alt="" width={30} height={30} className="block h-[30px] w-[30px]" />
+            <span className="hidden text-[1.125rem] font-[800] leading-none tracking-tight lg:inline">{MARCA}</span>
+          </a>
           <p className="etiqueta flex-none">{paso < CASOS.length ? `Caso ${paso + 1} de ${CASOS.length}` : 'Último paso'}</p>
           <div className="min-w-0 flex-1"><Avance hecho={hecho} total={CASOS.length} etiqueta="Avance del reto" /></div>
           <button type="button" className="reto-pantalla__salir" onClick={salir}>Salir<span aria-hidden="true"> ×</span></button>

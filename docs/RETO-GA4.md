@@ -23,20 +23,30 @@ origen `reto`.
 | `reto_resultado` | Ve la página de resultado | `reto_puntos`, `reto_nivel` |
 | `reto_compra_clic` | Pulsa «Comprar el Plan Equipo» | `reto_puntos` |
 | `reto_ver_curso` | Pulsa «Ver el curso antes» | — |
+| `reto_compartir` | Pulsa un botón de «Reta a tu equipo» | `reto_red` (`linkedin`/`whatsapp`/`facebook`/`correo`), `reto_puntos` |
 
 La compra se ve en Stripe con `origen = reto` en los metadatos.
+
+## Compartir (member get member)
+
+Cada botón comparte `/reto/r/<aciertos>` (el mismo reto, con «Alguien te reta: ha acertado N de 10»
+arriba y la tarjeta `public/reto/compartir/resultado-<n>.jpg` para la vista previa; fuera de Google)
+con estas UTM: `utm_source` = `linkedin`, `whatsapp`, `facebook` o `correo`;
+`utm_medium=compartir`; `utm_campaign=reto_compartir`. En GA4, las visitas, retos, leads y compras
+que trae cada red salen filtrando la campaña `reto_compartir`. No se guarda quién comparte: no hay
+datos personales en el enlace.
 
 ## Configuración en Tag Manager (una vez, la hace el propietario)
 
 1. **Variables** → Nueva → «Variable de capa de datos» para cada una: `reto_paso`, `reto_caso`,
-   `reto_acierto`, `reto_puntos`, `reto_nivel`.
+   `reto_acierto`, `reto_puntos`, `reto_nivel`, `reto_red`.
 2. **Activadores** → Nuevo → «Evento personalizado», nombre del evento `^reto_`, marcar «Usar
    coincidencia de expresiones regulares».
 3. **Etiquetas** → Nueva → «Google Analytics: evento GA4», con el ID de medición de la etiqueta
-   de configuración que ya existe. Nombre del evento: `{{Event}}`. Parámetros: los cinco de arriba,
+   de configuración que ya existe. Nombre del evento: `{{Event}}`. Parámetros: los seis de arriba,
    cada uno con su variable. Activador: el del paso 2.
 4. Probar con «Vista previa», hacer el reto entero y publicar el contenedor.
-5. En GA4 → Administrar → Definiciones personalizadas: crear las cinco como dimensiones de
+5. En GA4 → Administrar → Definiciones personalizadas: crear las seis como dimensiones de
    evento (`reto_puntos` también puede ir como métrica). Marcar `reto_lead` como evento clave.
 
 ## Embudo en GA4
