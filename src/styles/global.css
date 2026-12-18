@@ -206,6 +206,18 @@
   .reto-portada { display: flex; flex-direction: column; justify-content: center; min-height: calc(100dvh - 66px); padding: 24px 0 16px; }
   .reto-marcador { position: relative; border-radius: var(--radio); overflow: hidden; }
   .reto-marcador__tarjeta { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; padding: 10px 14px 8px; background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra-hoja); }
+  .reto-marcador__img { display: block; width: 100%; height: auto; }
+  .reto-marcador__anillo { display: block; width: 112px; height: 112px; }
+  /* En móvil todo cabe en la primera pantalla: la ilustración se recorta en franja y el marcador encoge. */
+  @media (max-width: 1023px) {
+    .reto-portada { justify-content: flex-start; padding: 12px 0 8px; }
+    .reto-portada__titulo { font-size: var(--t-xl); line-height: 1.15; }
+    .reto-marcador__img { height: clamp(130px, calc(100dvh - 510px), 240px); object-fit: cover; object-position: 50% 40%; }
+    .reto-marcador__tarjeta { left: 10px; bottom: 10px; padding: 6px 10px 6px; }
+    .reto-marcador__anillo { width: 76px; height: 76px; }
+    .reto-casos { gap: 6px; }
+    .reto-casos li { padding: 6px 2px; }
+  }
   .reto-marcador__tarjeta p { font-size: var(--t-xs); font-weight: 700; line-height: 1; }
   .reto-anillo__fondo, .reto-anillo { fill: none; stroke-width: 11; }
   .reto-anillo__fondo { stroke: var(--linea); }

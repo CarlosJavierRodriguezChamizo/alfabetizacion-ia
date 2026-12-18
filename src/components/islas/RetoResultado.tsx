@@ -3,7 +3,7 @@ import { CASOS, CLAVE_RESULTADO, type ResultadoReto } from '../../lib/reto';
 import { evento } from '../../lib/cliente/evento';
 import { ga } from '../../lib/cliente/ga';
 import { comprar } from '../../lib/cliente/comprar';
-import { euros, planPorId } from '../../consts';
+import { euros, planPorId, MARCA } from '../../consts';
 
 const TIPO: Record<string, string> = { sms: 'SMS', correo: 'Correo', whatsapp: 'WhatsApp', factura: 'Factura', foto: 'Foto', audio: 'Audio', video: 'Vídeo' };
 
@@ -21,10 +21,10 @@ function Marcador({ puntos, total }: { puntos: number; total: number }) {
     <figure className="reto-marcador">
       <picture>
         <source type="image/avif" srcSet="/ilustraciones/cartel/reto-tijeras-480.avif 480w, /ilustraciones/cartel/reto-tijeras-760.avif 760w, /ilustraciones/cartel/reto-tijeras-1120.avif 1120w" sizes="(min-width: 1024px) 480px, 100vw" />
-        <img src="/ilustraciones/cartel/reto-tijeras-1120.webp" srcSet="/ilustraciones/cartel/reto-tijeras-480.webp 480w, /ilustraciones/cartel/reto-tijeras-1120.webp 1120w" sizes="(min-width: 1024px) 480px, 100vw" width={1120} height={840} alt="Una mano corta con unas tijeras los hilos que movían un móvil" className="h-auto w-full" />
+        <img src="/ilustraciones/cartel/reto-tijeras-1120.webp" srcSet="/ilustraciones/cartel/reto-tijeras-480.webp 480w, /ilustraciones/cartel/reto-tijeras-1120.webp 1120w" sizes="(min-width: 1024px) 480px, 100vw" width={1120} height={840} alt="Una mano corta con unas tijeras los hilos que movían un móvil" className="reto-marcador__img" />
       </picture>
       <div className="reto-marcador__tarjeta" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="112" height="112">
+        <svg viewBox="0 0 120 120" className="reto-marcador__anillo">
           <circle cx="60" cy="60" r="50" className="reto-anillo__fondo" />
           <circle cx="60" cy="60" r="50" pathLength={100} className="reto-anillo" style={{ '--fin': 100 - (puntos / total) * 100 } as any} transform="rotate(-90 60 60)" />
           <text x="60" y="58" textAnchor="middle" className="reto-anillo__cifra">{n}</text>
@@ -70,28 +70,31 @@ export default function RetoResultado({ precio }: { precio: number }) {
     <div className="reto-pantalla" role="dialog" aria-modal="true" aria-label="Tu resultado del reto">
       <div className="reto-pantalla__barra">
         <div className="hoja flex items-center justify-between gap-4">
-          <a href="/" className="font-bold text-tinta no-underline">Alfabetización en IA</a>
+          <a href="/" className="inline-flex min-h-[44px] items-center gap-2 !text-tinta no-underline">
+            <img src="/icono.svg" alt="" width={30} height={30} className="block h-[30px] w-[30px]" />
+            <span className="text-[1.125rem] font-[800] leading-none tracking-tight sm:text-[1.25rem]">{MARCA}</span>
+          </a>
           <a href="/" className="reto-pantalla__salir inline-flex items-center gap-1 no-underline">Salir<span aria-hidden="true">×</span></a>
         </div>
       </div>
       <div className="reto-pantalla__cuerpo"><div className="hoja">
       <section className="reto-portada">
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-14">
+      <div className="grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-14">
         <div>
           <p className="etiqueta">Tu resultado</p>
-          <h1 className="mt-1">Has acertado {d.puntos} de {d.total}. {d.titular}</h1>
-          <p className="mt-4 text-[length:var(--t-md)]">{d.resumen}</p>
+          <h1 className="reto-portada__titulo mt-1">Has acertado {d.puntos} de {d.total}. {d.titular}</h1>
+          <p className="mt-2 lg:mt-4 lg:text-[length:var(--t-md)]">{d.resumen}</p>
         </div>
         <Marcador puntos={d.puntos} total={d.total} />
       </div>
-      <ol className="reto-casos mt-8" aria-label="Caso por caso">{CASOS.map((c, i) => {
+      <ol className="reto-casos mt-4 lg:mt-8" aria-label="Caso por caso">{CASOS.map((c, i) => {
         const bien = !d.fallos.includes(c.id);
         return <li key={c.id} data-estado={bien ? 'bien' : 'mal'} style={{ '--i': i } as any}>
           <span className="reto-casos__marca" aria-hidden="true">{bien ? '✓' : '✗'}</span>
           <span>{TIPO[c.tipo]}</span><span className="sr-only">{bien ? ': acertado' : ': fallado'}</span>
         </li>;
       })}</ol>
-      <div className="mt-6 flex justify-center"><a href="#que-hacer" className="inline-flex min-h-[44px] items-center gap-2 font-bold">Qué hacer ahora <span aria-hidden="true">↓</span></a></div>
+      <div className="mt-2 flex justify-center lg:mt-6"><a href="#que-hacer" className="inline-flex min-h-[44px] items-center gap-2 font-bold">Qué hacer ahora <span aria-hidden="true">↓</span></a></div>
       </section>
 
       <div id="que-hacer" className="mx-auto max-w-[820px] scroll-mt-4 pb-20">
