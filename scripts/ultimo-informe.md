@@ -1,15 +1,15 @@
-# Último informe — publicación diaria (2026-12-18)
+# Último informe — publicación diaria (2026-12-19)
 
-- Artículo: #4 — IA para pymes: 12 usos reales y 4 que conviene evitar · Portada: Magnific (receta de ilustraciones.json, fondo near-black ink)
+- Artículo: #5 — Alfabetización en IA: qué pide el artículo 4 y cómo dejarlo por escrito · Portada: Magnific (receta de ilustraciones.json, fondo mostaza, escena «archivar»)
 - Actualización: ninguna (cola de actualizaciones vacía)
 - Intentos de verificación: 1/3 · Bloqueados por fuente: #3
-- Resultado: PUBLICADO (#4); #3 BLOQUEADO POR FUENTE
+- Resultado: PUBLICADO (#5); #3 BLOQUEADO POR FUENTE
 
 ## Incidencia — fuente inaccesible
-- #3 (formacion-ia-fundae, fecha 2026-12-14): fundae.es no resuelve desde la sesión (host fuera de los dominios permitidos) y no hay extracto en `scripts/fuentes/`. Hace falta permitir fundae.es o añadir su URL exacta a `scripts/fuentes/manifiesto.json`. Se deja pendiente sin marcar.
+- #3 (formacion-ia-fundae, fecha 2026-12-14): sigue sin extracto de fundae.es en `scripts/fuentes/` ni entrada en `manifiesto.json`. Hace falta añadir la URL exacta de FUNDAE al manifiesto (o permitir el dominio). Se deja pendiente sin marcar.
 
 ## Notas
-- El artículo no describe funciones de ninguna herramienta; solo cita la FAQ de la Comisión (extracto local).
+- Fuentes del #5: extracto local de la FAQ de la Comisión (11-12-2026) y texto del Reglamento en el BOE (art. 3.56 y art. 4 original). No se citan importes de sanciones: el régimen español no está contrastado.
 
 ## Aviso — retraso de la cola
-Quedan #3 (bloqueado), #5, #6 y #7 con fecha ≤ hoy.
+Quedan #3 (bloqueado), #6, #7 y #8 con fecha ≤ hoy.
