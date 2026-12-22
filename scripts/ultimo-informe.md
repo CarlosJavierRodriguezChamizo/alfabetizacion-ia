@@ -1,12 +1,12 @@
-# Último informe — publicación diaria (2026-12-21)
+# Último informe — publicación diaria (2026-12-22)
 
-- Artículo: ninguno · Portada: n/a
+- Artículo: #11 — Cómo afecta la ley de IA a una pyme, sin tecnicismos · Portada: Magnific (con referencia de estilo, fondo mustard)
 - Actualización: ninguna (cola de actualizaciones vacía)
-- Intentos de verificación: 0/3 · Bloqueados por fuente: #3, #6, #7, #9, #10
-- Resultado: BLOQUEADOS POR FUENTE
+- Intentos de verificación: 1/3 · Bloqueados por fuente: #3, #6, #7, #9, #10
+- Resultado: PUBLICADO
 
 ## Incidencia — fuente inaccesible
-- #3 (formacion-ia-fundae), #6 (vishing), #7 (smishing), #10 (chatgpt-proteccion-de-datos-empresa): sin extracto en `scripts/fuentes/` de fundae.es, incibe.es ni aepd.es, y WebFetch a esos tres dominios no resuelve (fuera de la red permitida de la sesión).
-- #9 (gemini-vs-chatgpt): la nota editorial exige captura real con fecha y fuente de Google/OpenAI no disponible en la sesión.
-- Pendientes sin marcar. Hace falta permitir fundae.es, incibe.es y aepd.es en la red de la routine, o añadir sus URL exactas a `scripts/fuentes/manifiesto.json`.
-- La cola lleva 4 días sin publicar (último artículo: #8, 2026-12-20).
+- #3 (FUNDAE), #6 y #7 (INCIBE), #10 (AEPD): sin extracto en `scripts/fuentes/` y WebFetch no resuelve fundae.es, incibe.es ni aepd.es. Hace falta permitir esos dominios en la red de la routine o añadir sus URL exactas a `scripts/fuentes/manifiesto.json`.
+- #9 (gemini-vs-chatgpt): la nota editorial exige captura real con fecha y fuente de Google/OpenAI no disponible.
+- Pendientes sin marcar. Cola de actualizaciones vacía: el editor debe reponerla.
+- Nota: el extracto del Reglamento es el texto original (sin Digital Omnibus); el artículo #11 no afirma fechas de alto riesgo por ese motivo.

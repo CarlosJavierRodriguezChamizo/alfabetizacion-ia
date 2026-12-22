@@ -456,7 +456,7 @@
    "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
    "intencion": "informacional",
    "cta": "diagnostico",
-   "publicado": false,
+   "publicado": true,
    "nota_editorial": "Por tamaño y sector. No repetir el articulado: eso va en reglamento-ia."
   },
   {
