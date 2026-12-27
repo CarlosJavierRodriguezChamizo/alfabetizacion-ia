@@ -1,0 +1,126 @@
+---
+title: "IA para Excel: qué le puedes pedir y qué tienes que comprobar"
+seoTitle: "IA para Excel: qué pedirle y qué comprobar siempre"
+description: "IA para Excel en una pyme: qué tareas de cobros, gastos y horas le puedes pedir, y cómo comprobar cada resultado antes de fiarte de él."
+pubDate: 2026-12-27
+updatedDate: 2026-12-27
+silo: "IA en la pyme"
+keyword: "ia para excel"
+cta: "diagnostico"
+heroImage: "/blog/ia-para-excel.jpg"
+heroImageAlt: "Ilustración de cartel: una mano con la manga arremangada sostiene un lápiz bermellón enorme y marca con una señal una sola casilla amarilla de una cuadrícula en blanco."
+fuentes: ["https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"]
+revisadoPor: "el equipo de Alfabetización en IA"
+faq:
+  - q: "¿Para qué sirve una IA en Excel?"
+    a: "Para tareas con una salida que puedas comprobar: proponer una fórmula, explicarte una que ya tienes, ordenar una columna desordenada o sugerir cómo estructurar una hoja. Ahorra tiempo cuando tú sabes qué resultado esperas."
+  - q: "¿Puedo fiarme de una fórmula que me da la IA?"
+    a: "No sin probarla. Las herramientas de IA generativa pueden inventarse cosas, algo que la Comisión Europea llama alucinación. Pruébala con tres o cuatro filas cuyo resultado ya conozcas antes de aplicarla a toda la hoja."
+  - q: "¿Qué datos de la hoja no debo pegar en una IA?"
+    a: "Los de personas identificables: nombres, DNI, IBAN o nóminas. Sustitúyelos por códigos o datos inventados con la misma forma, o trabaja solo con una muestra anonimizada de la hoja."
+  - q: "¿Hace falta formación para usar IA con hojas de cálculo?"
+    a: "Si trabajas con IA, el artículo 4 del Reglamento (UE) 2024/1689 obliga a tomar medidas para que tu personal desarrolle su alfabetización en IA. La Comisión dice que no hay un formato fijo ni certificado obligatorio."
+  - q: "¿Cómo pido una fórmula para que salga bien a la primera?"
+    a: "Describe las columnas por su encabezado, di qué quieres obtener, da un ejemplo de fila con su resultado esperado y pide que te explique la fórmula. Cuanto más concreto el ejemplo, más fácil es detectar un error."
+draft: false
+---
+import Correccion from '../../components/Correccion.astro';
+import CTA from '../../components/CTA.astro';
+
+**Con una IA para Excel le puedes pedir fórmulas, explicaciones de fórmulas que ya tienes, ideas para ordenar una hoja y un primer borrador de cómo estructurar un control de cobros, gastos u horas. Lo que no debes hacer es fiarte de lo que devuelve sin comprobarlo con filas cuyo resultado ya conoces.** Una cifra equivocada en una hoja se arrastra a las facturas, a los pagos y a las decisiones.
+
+Este artículo es para quien lleva la administración de una pyme y pasa horas en hojas de cálculo. Verás qué tareas encajan con la IA, cuáles no, cómo comprobar cada resultado en pocos minutos y qué datos no deben salir de la hoja.
+
+## Qué le puedes pedir
+
+La regla práctica: pide cosas cuyo resultado puedas verificar tú. Hay cuatro familias de tareas que cumplen eso.
+
+- **Una fórmula concreta.** «Quiero sumar los importes de la columna C cuando la columna E diga "pendiente"». La IA propone la fórmula y tú la pruebas.
+- **Explicar una fórmula heredada.** Pegas la fórmula de una hoja que dejó alguien y pides que te la explique paso a paso. Es un uso muy seguro: tú lees la explicación y la comparas con lo que hace la hoja.
+- **Limpiar y ordenar.** Cómo separar nombre y apellidos en dos columnas, cómo unificar fechas escritas de formas distintas, cómo marcar duplicados.
+- **Diseñar la estructura.** Qué columnas necesita un control de horas, de gastos o de cobros pendientes, y en qué orden conviene ponerlas.
+
+En todos los casos, tú decides y tú compruebas. La IA te ahorra buscar la sintaxis o redactar desde cero; no sabe cómo funciona tu negocio ni qué significa cada columna para ti.
+
+## Un caso: el control de cobros de una gestoría
+
+Una gestoría de seis personas lleva en una hoja los honorarios pendientes de cobro. La responsable de administración quiere saber cuánto lleva retrasado más de 30 días y avisar a quien toque.
+
+Hace esto:
+
+1. Describe las columnas por su encabezado («fecha de factura», «importe», «estado») y pide una fórmula que sume los importes pendientes con más de 30 días.
+2. Antes de aplicarla, prepara cuatro filas de prueba cuyo resultado ya sabe a mano, incluida una justo en el día 30 y otra ya cobrada.
+3. Comprueba que la fórmula da el mismo total que su cuenta. En la fila del día 30 falla: la IA había contado «más de 30» donde ella quería «30 o más». Lo corrige.
+4. Solo entonces aplica la fórmula a las 400 filas.
+
+El fallo del paso 3 no se ve a simple vista: la fórmula parecía correcta y devolvía un número verosímil. Por eso las filas de prueba son la parte más importante del proceso.
+
+<Correccion no="Pido una fórmula, la pego en toda la columna y me fío del total porque «tiene buena pinta»." si="Pruebo la fórmula con cuatro filas cuyo resultado conozco, incluidos los casos límite, y solo después la aplico a toda la hoja." />
+
+## Qué tienes que comprobar siempre
+
+La Comisión Europea, en su [FAQ sobre alfabetización en IA](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers), señala que quien usa una herramienta de IA generativa debe estar informado de riesgos concretos, como la alucinación: que la herramienta devuelva algo que suena bien y es falso. En una hoja de cálculo eso se traduce en cinco comprobaciones:
+
+- **Casos límite.** Fechas exactas, importes en cero, celdas vacías, negativos.
+- **El total.** Compara el resultado con una suma hecha de otra forma o con un dato que ya conoces, como el total de un extracto.
+- **El rango.** Una fórmula puede cubrir de la fila 2 a la 300 cuando tus datos llegan a la 420.
+- **Los formatos.** Una fecha escrita como texto o un importe con coma o punto distintos pueden dar resultados raros sin mensaje de error.
+- **Lo que no pediste.** Si la IA cambia datos de origen o reordena columnas, revisa que nada se ha movido.
+
+Si no sabes explicar con tus palabras qué hace una fórmula, no la apliques todavía: pídele a la IA que te la explique, o descártala.
+
+## Qué datos no deben salir de la hoja
+
+Antes de pegar filas en una herramienta de IA, mira qué contienen. Nombres de clientes, DNI, IBAN, nóminas o datos de salud son datos de personas identificables y no deberían ir a una herramienta sin que alguien de tu empresa haya decidido que se puede.
+
+Para pedir una fórmula casi nunca necesitas los datos reales. Basta con:
+
+- los encabezados de las columnas,
+- dos o tres filas inventadas con la misma forma que las reales («Cliente 001», «1.250,00», «12/11/2026»).
+
+Si necesitas trabajar con una muestra real, sustituye antes los datos identificables por códigos. Tienes una guía más amplia en [cumplir la ley de IA usando ChatGPT](/blog/cumplir-ley-ia-usando-chatgpt).
+
+## Cómo pedirlo para que salga mejor
+
+Un buen encargo tiene cuatro partes, las mismas que se explican en [qué es un prompt](/blog/que-es-un-prompt): quién eres y qué haces, qué quieres obtener, con qué datos y en qué formato. Aplicado a Excel:
+
+- **Las columnas por su encabezado**, con el tipo de dato («C: importe, número; E: estado, texto»).
+- **El resultado que buscas**, en una frase.
+- **Un ejemplo de fila con su resultado esperado.** Es lo que más ayuda a detectar un error.
+- **Pedir la explicación** de la fórmula, no solo la fórmula.
+
+Si el resultado falla, no pidas «arréglalo». Dile qué fila falla, qué esperabas y qué obtuviste.
+
+## Cómo encaja con el artículo 4
+
+Si tu equipo usa IA para trabajar, como en este caso, el artículo 4 del Reglamento (UE) 2024/1689 obliga a tomar medidas para su alfabetización en IA. Según la FAQ de la Comisión no hay un formato de formación fijo ni se exige certificado, pero conviene dejar anotado qué se ha explicado y a quién. Usar bien una hoja de cálculo con IA es un buen contenido para esa formación: es concreto, afecta a dinero y se practica en una sesión.
+
+Si no sabes cómo está tu empresa en esto, el [diagnóstico](/diagnostico) tarda unos minutos y no pide el correo. Para ver cómo montar la formación, tienes [qué debe incluir la formación en IA para empresas](/blog/formacion-ia-empresas) y [qué pide el artículo 4](/blog/alfabetizacion-ia).
+
+<CTA tipo="diagnostico" />
+
+## Preguntas frecuentes
+
+### ¿Para qué sirve una IA en Excel?
+
+Para tareas con una salida que puedas comprobar: proponer una fórmula, explicarte una que ya tienes, ordenar una columna desordenada o sugerir cómo estructurar una hoja. Ahorra tiempo cuando tú sabes qué resultado esperas.
+
+### ¿Puedo fiarme de una fórmula que me da la IA?
+
+No sin probarla. Las herramientas de IA generativa pueden inventarse cosas, algo que la Comisión Europea llama alucinación. Pruébala con tres o cuatro filas cuyo resultado ya conozcas antes de aplicarla a toda la hoja.
+
+### ¿Qué datos de la hoja no debo pegar en una IA?
+
+Los de personas identificables: nombres, DNI, IBAN o nóminas. Sustitúyelos por códigos o datos inventados con la misma forma, o trabaja solo con una muestra anonimizada de la hoja.
+
+### ¿Hace falta formación para usar IA con hojas de cálculo?
+
+Si trabajas con IA, el artículo 4 del Reglamento (UE) 2024/1689 obliga a tomar medidas para que tu personal desarrolle su alfabetización en IA. La Comisión dice que no hay un formato fijo ni certificado obligatorio.
+
+### ¿Cómo pido una fórmula para que salga bien a la primera?
+
+Describe las columnas por su encabezado, di qué quieres obtener, da un ejemplo de fila con su resultado esperado y pide que te explique la fórmula. Cuanto más concreto el ejemplo, más fácil es detectar un error.
+
+## Referencias
+
+- Comisión Europea, Oficina de IA. *AI Literacy – Questions & Answers.* [digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers). Consultado el 11 de diciembre de 2026 (extracto archivado en el repositorio).
