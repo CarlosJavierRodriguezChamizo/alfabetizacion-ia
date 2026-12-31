@@ -685,7 +685,7 @@
    "fuente_principal": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024R1689",
    "intencion": "informacional",
    "cta": "diagnostico",
-   "publicado": false,
+   "publicado": true,
    "nota_editorial": "Dos formas de clasificar: por lo que hace y por el riesgo según el Reglamento."
   },
   {
