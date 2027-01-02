@@ -1,13 +1,11 @@
-# Último informe — publicación diaria (2027-01-01)
+# Último informe — publicación diaria (2027-01-02)
 
-- Artículo: ninguno publicado · Portada: no aplica
+- Artículo: #22 — Cursos de IA gratis: cuáles sirven para tu empresa y qué les falta · Portada: Magnific (ficha bermellón en un fichero; la escena repite el motivo de formacion-ia-empresas, fondo near-black ink)
 - Actualización: ninguna (cola de actualizaciones vacía)
-- Intentos de verificación: 0/3 · Bloqueados por fuente: #3, #6, #7, #9, #10, #12, #13, #14, #17, #18, #19, #21
-- Resultado: BLOQUEADOS POR FUENTE
+- Intentos de verificación: 1/3 · Bloqueados por fuente: #3, #6, #7, #9, #10, #12, #13, #14, #17, #18, #19, #21
+- Resultado: PUBLICADO (#22). Siguen bloqueados doce pendientes con fecha ≤ hoy.
 
 ## Incidencia — fuente inaccesible
-- Undécimo día seguido. El proxy devuelve 403 (comprobado hoy) para fundae.es, eur-lex.europa.eu, support.google.com y notebooklm.google.
-- #21 (NotebookLM) necesita precio, planes y tratamiento de documentos desde la documentación oficial de Google, y no hay extracto en `scripts/fuentes/`. No se publica ni se inventa ninguna cifra.
-- Doce pendientes con fecha ≤ hoy siguen sin marcar.
-- Desbloqueo: permitir esos hosts en la red de la routine, o añadir extractos en `scripts/fuentes/manifiesto.json` (incluido support.google.com/notebooklm).
+- Duodécimo día seguido. El proxy devuelve 403 para fundae.es, eur-lex.europa.eu, aepd.es y support.google.com. #22 se pudo publicar porque su fuente (FAQ de la Comisión) está en `scripts/fuentes/`.
+- Desbloqueo: permitir esos hosts en la red de la routine, o añadir extractos (FUNDAE, AEPD, INCIBE, documentación de OpenAI/Google/Anthropic/Mistral) a `scripts/fuentes/manifiesto.json`.
 - La cola de actualizaciones sigue vacía: el editor debe reponerla.
